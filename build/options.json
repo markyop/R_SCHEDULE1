@@ -1,0 +1,7 @@
+{
+  "renderer": "webgpu",
+  "threads": "coop",
+  "opt": "-O2",
+  "mem_mb": 14336,
+  "memory64": true
+}

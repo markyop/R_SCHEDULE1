@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Fake PlayTab frame (cloud save test)</title>
+<style>html,body{margin:0;height:100%;background:#000}iframe{border:0;width:100%;height:100%}</style></head>
+<body>
+<!-- Test only (never delivered): stands for PlayTab's player frame. ?state=prem|free|guest, &page=<game page url>.
+     The cloud is the dev server's fake R2: /r2/save (the gzip package) and /r2/meta (what the API would answer). -->
+<iframe id="game" allow="fullscreen; gamepad; autoplay"></iframe>
+<script>
+const q = new URLSearchParams(location.search), state = q.get('state') || 'prem';
+const game = document.getElementById('game');
+game.src = q.get('page') || 'index.html';
+window.cloudLog = [];
+const meta = async () => { try { const r = await fetch('/r2/meta?x=' + Date.now()); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+addEventListener('message', async (e) => {
+  const d = e.data;
+  if (e.source !== game.contentWindow || !d || typeof d.pt !== 'string') return;
+  cloudLog.push(d.pt + (d.size ? ' ' + d.size : '') + (d.sha ? ' ' + d.sha.slice(0, 8) : '') + (d.kind ? ' ' + d.kind : ''));
+  const reply = (m) => game.contentWindow.postMessage(m, '*');
+  if (d.pt === 'cloud-hello') {
+    const save = state === 'prem' ? await meta() : null;
+    reply({ pt: 'cloud-state', on: state !== 'guest', login: state !== 'guest', premium: state === 'prem', save, url: save ? '/r2/save?x=' + Date.now() : null });
+  } else if (d.pt === 'cloud-put') {
+    reply({ pt: 'cloud-put-url', ok: state === 'prem', url: '/r2/save', err: state === 'prem' ? '' : 'premium' });
+  } else if (d.pt === 'cloud-done') {
+    const old = await meta();
+    if (old && !d.force && old.t > d.t) return reply({ pt: 'cloud-ack', ok: false, err: 'newer' });
+    const save = { t: d.t, sha: d.sha, kind: d.kind, at: Math.floor(Date.now() / 1000), dev: 'web' };
+    await fetch('/r2/meta', { method: 'PUT', body: JSON.stringify(save) });
+    reply({ pt: 'cloud-ack', ok: true, save });
+  } else if (d.pt === 'cloud-premium') cloudLog.push('premium page asked');
+});
+</script>
+</body></html>

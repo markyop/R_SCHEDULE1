@@ -1,0 +1,347 @@
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region e0010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region f0010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 100010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 110010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 120010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 130010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 140010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4104): folded region 150010000000
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 84 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem]   07c30000 free 1922 MB
+[page] [mem]   7ff00000 used 4 MB
+[page] [mem]   80300000 free 1610 MB
+[page] [mem]   e4d80000 used 4 MB
+[page] [mem]   e5190000 used 4 MB
+[page] [mem]   e55a0000 used 4 MB
+[page] [mem]   e59b0000 used 4 MB
+[page] [mem]   e5dc0000 used 4 MB
+[page] [mem]   e61d0000 used 4 MB
+[page] [mem]   e65e0000 used 4 MB
+[page] [mem]   e69f0000 used 4 MB
+[page] [mem]   e6e00000 used 4 MB
+[page] [mem]   e7210000 used 4 MB
+[page] [mem]   e7620000 used 4 MB
+[page] [mem]   e7a30000 used 4 MB
+[page] [mem]   e7e40000 used 4 MB
+[page] [mem]   e8250000 used 4 MB
+[page] [mem]   e8660000 used 4 MB
+[page] [mem]   e8a70000 used 4 MB
+[page] [mem]   e8e80000 used 4 MB
+[page] [mem]   e9290000 used 4 MB
+[page] [mem]   e96a0000 used 4 MB
+[page] [mem]   e9ab0000 used 4 MB
+[page] [mem]   e9ec0000 used 4 MB
+[page] [mem]   ea2d0000 used 4 MB
+[page] [mem]   ea6e0000 used 4 MB
+[page] [mem]   eaaf0000 used 4 MB
+[page] [mem]   eaf00000 used 4 MB
+[page] [mem]   eb310000 used 4 MB
+[page] [mem]   eb720000 used 4 MB
+[page] [mem]   ebb30000 used 4 MB
+[page] [mem]   ebf40000 used 4 MB
+[page] [mem]   ec350000 used 4 MB
+[page] [mem]   ec760000 used 6 MB
+[page] [mem]   ecd70000 used 4 MB
+[page] [mem]   ed180000 used 18 MB
+[page] [mem]   ee3c0000 used 4 MB
+[page] [mem]   ee7d0000 used 4 MB
+[page] [mem]   eebe0000 used 4 MB
+[page] [mem]   eeff0000 used 16 MB
+[page] [mem]   f0000000 used 64 MB
+[page] [mem]   f4000000 free 192 MB
+[page] [mem]   100000000 used 64 MB
+[page] [mem]   104000000 free 192 MB
+[page] [mem]   110000000 used 64 MB
+[page] [mem]   114000000 free 192 MB
+[page] [mem]   120000000 used 64 MB
+[page] [mem]   124000000 used 4 MB
+[page] [mem]   124400000 used 4 MB
+[page] [mem]   124800000 used 4 MB
+[page] [mem]   124c00000 used 4 MB
+[page] [mem]   125000000 used 4 MB
+[page] [mem]   125400000 used 4 MB
+[page] [mem]   125800000 used 4 MB
+[page] [mem]   125c00000 used 4 MB
+[page] [mem]   126000000 used 4 MB
+[page] [mem]   126400000 used 4 MB
+[page] [mem]   126800000 used 4 MB
+[page] [mem]   126c00000 used 4 MB
+[page] [mem]   127000000 used 4 MB
+[page] [mem]   127400000 used 4 MB
+[page] [mem]   127800000 used 4 MB
+[page] [mem]   127c00000 used 4 MB
+[page] [mem]   128000000 used 4 MB
+[page] [mem]   128400000 used 4 MB
+[page] [mem]   128800000 used 4 MB
+[page] [mem]   128c00000 used 4 MB
+[page] [mem]   129000000 used 4 MB
+[page] [mem]   129400000 used 4 MB
+[page] [mem]   129800000 used 4 MB
+[page] [mem]   129c00000 used 4 MB
+[page] [mem]   12a000000 used 4 MB
+[page] [mem]   12a400000 used 4 MB
+[page] [mem]   12a800000 used 4 MB
+[page] [mem]   12ac00000 used 4 MB
+[page] [mem]   12b000000 used 4 MB
+[page] [mem]   12b400000 used 4 MB
+[page] [mem]   12b800000 used 4 MB
+[page] [mem]   12bc00000 used 4 MB
+[page] [mem]   12c000000 used 4 MB
+[page] [mem]   12c400000 used 4 MB
+[page] [mem]   12c800000 used 4 MB
+[page] [mem]   12cc00000 used 4 MB
+[page] [mem]   12d000000 used 4 MB
+[page] [mem]   12d400000 used 4 MB
+[page] [mem]   12d800000 used 4 MB
+[page] [mem]   12dc00000 used 4 MB
+[page] [mem]   12e000000 used 4 MB
+[page] [mem]   12e400000 used 4 MB
+[page] [mem]   12e800000 used 4 MB
+[page] [mem]   12ec00000 used 4 MB
+[page] [mem]   12f000000 used 4 MB
+[page] [mem]   12f400000 used 4 MB
+[page] [mem]   12f800000 used 4 MB
+[page] [mem]   12fc00000 used 4 MB
+[page] [mem]   130000000 used 64 MB
+[page] [mem]   134000000 free 192 MB
+[page] [mem]   140000000 used 64 MB
+[page] [mem]   144000000 free 192 MB
+[page] [mem]   150000000 used 64 MB
+[page] [mem]   154000000 free 192 MB
+[page] [mem]   160000000 used 64 MB
+[page] [mem]   164000000 free 192 MB
+[page] [mem]   170000000 used 64 MB
+[page] [mem]   174000000 free 192 MB
+[page] [mem]   180000000 used 64 MB
+[page] [mem]   184000000 free 192 MB
+[page] [mem]   190000000 used 64 MB
+[page] [mem]   194380000 used 8 MB
+[page] [mem]   194b80000 used 8 MB
+[page] [mem]   195380000 used 8 MB
+[page] [mem]   195b80000 used 8 MB
+[page] [mem]   196380000 used 8 MB
+[page] [mem]   196b80000 used 7 MB
+[page] [mem]   197370000 used 8 MB
+[page] [mem]   197b70000 used 7 MB
+[page] [mem]   198360000 used 7 MB
+[page] [mem]   198b50000 used 8 MB
+[page] [mem]   199350000 used 7 MB
+[page] [mem]   199b40000 used 8 MB
+[page] [mem]   19a340000 used 7 MB
+[page] [mem]   19ab30000 used 8 MB
+[page] [mem]   19b330000 used 8 MB
+[page] [mem]   19bb30000 used 7 MB
+[page] [mem]   19c320000 used 8 MB
+[page] [mem]   19cb20000 used 8 MB
+[page] [mem]   19d320000 used 7 MB
+[page] [mem]   19db10000 used 8 MB
+[page] [mem]   19e310000 used 8 MB
+[page] [mem]   19eb10000 used 8 MB
+[page] [mem]   19f310000 used 7 MB
+[page] [mem]   19fb00000 free 5 MB
+[page] [mem]   1a0000000 used 64 MB
+[page] [mem]   1a4000000 free 192 MB
+[page] [mem]   1b0000000 used 64 MB
+[page] [mem]   1b4000000 used 7 MB
+[page] [mem]   1b47e0000 used 8 MB
+[page] [mem]   1b4fe0000 used 8 MB
+[page] [mem]   1b57e0000 used 8 MB
+[page] [mem]   1b5fe0000 used 7 MB
+[page] [mem]   1b67d0000 used 7 MB
+[page] [mem]   1b6fb0000 used 8 MB
+[page] [mem]   1b77b0000 used 7 MB
+[page] [mem]   1b7f90000 used 8 MB
+[page] [mem]   1b8790000 used 5 MB
+[page] [mem]   1b8ca0000 free 115 MB
+[page] [mem]   1c0000000 used 64 MB
+[page] [mem]   1c4000000 free 192 MB
+[page] [mem]   1d0000000 used 64 MB
+[page] [mem]   1d4000000 used 4 MB
+[page] [mem]   1d4400000 used 4 MB
+[page] [mem]   1d4800000 used 4 MB
+[page] [mem]   1d4c00000 used 4 MB
+[page] [mem]   1d5000000 used 64 MB
+[page] [mem]   1d9000000 used 4 MB
+[page] [mem]   1d9400000 used 4 MB
+[page] [mem]   1d9800000 used 4 MB
+[page] [mem]   1d9c00000 used 4 MB
+[page] [mem]   1da000000 used 4 MB
+[page] [mem]   1da400000 used 4 MB
+[page] [mem]   1da800000 used 4 MB
+[page] [mem]   1dac00000 used 4 MB
+[page] [mem]   1db000000 used 4 MB
+[page] [mem]   1db400000 used 4 MB
+[page] [mem]   1db800000 used 4 MB
+[page] [mem]   1dbc00000 used 4 MB
+[page] [mem]   1dc000000 used 4 MB
+[page] [mem]   1dc400000 used 4 MB
+[page] [mem]   1dc800000 used 4 MB
+[page] [mem]   1dcc00000 used 4 MB
+[page] [mem]   1dd000000 used 4 MB
+[page] [mem]   1dd400000 used 4 MB
+[page] [mem]   1dd800000 used 4 MB
+[page] [mem]   1ddc00000 used 4 MB
+[page] [mem]   1de000000 used 4 MB
+[page] [mem]   1de400000 used 4 MB
+[page] [mem]   1de800000 used 4 MB
+[page] [mem]   1dec00000 used 4 MB
+[page] [mem]   1df000000 used 4 MB
+[page] [mem]   1df400000 used 4 MB
+[page] [mem]   1df800000 free 88 MB
+[page] [mem]   1e5000000 used 64 MB
+[page] [mem]   1e9000000 used 8 MB
+[page] [mem]   1ea070000 free 175 MB
+[page] [mem]   1f5000000 used 64 MB
+[page] [mem]   1f9000000 free 2160 MB (to the end)
+[page] [mem]   smaller blocks: 31 MB; memory below the page allocator: 104 MB
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 88 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 92 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 96 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 100 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 104 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 108 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved
+[page] [mem] folded region 1c0010000000 can't grow past 80 MB (wants 112 MB); 2050 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 32 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 15 MB used, 64 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 170010000000 at 180000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 180010000000 at 190000000: 251 MB used, 251 MB reserved
+[page] [mem]   region 190010000000 at 1a0000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 1a0010000000 at 1b0000000: 140 MB used, 140 MB reserved
+[page] [mem]   region 1b0010000000 at 1c0000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 1c0010000000 at 1d0000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1c5010000000 at 1d5000000: 168 MB used, 168 MB reserved
+[page] [mem]   region 1d5010000000 at 1e5000000: 80 MB used, 80 MB reserved
+[page] [mem]   region 1e5010000000 at 1f5000000: 16 MB used, 64 MB reserved

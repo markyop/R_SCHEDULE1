@@ -1,0 +1,27 @@
+game:     Schedule I (TVGS)
+platform: windows x64
+unity:    2022.3.62f2
+scripts:  IL2CPP
+exe:      Schedule I.exe
+metadata: E:\PLAYTAB RECOMPS\Schedule 1\src\Schedule I\Schedule I_Data\il2cpp_data\Metadata\global-metadata.dat
+status:   can be rebuilt for the web
+[unitykit] Schedule I.exe + 4 DLLs: baselib.dll, GameAssembly.dll, UnityPlayer.dll, lib_burst_generated.dll
+[unitykit] lifting again: changed mem_mb
+  schedule i.exe: 415 functions at 0x400000
+  unityplayer.dll: 59824 functions at 0x4b0000
+  baselib.dll: 1833 functions at 0x2320000
+  gameassembly.dll: 188529 functions at 0x2390000
+  lib_burst_generated.dll: 227 functions at 0x67e0000
+5 modules, 250828 functions (56.0s; Rust lifter: discovery 4.6s, lifting 47.4s)
+lifted into 2338 C files (56.2s), 552 instructions unsupported
+[unitykit] 250828 functions in 5 modules, 552 unsupported instructions, 0 system functions not implemented
+[unitykit] 105555 C# methods named (IL2CPP metadata v31) -> E:\PLAYTAB RECOMPS\Schedule 1\build\symbols.txt
+1 of 2339 game files to recompile; the rest are reused
+note: no C prototype for JS functions uewg_readback (left without a signature)
+game files: 117 listed, 7520 MB of game data served as 2371 MB (2 files updated, 38 MB written, the rest linked or unchanged)
+memory limit 14.0 GB: 10240 MB game memory, 320 MB download cache, 1536 MB video memory
+wasm build: E:\PLAYTAB RECOMPS\Schedule 1\build\web (webgpu, 45 files compiled, 313.1s, 785.1 MB wasm)
+
+done: E:\PLAYTAB RECOMPS\Schedule 1\build\web
+try it with:  python unitykit.py serve "E:\PLAYTAB RECOMPS\Schedule 1\build\web"  (or the Serve / Test page)
+EXIT 0

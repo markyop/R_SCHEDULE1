@@ -1,0 +1,428 @@
+{
+ "pad": {
+  "stick": {
+   "en": "Move",
+   "fr": "Se déplacer",
+   "es": "Moverse",
+   "de": "Bewegen",
+   "it": "Muoversi",
+   "pt": "Mover",
+   "pl": "Ruch",
+   "tr": "Hareket"
+  },
+  "lsb": {
+   "en": "Sprint (hold or toggle)",
+   "fr": "Courir (maintenir ou basculer)",
+   "es": "Correr (mantener o alternar)",
+   "de": "Sprinten (halten oder umschalten)",
+   "it": "Scattare (tieni o alterna)",
+   "pt": "Correr (segurar ou alternar)",
+   "pl": "Sprint (przytrzymaj lub przełącz)",
+   "tr": "Koş (basılı tut veya aç/kapat)"
+  },
+  "rstick": {
+   "en": "Look around",
+   "fr": "Regarder autour",
+   "es": "Mirar alrededor",
+   "de": "Umsehen",
+   "it": "Guardarsi intorno",
+   "pt": "Olhar ao redor",
+   "pl": "Rozglądanie się",
+   "tr": "Etrafa bak"
+  },
+  "a": {
+   "en": "Jump",
+   "fr": "Sauter",
+   "es": "Saltar",
+   "de": "Springen",
+   "it": "Saltare",
+   "pt": "Pular",
+   "pl": "Skok",
+   "tr": "Zıpla"
+  },
+  "b": {
+   "en": "Crouch",
+   "fr": "S’accroupir",
+   "es": "Agacharse",
+   "de": "Ducken",
+   "it": "Accovacciarsi",
+   "pt": "Agachar",
+   "pl": "Kucanie",
+   "tr": "Çömel"
+  },
+  "x": {
+   "en": "Interact · pick up · use",
+   "fr": "Interagir · ramasser · utiliser",
+   "es": "Interactuar · recoger · usar",
+   "de": "Interagieren · aufheben · benutzen",
+   "it": "Interagire · raccogliere · usare",
+   "pt": "Interagir · pegar · usar",
+   "pl": "Interakcja · podnoszenie · używanie",
+   "tr": "Etkileş · al · kullan"
+  },
+  "y": {
+   "en": "Phone (sell, texts, map, manage)",
+   "fr": "Téléphone (vendre, messages, carte, gérer)",
+   "es": "Teléfono (vender, mensajes, mapa, gestionar)",
+   "de": "Handy (verkaufen, Nachrichten, Karte, verwalten)",
+   "it": "Telefono (vendere, messaggi, mappa, gestire)",
+   "pt": "Celular (vender, mensagens, mapa, gerenciar)",
+   "pl": "Telefon (sprzedaż, wiadomości, mapa, zarządzanie)",
+   "tr": "Telefon (sat, mesajlar, harita, yönet)"
+  },
+  "lb": {
+   "en": "Flashlight",
+   "fr": "Lampe torche",
+   "es": "Linterna",
+   "de": "Taschenlampe",
+   "it": "Torcia",
+   "pt": "Lanterna",
+   "pl": "Latarka",
+   "tr": "El feneri"
+  },
+  "rb": {
+   "en": "Journal (deliveries, missions)",
+   "fr": "Journal (livraisons, missions)",
+   "es": "Diario (entregas, misiones)",
+   "de": "Journal (Lieferungen, Missionen)",
+   "it": "Diario (consegne, missioni)",
+   "pt": "Diário (entregas, missões)",
+   "pl": "Dziennik (dostawy, misje)",
+   "tr": "Günlük (teslimatlar, görevler)"
+  },
+  "rt": {
+   "en": "Use · click",
+   "fr": "Utiliser · cliquer",
+   "es": "Usar · clic",
+   "de": "Benutzen · klicken",
+   "it": "Usare · clic",
+   "pt": "Usar · clicar",
+   "pl": "Użyj · klik",
+   "tr": "Kullan · tıkla"
+  },
+  "lt": {
+   "en": "Hold to move furniture and objects",
+   "fr": "Maintenir pour déplacer meubles et objets",
+   "es": "Mantener para mover muebles y objetos",
+   "de": "Halten, um Möbel und Objekte zu bewegen",
+   "it": "Tieni per spostare mobili e oggetti",
+   "pt": "Segurar para mover móveis e objetos",
+   "pl": "Przytrzymaj, aby przesuwać meble i przedmioty",
+   "tr": "Mobilya ve nesneleri taşımak için basılı tut"
+  },
+  "view": {
+   "en": "Map",
+   "fr": "Carte",
+   "es": "Mapa",
+   "de": "Karte",
+   "it": "Mappa",
+   "pt": "Mapa",
+   "pl": "Mapa",
+   "tr": "Harita"
+  },
+  "menu": {
+   "en": "Pause menu",
+   "fr": "Menu pause",
+   "es": "Menú de pausa",
+   "de": "Pausenmenü",
+   "it": "Menu di pausa",
+   "pt": "Menu de pausa",
+   "pl": "Menu pauzy",
+   "tr": "Duraklatma menüsü"
+  },
+  "dpad": {
+   "en": "Left / right: held item · down: texts · up (hold): third-person view",
+   "fr": "Gauche / droite : objet en main · bas : messages · haut (maintenir) : vue à la troisième personne",
+   "es": "Izquierda / derecha: objeto en mano · abajo: mensajes · arriba (mantener): tercera persona",
+   "de": "Links / rechts: Gegenstand · unten: Nachrichten · oben (halten): Third-Person",
+   "it": "Sinistra / destra: oggetto · giù: messaggi · su (tieni): terza persona",
+   "pt": "Esquerda / direita: item · baixo: mensagens · cima (segurar): terceira pessoa",
+   "pl": "Lewo / prawo: przedmiot · dół: wiadomości · góra (przytrzymaj): widok z trzeciej osoby",
+   "tr": "Sol / sağ: eşya · aşağı: mesajlar · yukarı (basılı): üçüncü şahıs"
+  }
+ },
+ "keys": {
+  "KeyW": {
+   "en": "Move",
+   "fr": "Se déplacer",
+   "es": "Moverse",
+   "de": "Bewegen",
+   "it": "Muoversi",
+   "pt": "Mover",
+   "pl": "Ruch",
+   "tr": "Hareket"
+  },
+  "KeyA": {
+   "en": "Move",
+   "fr": "Se déplacer",
+   "es": "Moverse",
+   "de": "Bewegen",
+   "it": "Muoversi",
+   "pt": "Mover",
+   "pl": "Ruch",
+   "tr": "Hareket"
+  },
+  "KeyS": {
+   "en": "Move",
+   "fr": "Se déplacer",
+   "es": "Moverse",
+   "de": "Bewegen",
+   "it": "Muoversi",
+   "pt": "Mover",
+   "pl": "Ruch",
+   "tr": "Hareket"
+  },
+  "KeyD": {
+   "en": "Move",
+   "fr": "Se déplacer",
+   "es": "Moverse",
+   "de": "Bewegen",
+   "it": "Muoversi",
+   "pt": "Mover",
+   "pl": "Ruch",
+   "tr": "Hareket"
+  },
+  "Space": {
+   "en": "Jump",
+   "fr": "Sauter",
+   "es": "Saltar",
+   "de": "Springen",
+   "it": "Saltare",
+   "pt": "Pular",
+   "pl": "Skok",
+   "tr": "Zıpla"
+  },
+  "ShiftLeft": {
+   "en": "Sprint (hold or toggle)",
+   "fr": "Courir (maintenir ou basculer)",
+   "es": "Correr (mantener o alternar)",
+   "de": "Sprinten (halten oder umschalten)",
+   "it": "Scattare (tieni o alterna)",
+   "pt": "Correr (segurar ou alternar)",
+   "pl": "Sprint (przytrzymaj lub przełącz)",
+   "tr": "Koş (basılı tut veya aç/kapat)"
+  },
+  "ControlLeft": {
+   "en": "Crouch",
+   "fr": "S’accroupir",
+   "es": "Agacharse",
+   "de": "Ducken",
+   "it": "Accovacciarsi",
+   "pt": "Agachar",
+   "pl": "Kucanie",
+   "tr": "Çömel"
+  },
+  "KeyE": {
+   "en": "Interact · pick up · use",
+   "fr": "Interagir · ramasser · utiliser",
+   "es": "Interactuar · recoger · usar",
+   "de": "Interagieren · aufheben · benutzen",
+   "it": "Interagire · raccogliere · usare",
+   "pt": "Interagir · pegar · usar",
+   "pl": "Interakcja · podnoszenie · używanie",
+   "tr": "Etkileş · al · kullan"
+  },
+  "Tab": {
+   "en": "Phone (sell, texts, map, manage)",
+   "fr": "Téléphone (vendre, messages, carte, gérer)",
+   "es": "Teléfono (vender, mensajes, mapa, gestionar)",
+   "de": "Handy (verkaufen, Nachrichten, Karte, verwalten)",
+   "it": "Telefono (vendere, messaggi, mappa, gestire)",
+   "pt": "Celular (vender, mensagens, mapa, gerenciar)",
+   "pl": "Telefon (sprzedaż, wiadomości, mapa, zarządzanie)",
+   "tr": "Telefon (sat, mesajlar, harita, yönet)"
+  },
+  "KeyF": {
+   "en": "Flashlight",
+   "fr": "Lampe torche",
+   "es": "Linterna",
+   "de": "Taschenlampe",
+   "it": "Torcia",
+   "pt": "Lanterna",
+   "pl": "Latarka",
+   "tr": "El feneri"
+  },
+  "KeyM": {
+   "en": "Map",
+   "fr": "Carte",
+   "es": "Mapa",
+   "de": "Karte",
+   "it": "Mappa",
+   "pt": "Mapa",
+   "pl": "Mapa",
+   "tr": "Harita"
+  },
+  "KeyT": {
+   "en": "Check texts",
+   "fr": "Voir les messages",
+   "es": "Ver mensajes",
+   "de": "Nachrichten ansehen",
+   "it": "Vedere i messaggi",
+   "pt": "Ver mensagens",
+   "pl": "Sprawdź wiadomości",
+   "tr": "Mesajlara bak"
+  },
+  "KeyJ": {
+   "en": "Journal (deliveries, missions)",
+   "fr": "Journal (livraisons, missions)",
+   "es": "Diario (entregas, misiones)",
+   "de": "Journal (Lieferungen, Missionen)",
+   "it": "Diario (consegne, missioni)",
+   "pt": "Diário (entregas, missões)",
+   "pl": "Dziennik (dostawy, misje)",
+   "tr": "Günlük (teslimatlar, görevler)"
+  },
+  "KeyV": {
+   "en": "Third-person view (hold)",
+   "fr": "Vue à la troisième personne (maintenir)",
+   "es": "Vista en tercera persona (mantener)",
+   "de": "Third-Person-Ansicht (halten)",
+   "it": "Visuale in terza persona (tieni)",
+   "pt": "Visão em terceira pessoa (segurar)",
+   "pl": "Widok z trzeciej osoby (przytrzymaj)",
+   "tr": "Üçüncü kişi görünümü (basılı tut)"
+  },
+  "Escape": {
+   "en": "Pause menu",
+   "fr": "Menu pause",
+   "es": "Menú de pausa",
+   "de": "Pausenmenü",
+   "it": "Menu di pausa",
+   "pt": "Menu de pausa",
+   "pl": "Menu pauzy",
+   "tr": "Duraklatma menüsü"
+  },
+  "Digit1": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit2": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit3": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit4": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit5": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit6": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit7": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit8": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  },
+  "Digit9": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  }
+ },
+ "mouse": {
+  "move": {
+   "en": "Look around",
+   "fr": "Regarder autour",
+   "es": "Mirar alrededor",
+   "de": "Umsehen",
+   "it": "Guardarsi intorno",
+   "pt": "Olhar ao redor",
+   "pl": "Rozglądanie się",
+   "tr": "Etrafa bak"
+  },
+  "left": {
+   "en": "Use · click",
+   "fr": "Utiliser · cliquer",
+   "es": "Usar · clic",
+   "de": "Benutzen · klicken",
+   "it": "Usare · clic",
+   "pt": "Usar · clicar",
+   "pl": "Użyj · klik",
+   "tr": "Kullan · tıkla"
+  },
+  "right": {
+   "en": "Hold to move furniture and objects",
+   "fr": "Maintenir pour déplacer meubles et objets",
+   "es": "Mantener para mover muebles y objetos",
+   "de": "Halten, um Möbel und Objekte zu bewegen",
+   "it": "Tieni per spostare mobili e oggetti",
+   "pt": "Segurar para mover móveis e objetos",
+   "pl": "Przytrzymaj, aby przesuwać meble i przedmioty",
+   "tr": "Mobilya ve nesneleri taşımak için basılı tut"
+  },
+  "wheel": {
+   "en": "Change held item",
+   "fr": "Changer l’objet en main",
+   "es": "Cambiar el objeto en la mano",
+   "de": "Gegenstand in der Hand wechseln",
+   "it": "Cambiare l’oggetto in mano",
+   "pt": "Trocar o item na mão",
+   "pl": "Zmień trzymany przedmiot",
+   "tr": "Eldeki eşyayı değiştir"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+pieces/
+src/
+build/gen/
+build/wobj64/
+build/image.bin

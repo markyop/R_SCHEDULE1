@@ -1,0 +1,1062 @@
+[page] [PlayEngine] domain lock not configured (no public key / license URL): running unprotected. See docs/11-protection.md.
+[page] [sched] start, quality medium
+[page] [steam] no relay on this server (Unexpected end of JSON input): co-op stays on the LAN
+[page] [load] LoadLibrary(api-ms-win-core-synch-l1-2-0)
+[page] [load] LoadLibrary(api-ms-win-core-fibers-l1-1-1)
+[page] [load] LoadLibrary(kernel32)
+[page] [load] LoadLibrary(api-ms-win-core-fibers-l1-1-2)
+[page] [load] LoadLibrary(api-ms-win-core-winrt-l1-1-0.dll)
+[page] [load] LoadLibrary(api-ms-win-core-com-l1-1-1.dll)
+[page] [load] LoadLibrary(api-ms-win-core-winrt-string-l1-1-0.dll)
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region e0010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region f0010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 100010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 110000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 70310000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 110010000000
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4100): folded region 10110000000
+[page] [thread] 4104 created: start b632f0, parameter f0010214830, from a66f13 (stack eefdffd0, state 0x18329c9a0; creator state 0x18ed680)
+[page] [mem] 511 MB aligned reservation from 17dab70 (thread 4104): folded region 80310000000
+[page] [thread] 4108 created: start b632f0, parameter f0010214960, from a66f13 (stack eebcffd0, state 0x18369cdb0; creator state 0x18ed680)
+[page] [thread] 4112 created: start b632f0, parameter f0010214a90, from a66f13 (stack ee7bffd0, state 0x183a9d1c0; creator state 0x18ed680)
+[page] [load] LoadLibrary(GameAssembly.dll)
+[page] [load] LoadLibrary(api-ms-win-core-string-l1-1-0)
+[page] [load] LoadLibrary(api-ms-win-core-localization-l1-2-1)
+[page] [load] LoadLibrary(api-ms-win-core-datetime-l1-1-1)
+[page] [load] LoadLibrary(api-ms-win-core-localization-obsolete-l1-2-0)
+[page] [load] GetProcAddress(system, RoSetErrorReportingFlags) not implemented
+[page] [load] LoadLibrary(ole32.dll)
+[page] [load] GetProcAddress(ole32.dll, CoGetApartmentType) not implemented
+[page] [thread] 4116 created: start 2730ba0, parameter 6aabc50, from 272feaf (stack ed16ffd0, state 0x183e9d9f8; creator state 0x18ed680)
+[page] [thread] 4120 created: start b632f0, parameter f0010f8e750, from a29afa (stack ec33ffd0, state 0x1842b76c0; creator state 0x18ed680)
+[page] [thread] 4124 created: start b632f0, parameter f0010f8e7a8, from a29afa (stack ebf2ffd0, state 0x1846b7a60; creator state 0x18ed680)
+[page] [thread] 4128 created: start b632f0, parameter f0010f8e800, from a29afa (stack ebb1ffd0, state 0x184ab7e00; creator state 0x18ed680)
+[page] [thread] 4132 created: start b632f0, parameter f0010fe7bd0, from a29afa (stack eb70ffd0, state 0x184eb81a0; creator state 0x18ed680)
+[page] [thread] 4136 created: start b632f0, parameter f0010fe7c28, from a29afa (stack eb2fffd0, state 0x1852b8540; creator state 0x18ed680)
+[page] [thread] 4140 created: start b632f0, parameter f0010fe7c80, from a29afa (stack eaeeffd0, state 0x1856b88e0; creator state 0x18ed680)
+[page] [thread] 4144 created: start b632f0, parameter f0010fe7cd8, from a29afa (stack eaadffd0, state 0x185ab8c80; creator state 0x18ed680)
+[page] [thread] 4148 created: start b632f0, parameter f0010fe7d30, from a29afa (stack ea6cffd0, state 0x185eb9020; creator state 0x18ed680)
+[page] [thread] 4152 created: start b632f0, parameter f0010fe7d88, from a29afa (stack ea2bffd0, state 0x1862b93c0; creator state 0x18ed680)
+[page] [thread] 4156 created: start b632f0, parameter f0010fe7de0, from a29afa (stack e9eaffd0, state 0x1866b9760; creator state 0x18ed680)
+[page] [thread] 4160 created: start b632f0, parameter f0010fe7e38, from a29afa (stack e9a9ffd0, state 0x186ab9b00; creator state 0x18ed680)
+[page] [thread] 4164 created: start b632f0, parameter f0010fe7e90, from a29afa (stack e968ffd0, state 0x186eb9ea0; creator state 0x18ed680)
+[page] [thread] 4168 created: start b632f0, parameter f0010fe7ee8, from a29afa (stack e927ffd0, state 0x1872ba240; creator state 0x18ed680)
+[page] [thread] 4172 created: start b632f0, parameter f0010fe7f40, from a29afa (stack e8e6ffd0, state 0x1876ba5e0; creator state 0x18ed680)
+[page] [thread] 4176 created: start b632f0, parameter f0010fe7f98, from a29afa (stack e8a5ffd0, state 0x187aba980; creator state 0x18ed680)
+[page] [thread] 4180 created: start b632f0, parameter f0010fe7ff0, from a29afa (stack e864ffd0, state 0x187ebad20; creator state 0x18ed680)
+[page] [thread] 4184 created: start b632f0, parameter f0010fe8048, from a29afa (stack e823ffd0, state 0x1882bb0c0; creator state 0x18ed680)
+[page] [thread] 4188 created: start b632f0, parameter f0010fe80a0, from a29afa (stack e7e2ffd0, state 0x1886bb460; creator state 0x18ed680)
+[page] [thread] 4192 created: start b632f0, parameter f0010fe80f8, from a29afa (stack e7a1ffd0, state 0x188abb800; creator state 0x18ed680)
+[page] [thread] 4196 created: start b632f0, parameter f0010fffb80, from a5e6f0 (stack e760ffd0, state 0x188ebbc10; creator state 0x18ed680)
+[page] [thread] 4200 created: start b632f0, parameter 110004558, from a5ec24 (stack e71fffd0, state 0x1892bbfe8; creator state 0x18ed680)
+[page] [load] LoadLibrary(iphlpapi.dll)
+[page] [load] LoadLibrary(NVUnityPlugin) failed
+[page] Failed to load 'NVUnityPlugin', expected x64 architecture, but was Unknown architecture. You must recompile your plugin for x64 architecture.
+[page] [load] LoadLibrary(shcore.dll) failed
+[page] [load] LoadLibrary(d3d11.dll)
+[page] [load] LoadLibrary(dxgi.dll)
+[page] [webgpu] GPU: amd / rdna-2; features: texture-compression-bc texture-compression-bc-sliced-3d float32-filterable float32-blendable rg11b10ufloat-renderable depth32float-stencil8 depth-clip-control indirect-first-instance texture-formats-tier1 texture-formats-tier2 texture-component-swizzle dual-source-blending
+[page] [d3d11] device ready (WebGPU backend)
+[page] d3d11: QueryInterface(IDXGIFactory5) failed (80004002).
+[page] [thread] 4204 created: start b632f0, parameter e00100a06d0, from 1560075 (stack e6deffd0, state 0x18d6c4a98; creator state 0x18ed680)
+[page] [sched] saves package: 208 bytes, 1 file(s)
+[page] Failed to save a temporary cursor file to 'C:\Temp\' because this directory does not exist.
+[page] [com] CoCreateInstance: no class {4DF0C730-DF9D-4AE3-9153-AA6B82E9795A}
+[page] [wasapi] stream: 2 ch, 16 bit, 2400 frame buffer
+[page] [thread] 4208 created: start 1cdbea0, parameter 7259390, from 1cdc043 (stack e69dffd0, state 0x18dae2b80; creator state 0x18ed680)
+[page] [load] LoadLibrary(api-ms-win-appmodel-runtime-l1-1-2)
+[page] [load] LoadLibrary(avrt.dll) failed
+[page] [thread] 4212 created: start 1cdbea0, parameter 725ded0, from 1cdc043 (stack e65cffd0, state 0x18defc7b0; creator state 0x18ed680)
+[page] [thread] 4220 created: start 1cdbea0, parameter 7267010, from 1cdc043 (stack e5daffd0, state 0x18e716730; creator state 0x18ed680)
+[page] [load] LoadLibrary(shell32.dll)
+[page] Dedicated video D3D11 device multithread protection failed (error: 0x80004002). Will use software video decoding.
+[page] [load] LoadLibrary(lib_burst_generated.dll)
+[page] [load] LoadLibrary(User32.dll)
+[page] [load] LoadLibrary(xinput1_4.dll)
+[page] [thread] 4224 created: start b632f0, parameter f001003d338, from f851ce (stack e599ffd0, state 0x18eb8c218; creator state 0x18ed680)
+[page] Windows.Gaming.Input failed to initialize (Might not be available), fallback to XInputUsing XInput
+[page] [thread] 4228 created: start b632f0, parameter f001003d100, from eb604d (stack e558ffd0, state 0x18ef8c5b8; creator state 0x18ed680)
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 6 flags 0 hwnd 20010
+[page] [load] LoadLibrary(xinput1_3.dll)
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [d3d11] swapchain 1600x900
+[page] [d3d11] swapchain 1600x900
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 6 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 6 flags 0 hwnd 20010
+[page] [rawinput] register page 1 usage 2 flags 0 hwnd 20010
+[page] [thread] 4232 created: start b632f0, parameter f00135400e0, from a8b1be (stack e517ffd0, state 0x18f3917b0; creator state 0x18ed680)
+[page] [sched] saves package: 1796 bytes, 1 file(s)
+[page] [load] LoadLibrary(BCrypt)
+[page] [load] GetProcAddress(bcrypt.dll, UnitySetGraphicsDevice) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityRenderEvent) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityGetAudioEffectDefinitions) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityPluginLoad) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityPluginUnload) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityRenderingExtEvent) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityRenderingExtQuery) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnityShaderCompilerExtEvent) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, UnitySetEventQueue) not implemented
+[page] [load] GetProcAddress(bcrypt.dll, BCryptGenRandomW) not implemented
+[page] The referenced script on this Behaviour (Game Object 'PalletSlot (2)') is missing!
+[page] The referenced script on this Behaviour (Game Object 'BoundingBox') is missing!
+[page] The referenced script on this Behaviour (Game Object 'PalletSlot (1)') is missing!
+[page] The referenced script on this Behaviour (Game Object 'PalletSlot') is missing!
+[page] The referenced script on this Behaviour (Game Object 'Equippable_Storable') is missing!
+[page] The referenced script on this Behaviour (Game Object 'Pallet') is missing!
+[page] The referenced script on this Behaviour (Game Object 'ForkDetection') is missing!
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 82 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem]   08ce0000 free 116 MB
+[page] [mem]   10100000 used 64 MB
+[page] [mem]   14100000 used 4 MB
+[page] [mem]   14500000 used 4 MB
+[page] [mem]   14900000 used 4 MB
+[page] [mem]   14d00000 used 4 MB
+[page] [mem]   15100000 used 4 MB
+[page] [mem]   15500000 used 4 MB
+[page] [mem]   15900000 used 4 MB
+[page] [mem]   15d00000 used 4 MB
+[page] [mem]   16100000 used 4 MB
+[page] [mem]   16500000 used 4 MB
+[page] [mem]   16900000 used 4 MB
+[page] [mem]   16d00000 used 4 MB
+[page] [mem]   17100000 used 4 MB
+[page] [mem]   17500000 used 4 MB
+[page] [mem]   17900000 used 4 MB
+[page] [mem]   17d00000 used 4 MB
+[page] [mem]   18100000 used 4 MB
+[page] [mem]   18500000 used 4 MB
+[page] [mem]   18900000 used 4 MB
+[page] [mem]   18d00000 used 4 MB
+[page] [mem]   19100000 used 4 MB
+[page] [mem]   19500000 used 4 MB
+[page] [mem]   19900000 used 4 MB
+[page] [mem]   19d00000 used 4 MB
+[page] [mem]   1a100000 used 4 MB
+[page] [mem]   1a500000 used 4 MB
+[page] [mem]   1a900000 used 4 MB
+[page] [mem]   1ad00000 used 4 MB
+[page] [mem]   1b100000 used 4 MB
+[page] [mem]   1b500000 used 4 MB
+[page] [mem]   1b900000 used 4 MB
+[page] [mem]   1bd00000 used 4 MB
+[page] [mem]   1c100000 used 4 MB
+[page] [mem]   1c500000 used 4 MB
+[page] [mem]   1c900000 used 4 MB
+[page] [mem]   1cd00000 used 4 MB
+[page] [mem]   1d100000 used 4 MB
+[page] [mem]   1d500000 used 4 MB
+[page] [mem]   1d900000 used 4 MB
+[page] [mem]   1dd00000 used 4 MB
+[page] [mem]   1e100000 used 4 MB
+[page] [mem]   1e500000 used 4 MB
+[page] [mem]   1e900000 used 4 MB
+[page] [mem]   1ed00000 used 4 MB
+[page] [mem]   1f100000 used 4 MB
+[page] [mem]   1f500000 used 4 MB
+[page] [mem]   1f900000 used 4 MB
+[page] [mem]   1fd00000 used 4 MB
+[page] [mem]   20100000 used 64 MB
+[page] [mem]   24100000 used 16 MB
+[page] [mem]   25100000 used 16 MB
+[page] [mem]   26100000 used 16 MB
+[page] [mem]   27100000 free 144 MB
+[page] [mem]   30100000 used 64 MB
+[page] [mem]   34300000 free 14 MB
+[page] [mem]   35100000 used 64 MB
+[page] [mem]   39100000 used 7 MB
+[page] [mem]   398e0000 used 8 MB
+[page] [mem]   3a0e0000 used 8 MB
+[page] [mem]   3a8e0000 used 8 MB
+[page] [mem]   3b0e0000 used 7 MB
+[page] [mem]   3b8d0000 used 7 MB
+[page] [mem]   3c0b0000 used 8 MB
+[page] [mem]   3c8b0000 used 7 MB
+[page] [mem]   3d090000 used 8 MB
+[page] [mem]   3d890000 used 5 MB
+[page] [mem]   3dda0000 free 115 MB
+[page] [mem]   45100000 used 64 MB
+[page] [mem]   49100000 used 36 MB
+[page] [mem]   4b510000 used 12 MB
+[page] [mem]   4c130000 used 12 MB
+[page] [mem]   4cd50000 used 12 MB
+[page] [mem]   4d970000 used 12 MB
+[page] [mem]   4e5a0000 used 12 MB
+[page] [mem]   4f1c0000 used 12 MB
+[page] [mem]   4fde0000 used 12 MB
+[page] [mem]   50a00000 used 12 MB
+[page] [mem]   51620000 used 12 MB
+[page] [mem]   52240000 used 12 MB
+[page] [mem]   52e70000 used 12 MB
+[page] [mem]   53a90000 used 12 MB
+[page] [mem]   546b0000 free 10 MB
+[page] [mem]   55100000 used 64 MB
+[page] [mem]   59100000 used 4 MB
+[page] [mem]   59500000 used 4 MB
+[page] [mem]   59900000 used 4 MB
+[page] [mem]   59d00000 used 4 MB
+[page] [mem]   5a100000 used 4 MB
+[page] [mem]   5a500000 used 4 MB
+[page] [mem]   5a900000 used 4 MB
+[page] [mem]   5ad00000 used 4 MB
+[page] [mem]   5b100000 used 4 MB
+[page] [mem]   5b500000 used 4 MB
+[page] [mem]   5b900000 used 4 MB
+[page] [mem]   5bd00000 used 4 MB
+[page] [mem]   5c100000 used 4 MB
+[page] [mem]   5c500000 used 4 MB
+[page] [mem]   5c900000 used 4 MB
+[page] [mem]   5cd00000 used 4 MB
+[page] [mem]   5d100000 used 4 MB
+[page] [mem]   5d500000 used 4 MB
+[page] [mem]   5d900000 used 4 MB
+[page] [mem]   5dd00000 used 4 MB
+[page] [mem]   5e100000 used 4 MB
+[page] [mem]   5e500000 used 4 MB
+[page] [mem]   5e900000 used 4 MB
+[page] [mem]   5ed00000 used 4 MB
+[page] [mem]   5f100000 used 4 MB
+[page] [mem]   5f500000 used 4 MB
+[page] [mem]   5f900000 free 88 MB
+[page] [mem]   65100000 used 64 MB
+[page] [mem]   69100000 used 4 MB
+[page] [mem]   69500000 used 4 MB
+[page] [mem]   69900000 used 4 MB
+[page] [mem]   69d00000 used 4 MB
+[page] [mem]   6a100000 used 4 MB
+[page] [mem]   6a500000 used 4 MB
+[page] [mem]   6a900000 used 4 MB
+[page] [mem]   6ad00000 used 4 MB
+[page] [mem]   6b100000 used 4 MB
+[page] [mem]   6b500000 used 4 MB
+[page] [mem]   6b900000 used 4 MB
+[page] [mem]   6bd00000 used 4 MB
+[page] [mem]   6c100000 used 4 MB
+[page] [mem]   6c500000 used 4 MB
+[page] [mem]   6c900000 used 4 MB
+[page] [mem]   6cd00000 used 4 MB
+[page] [mem]   6d100000 used 4 MB
+[page] [mem]   6d500000 used 4 MB
+[page] [mem]   6d900000 used 4 MB
+[page] [mem]   6dd00000 used 4 MB
+[page] [mem]   6e100000 used 4 MB
+[page] [mem]   6e500000 used 4 MB
+[page] [mem]   6e900000 used 4 MB
+[page] [mem]   6ed00000 used 4 MB
+[page] [mem]   6f100000 used 4 MB
+[page] [mem]   6f500000 used 4 MB
+[page] [mem]   6f900000 used 4 MB
+[page] [mem]   6fd00000 used 4 MB
+[page] [mem]   70100000 used 4 MB
+[page] [mem]   70500000 used 4 MB
+[page] [mem]   70900000 used 4 MB
+[page] [mem]   70d00000 used 4 MB
+[page] [mem]   71100000 free 64 MB
+[page] [mem]   75100000 used 64 MB
+[page] [mem]   79100000 used 8 MB
+[page] [mem]   799e0000 used 12 MB
+[page] [mem]   7a600000 used 12 MB
+[page] [mem]   7b220000 used 12 MB
+[page] [mem]   7be40000 free 64 MB
+[page] [mem]   7ff00000 used 4 MB
+[page] [mem]   80300000 used 64 MB
+[page] [mem]   84300000 free 192 MB
+[page] [mem]   90300000 used 64 MB
+[page] [mem]   94300000 free 192 MB
+[page] [mem]   a0300000 used 64 MB
+[page] [mem]   a4680000 used 8 MB
+[page] [mem]   a4e80000 used 8 MB
+[page] [mem]   a5680000 used 8 MB
+[page] [mem]   a5e80000 used 8 MB
+[page] [mem]   a6680000 used 8 MB
+[page] [mem]   a6e80000 used 7 MB
+[page] [mem]   a7670000 used 8 MB
+[page] [mem]   a7e70000 used 7 MB
+[page] [mem]   a8660000 used 7 MB
+[page] [mem]   a8e50000 used 8 MB
+[page] [mem]   a9650000 used 7 MB
+[page] [mem]   a9e40000 used 8 MB
+[page] [mem]   aa640000 used 7 MB
+[page] [mem]   aae30000 used 8 MB
+[page] [mem]   ab630000 used 8 MB
+[page] [mem]   abe30000 used 7 MB
+[page] [mem]   ac620000 used 8 MB
+[page] [mem]   ace20000 used 8 MB
+[page] [mem]   ad620000 used 7 MB
+[page] [mem]   ade10000 used 8 MB
+[page] [mem]   ae610000 used 8 MB
+[page] [mem]   aee10000 used 8 MB
+[page] [mem]   af610000 used 7 MB
+[page] [mem]   afe00000 free 5 MB
+[page] [mem]   b0300000 used 64 MB
+[page] [mem]   b4300000 used 8 MB
+[page] [mem]   b5b50000 used 8 MB
+[page] [mem]   b6350000 used 8 MB
+[page] [mem]   b6eb0000 used 8 MB
+[page] [mem]   b76b0000 used 8 MB
+[page] [mem]   b7eb0000 used 8 MB
+[page] [mem]   b86b0000 used 8 MB
+[page] [mem]   b9590000 used 8 MB
+[page] [mem]   b9d90000 used 7 MB
+[page] [mem]   ba580000 used 14 MB
+[page] [mem]   bb390000 used 8 MB
+[page] [mem]   bbb90000 used 8 MB
+[page] [mem]   bc390000 used 8 MB
+[page] [mem]   bcb90000 used 8 MB
+[page] [mem]   bd390000 used 8 MB
+[page] [mem]   bdb90000 used 8 MB
+[page] [mem]   be390000 used 8 MB
+[page] [mem]   beb90000 used 7 MB
+[page] [mem]   bf380000 used 8 MB
+[page] [mem]   bfb80000 free 7 MB
+[page] [mem]   c0300000 used 64 MB
+[page] [mem]   c4300000 free 192 MB
+[page] [mem]   d0300000 used 64 MB
+[page] [mem]   d4300000 used 4 MB
+[page] [mem]   d4700000 used 4 MB
+[page] [mem]   d4b00000 used 4 MB
+[page] [mem]   d4f00000 used 4 MB
+[page] [mem]   d5300000 used 4 MB
+[page] [mem]   d5700000 used 4 MB
+[page] [mem]   d5b00000 used 4 MB
+[page] [mem]   d5f00000 used 4 MB
+[page] [mem]   d6300000 used 4 MB
+[page] [mem]   d6700000 used 4 MB
+[page] [mem]   d6b00000 used 4 MB
+[page] [mem]   d6f00000 used 4 MB
+[page] [mem]   d7300000 used 4 MB
+[page] [mem]   d7700000 used 4 MB
+[page] [mem]   d7b00000 used 4 MB
+[page] [mem]   d7f00000 used 4 MB
+[page] [mem]   d8300000 used 4 MB
+[page] [mem]   d8700000 used 4 MB
+[page] [mem]   d8b00000 used 4 MB
+[page] [mem]   d8f00000 used 4 MB
+[page] [mem]   d9300000 used 4 MB
+[page] [mem]   d9700000 used 4 MB
+[page] [mem]   d9b00000 used 4 MB
+[page] [mem]   d9f00000 used 4 MB
+[page] [mem]   da300000 used 4 MB
+[page] [mem]   da700000 used 4 MB
+[page] [mem]   dab00000 used 4 MB
+[page] [mem]   daf00000 used 4 MB
+[page] [mem]   db300000 used 4 MB
+[page] [mem]   db700000 used 4 MB
+[page] [mem]   dbb00000 used 4 MB
+[page] [mem]   dbf00000 used 4 MB
+[page] [mem]   dc300000 used 4 MB
+[page] [mem]   dc700000 used 4 MB
+[page] [mem]   dcb00000 used 4 MB
+[page] [mem]   dcf00000 used 4 MB
+[page] [mem]   dd300000 used 4 MB
+[page] [mem]   dd700000 used 4 MB
+[page] [mem]   ddb00000 used 4 MB
+[page] [mem]   ddf00000 used 4 MB
+[page] [mem]   de300000 used 4 MB
+[page] [mem]   de700000 used 4 MB
+[page] [mem]   deb00000 used 4 MB
+[page] [mem]   def00000 used 4 MB
+[page] [mem]   df300000 used 4 MB
+[page] [mem]   df700000 used 4 MB
+[page] [mem]   dfb00000 used 4 MB
+[page] [mem]   dff00000 used 4 MB
+[page] [mem]   e0300000 free 9 MB
+[page] [mem]   e0cd0000 used 16 MB
+[page] [mem]   e1cd0000 used 13 MB
+[page] [mem]   e2a30000 used 10 MB
+[page] [mem]   e3430000 used 7 MB
+[page] [mem]   e3ba0000 used 5 MB
+[page] [mem]   e4140000 used 4 MB
+[page] [mem]   e4570000 used 8 MB
+[page] [mem]   e4d80000 used 4 MB
+[page] [mem]   e5190000 used 4 MB
+[page] [mem]   e55a0000 used 4 MB
+[page] [mem]   e59b0000 used 4 MB
+[page] [mem]   e5dc0000 used 4 MB
+[page] [mem]   e61d0000 used 4 MB
+[page] [mem]   e65e0000 used 4 MB
+[page] [mem]   e69f0000 used 4 MB
+[page] [mem]   e6e00000 used 4 MB
+[page] [mem]   e7210000 used 4 MB
+[page] [mem]   e7620000 used 4 MB
+[page] [mem]   e7a30000 used 4 MB
+[page] [mem]   e7e40000 used 4 MB
+[page] [mem]   e8250000 used 4 MB
+[page] [mem]   e8660000 used 4 MB
+[page] [mem]   e8a70000 used 4 MB
+[page] [mem]   e8e80000 used 4 MB
+[page] [mem]   e9290000 used 4 MB
+[page] [mem]   e96a0000 used 4 MB
+[page] [mem]   e9ab0000 used 4 MB
+[page] [mem]   e9ec0000 used 4 MB
+[page] [mem]   ea2d0000 used 4 MB
+[page] [mem]   ea6e0000 used 4 MB
+[page] [mem]   eaaf0000 used 4 MB
+[page] [mem]   eaf00000 used 4 MB
+[page] [mem]   eb310000 used 4 MB
+[page] [mem]   eb720000 used 4 MB
+[page] [mem]   ebb30000 used 4 MB
+[page] [mem]   ebf40000 used 4 MB
+[page] [mem]   ec350000 free 4 MB
+[page] [mem]   ec760000 used 6 MB
+[page] [mem]   ecd70000 used 4 MB
+[page] [mem]   ed180000 used 18 MB
+[page] [mem]   ee3c0000 used 4 MB
+[page] [mem]   ee7d0000 used 4 MB
+[page] [mem]   eebe0000 used 4 MB
+[page] [mem]   eeff0000 used 16 MB
+[page] [mem]   f0000000 used 64 MB
+[page] [mem]   f4000000 free 192 MB
+[page] [mem]   100000000 used 64 MB
+[page] [mem]   104000000 free 192 MB
+[page] [mem]   110000000 used 64 MB
+[page] [mem]   114000000 free 192 MB
+[page] [mem]   120000000 used 64 MB
+[page] [mem]   124000000 free 192 MB
+[page] [mem]   130000000 used 64 MB
+[page] [mem]   134000000 free 192 MB
+[page] [mem]   140000000 used 64 MB
+[page] [mem]   144000000 free 192 MB
+[page] [mem]   150000000 used 64 MB
+[page] [mem]   154000000 used 4 MB
+[page] [mem]   154400000 used 4 MB
+[page] [mem]   154800000 used 4 MB
+[page] [mem]   154c00000 used 4 MB
+[page] [mem]   155000000 used 4 MB
+[page] [mem]   155400000 used 4 MB
+[page] [mem]   155800000 used 4 MB
+[page] [mem]   155c00000 used 4 MB
+[page] [mem]   156000000 used 4 MB
+[page] [mem]   156400000 used 4 MB
+[page] [mem]   156800000 used 4 MB
+[page] [mem]   156c00000 used 4 MB
+[page] [mem]   157000000 used 4 MB
+[page] [mem]   157400000 used 4 MB
+[page] [mem]   157800000 used 4 MB
+[page] [mem]   157c00000 used 4 MB
+[page] [mem]   158000000 used 4 MB
+[page] [mem]   158400000 used 4 MB
+[page] [mem]   158800000 used 4 MB
+[page] [mem]   158c00000 used 4 MB
+[page] [mem]   159000000 used 4 MB
+[page] [mem]   159400000 used 4 MB
+[page] [mem]   159800000 used 4 MB
+[page] [mem]   159c00000 used 4 MB
+[page] [mem]   15a000000 used 4 MB
+[page] [mem]   15a400000 used 4 MB
+[page] [mem]   15a800000 used 4 MB
+[page] [mem]   15ac00000 used 4 MB
+[page] [mem]   15b000000 used 4 MB
+[page] [mem]   15b400000 used 4 MB
+[page] [mem]   15b800000 used 4 MB
+[page] [mem]   15bc00000 used 4 MB
+[page] [mem]   15c000000 used 4 MB
+[page] [mem]   15c400000 used 4 MB
+[page] [mem]   15c800000 used 4 MB
+[page] [mem]   15cc00000 used 4 MB
+[page] [mem]   15d000000 used 4 MB
+[page] [mem]   15d400000 used 4 MB
+[page] [mem]   15d800000 used 4 MB
+[page] [mem]   15dc00000 used 4 MB
+[page] [mem]   15e000000 used 4 MB
+[page] [mem]   15e400000 used 4 MB
+[page] [mem]   15e800000 used 4 MB
+[page] [mem]   15ec00000 used 4 MB
+[page] [mem]   15f000000 used 4 MB
+[page] [mem]   15f400000 used 4 MB
+[page] [mem]   15f800000 used 4 MB
+[page] [mem]   15fc00000 used 4 MB
+[page] [mem]   160000000 used 64 MB
+[page] [mem]   164000000 used 8 MB
+[page] [mem]   164800000 used 8 MB
+[page] [mem]   165000000 used 8 MB
+[page] [mem]   165800000 used 8 MB
+[page] [mem]   166000000 used 5 MB
+[page] [mem]   1665c0000 used 4 MB
+[page] [mem]   166a40000 used 8 MB
+[page] [mem]   167240000 used 8 MB
+[page] [mem]   167a40000 used 8 MB
+[page] [mem]   168240000 used 8 MB
+[page] [mem]   168a40000 used 8 MB
+[page] [mem]   169240000 used 8 MB
+[page] [mem]   169a40000 used 5 MB
+[page] [mem]   169fa0000 free 96 MB
+[page] [mem]   170000000 used 64 MB
+[page] [mem]   174000000 free 192 MB (to the end)
+[page] [mem]   smaller blocks: 68 MB; memory below the page allocator: 104 MB
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 98 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 114 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 130 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 146 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 162 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 178 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] [mem] folded region 20110000000 can't grow past 66 MB (wants 194 MB); 3484 MB of guest memory in use
+[page] [mem]   region e0010000000 at f0000000: 4 MB used, 64 MB reserved
+[page] [mem]   region f0010000000 at 100000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 100010000000 at 110000000: 16 MB used, 64 MB reserved
+[page] [mem]   region 110000000 at 10100000: 256 MB used, 256 MB reserved
+[page] [mem]   region 70310000000 at 80300000: 2 MB used, 64 MB reserved
+[page] [mem]   region 110010000000 at 120000000: 12 MB used, 64 MB reserved
+[page] [mem]   region 10110000000 at 20100000: 112 MB used, 112 MB reserved
+[page] [mem]   region 80310000000 at 90300000: 29 MB used, 64 MB reserved
+[page] [mem]   region 120010000000 at 130000000: 64 MB used, 64 MB reserved
+[page] [mem]   region 20110000000 at 30100000: 66 MB used, 66 MB reserved
+[page] [mem]   region 90310000000 at a0300000: 251 MB used, 251 MB reserved
+[page] [mem]   region 130010000000 at 140000000: 22 MB used, 64 MB reserved
+[page] [mem]   region 25110000000 at 35100000: 140 MB used, 140 MB reserved
+[page] [mem]   region 35110000000 at 45100000: 245 MB used, 245 MB reserved
+[page] [mem]   region 140010000000 at 150000000: 256 MB used, 256 MB reserved
+[page] [mem]   region 45110000000 at 55100000: 168 MB used, 168 MB reserved
+[page] [mem]   region a0310000000 at b0300000: 248 MB used, 248 MB reserved
+[page] [mem]   region b0310000000 at c0300000: 16 MB used, 64 MB reserved
+[page] [mem]   region 150010000000 at 160000000: 159 MB used, 159 MB reserved
+[page] [mem]   region c0310000000 at d0300000: 256 MB used, 256 MB reserved
+[page] [mem]   region 55110000000 at 65100000: 192 MB used, 192 MB reserved
+[page] [mem]   region 160010000000 at 170000000: 2 MB used, 64 MB reserved
+[page] [mem]   region 65110000000 at 75100000: 109 MB used, 109 MB reserved
+[page] Invalid memory pointer was detected in ThreadsafeLinearAllocator::Deallocate!
+[page] [webgpu] frame 1 (2 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 1.0 passes (0.0 reopened), 4739.0 buffer writes (34011 KiB), 0.0 ring copies, 15373.0 texture uploads, 7.0 bind groups made, 2 draws
+[page] [hitch] 35556 ms frame, 15529 switches, idle 20349 ms: main 10139 ms, Loading.PreloadManager 8843 ms, UnityGfxDeviceWorker 1128 ms, Loading.AsyncRead 364 ms, thread 232 ms, idle waiting on critical section 1078 ms, wait 219 ms, file download 19048 ms,
+[page] [thread] 4236 created: start b632f0, parameter f0013d19d50, from a29afa (stack ec74ffd0, state 0x18fd6f080; creator state 0x18ed680)
+[page] [load] LoadLibrary(steam_api64.dll)
+[page] [load] GetProcAddress(steam_api64.dll, UnitySetGraphicsDevice) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderEvent) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityGetAudioEffectDefinitions) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityPluginLoad) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityPluginUnload) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderingExtEvent) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderingExtQuery) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityShaderCompilerExtEvent) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnitySetEventQueue) not implemented
+[page] [load] LoadLibrary(C:/Schedule I_Data/Plugins\x86_64/steam_api64.dll)
+[page] [load] GetProcAddress(steam_api64.dll, UnitySetGraphicsDevice) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderEvent) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityGetAudioEffectDefinitions) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityPluginLoad) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityPluginUnload) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderingExtEvent) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityRenderingExtQuery) not implemented
+[page] [load] GetProcAddress(steam_api64.dll, UnityShaderCompilerExtEvent) not implemented
+[page] [steam] no relay: Steam is not available in the browser
+[page] [Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.
+[page] [thread] 4240 created: start 2730ba0, parameter 8d73b70, from 272feaf (stack e0cbffd0, state 0x18fd70398; creator state 0x18ed680)
+[page] [thread] 4244 created: start 2730ba0, parameter 8d73dd0, from 272feaf (stack e08affd0, state 0x18fd70848; creator state 0x18ed680)
+[page] [load] LoadLibrary(ntdll)
+[page] [load] GetProcAddress(ntdll.dll, UnitySetGraphicsDevice) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityRenderEvent) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityGetAudioEffectDefinitions) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityPluginLoad) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityPluginUnload) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityRenderingExtEvent) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityRenderingExtQuery) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityShaderCompilerExtEvent) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnitySetEventQueue) not implemented
+[page] [sched] saves package: 2113 bytes, 1 file(s)
+[page] [thread] 4248 created: start 1cdbea0, parameter 8d8dc30, from 1cdc043 (stack c88bffd0, state 0x192727b98; creator state 0x1856b88e0)
+[page] [hitch] 3189 ms frame, 1510 switches, idle 232 ms: main 2629 ms, Loading.PreloadManager 238 ms, Background Job.Worker 2 19 ms, UnityGfxDeviceWorker 16 ms, CloudJob.Worker 0 14 ms, idle waiting on wait 24 ms, file download 209 ms,
+[page] Curl error 6: Could not resolve host: config.uca.cloud.unity3d.com
+[page] [thread] 4252 created: start 1cdbea0, parameter 8da0b70, from 1cdc043 (stack c92dffd0, state 0x1927101b0; creator state 0x1856b88e0)
+[page] ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+[page] [thread] 4256 created: start 1cdbea0, parameter 8da3430, from 1cdc043 (stack c92dffd0, state 0x1927104d8; creator state 0x1856b88e0)
+[page] Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[page] Curl error 6: Could not resolve host: perf-events.cloud.unity3d.com
+[page] [thread] 4260 created: start 1cdbea0, parameter 8da33d0, from 1cdc043 (stack c92dffd0, state 0x192710800; creator state 0x18ed680)
+[page] [hitch] 846 ms frame: 78 new shaders, 47 new pipelines (this frame and the one before), 0 GPU readbacks, 8.1 MB in 2 downloads (36 ms waiting)
+[page] [hitch] 856 ms frame, 701 switches, idle 28 ms: main 621 ms, UnityGfxDeviceWorker 117 ms, thread 27 ms, Job.Worker 2 16 ms, CloudJob.Worker 0 12 ms, idle waiting on file download 26 ms,
+[page] [thread] 4264 created: start 1cdbea0, parameter 8debaf0, from 1cdc043 (stack c88bffd0, state 0x192ca4aa0; creator state 0x1856b88e0)
+[page] Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[page] [hitch] 129 ms frame: 78 new shaders, 47 new pipelines (this frame and the one before), 0 GPU readbacks, 2.2 MB in 2 downloads (36 ms waiting)
+[page] [hitch] 120 ms frame, 69 switches, idle 1 ms: main 95 ms, UnityGfxDeviceWorker 13 ms, thread 6 ms, Background Job.Worker 2 2 ms, idle waiting on
+[page] [hitch] 173 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.9 MB in 3 downloads (78 ms waiting)
+[page] [hitch] 173 ms frame, 151 switches, idle 17 ms: UnityGfxDeviceWorker 71 ms, main 44 ms, thread 33 ms, Job.Worker 2 4 ms, thread 3 ms, idle waiting on file download 17 ms,
+[page] [hitch] 142 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.0 MB in 2 downloads (58 ms waiting)
+[page] [hitch] 142 ms frame, 180 switches, idle 0 ms: main 87 ms, UnityGfxDeviceWorker 37 ms, thread 14 ms, idle waiting on
+[page] [hitch] 465 ms frame, 33 switches, idle 1 ms: UnityGfxDeviceWorker 451 ms, main 11 ms, idle waiting on
+[page] [thread] 4268 created: start 1cdbea0, parameter 8df0eb0, from 1cdc043 (stack c88bffd0, state 0x192f21278; creator state 0x1856b88e0)
+[page] Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[page] [hitch] 468 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 0 downloads (0 ms waiting)
+[page] [hitch] 119 ms frame, 194 switches, idle 0 ms: UnityGfxDeviceWorker 101 ms, main 11 ms, thread 4 ms, idle waiting on
+[page] [hitch] 118 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 0 downloads (0 ms waiting)
+[page] [hitch] GPU took 1513 ms for a frame: 58 textures made (30.9 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 1393 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 1223 ms for a frame: 1 textures made (1.0 Mpx), 1.3 MB uploaded
+[page] [hitch] GPU took 1081 ms for a frame: 1 textures made (1.0 Mpx), 1.3 MB uploaded
+[page] [hitch] GPU took 995 ms for a frame: 2 textures made (5.2 Mpx), 6.7 MB uploaded
+[page] [hitch] GPU took 959 ms for a frame: 1 textures made (1.0 Mpx), 1.3 MB uploaded
+[page] [hitch] GPU took 942 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 924 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 883 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 861 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 843 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 823 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 804 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 806 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 791 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 754 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 732 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 719 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 704 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 689 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 677 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 639 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 174 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [sched] saves package: 3364 bytes, 2 file(s)
+[page] [webgpu] per frame: 116 draws, 0 GS draws, CB ring 270 KB (100 hits, 20 unchanged, 340 shared, 115 copies), 0 per-draw CB groups, res groups 23 memo / 89 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 600 (69961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 34.8 passes (0.0 reopened), 2.2 buffer writes (17 KiB), 0.0 ring copies, 0.1 texture uploads, 0.4 bind groups made, 94 draws
+[page] [sched] boot window closed 51519 ms after Play, 717 frames, last seconds [[84,15],[75,35],[88,20],[97,15],[106,25]]
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 406 shared, 142 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 1200 (153961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 406 shared, 142 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 1800 (237961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 406 shared, 142 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 2400 (321961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 407 shared, 141 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 3000 (405961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [thread] 4272 created: start 1cdbea0, parameter 8e291f0, from 1cdc043 (stack e08affd0, state 0x1937eeff8; creator state 0x1856b88e0)
+[page] Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 406 shared, 142 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 3600 (489961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 407 shared, 141 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 4200 (573961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 407 shared, 141 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 4800 (657961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 407 shared, 141 copies), 0 per-draw CB groups, res groups 27 memo / 109 cached / 0 hashed / 0 new, 96 live
+[page] [webgpu] frame 5400 (741961 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 407 shared, 142 copies), 0 per-draw CB groups, res groups 27 memo / 108 cached / 0 hashed / 0 new, 100 live
+[page] [webgpu] frame 6000 (825995 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.0 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 113 draws
+[page] [webgpu] per frame: 140 draws, 0 GS draws, CB ring 328 KB (118 hits, 24 unchanged, 410 shared, 142 copies), 0 per-draw CB groups, res groups 28 memo / 106 cached / 2 hashed / 0 new, 103 live
+[page] [webgpu] frame 6600 (910425 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.1 buffer writes (15 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 114 draws
+[page] [webgpu] per frame: 142 draws, 0 GS draws, CB ring 329 KB (122 hits, 24 unchanged, 412 shared, 144 copies), 0 per-draw CB groups, res groups 29 memo / 107 cached / 2 hashed / 0 new, 104 live
+[page] [webgpu] frame 7200 (995629 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 2.1 buffer writes (13 KiB), 0.0 ring copies, 0.0 texture uploads, 0.0 bind groups made, 115 draws
+[page] [load] GetProcAddress(ntdll.dll, UnitySetGraphicsDevice) not implemented
+[page] [load] GetProcAddress(ntdll.dll, UnityRenderEvent) not implemented
+[page] [hitch] 210 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.1 MB in 28 downloads (157 ms waiting)
+[page] [hitch] 220 ms frame, 116 switches, idle 137 ms: main 57 ms, UnityGfxDeviceWorker 12 ms, thread 8 ms, thread 3 ms, idle waiting on wait 58 ms, file download 79 ms,
+[page] [sched] saves package: 376087 bytes, 30 file(s)
+[page] [hitch] GPU took 169 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 107 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 4 downloads (819 ms waiting)
+[page] [hitch] 107 ms frame, 159 switches, idle 0 ms: Loading.PreloadManager 87 ms, main 9 ms, thread 5 ms, UnityGfxDeviceWorker 3 ms, thread 2 ms, idle waiting on
+[page] [hitch] GPU took 207 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 116 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 2 downloads (498 ms waiting)
+[page] [hitch] 116 ms frame, 169 switches, idle 0 ms: Loading.PreloadManager 93 ms, main 9 ms, thread 6 ms, UnityGfxDeviceWorker 3 ms, thread 3 ms, idle waiting on
+[page] [hitch] GPU took 225 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 139 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 0 downloads (0 ms waiting)
+[page] [hitch] 140 ms frame, 199 switches, idle 0 ms: Loading.PreloadManager 117 ms, main 9 ms, thread 5 ms, UnityGfxDeviceWorker 3 ms, thread 3 ms, idle waiting on
+[page] [hitch] GPU took 257 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] GPU took 201 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 136 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 1.7 MB in 1 downloads (21 ms waiting)
+[page] [hitch] 150 ms frame, 201 switches, idle 24 ms: Loading.PreloadManager 55 ms, main 41 ms, UnityGfxDeviceWorker 17 ms, thread 7 ms, thread 2 ms, idle waiting on file download 24 ms,
+[page] [hitch] 166 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 0 downloads (0 ms waiting)
+[page] [hitch] 167 ms frame, 158 switches, idle 0 ms: Loading.PreloadManager 142 ms, main 8 ms, thread 8 ms, UnityGfxDeviceWorker 4 ms, thread 3 ms, idle waiting on
+[page] [hitch] GPU took 296 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 193 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.0 MB in 5 downloads (1229 ms waiting)
+[page] [hitch] 205 ms frame, 236 switches, idle 0 ms: Loading.PreloadManager 115 ms, UnityGfxDeviceWorker 52 ms, main 19 ms, thread 12 ms, Job.Worker 2 3 ms, idle waiting on
+[page] [hitch] GPU took 150 ms for a frame: 0 textures made (0.0 Mpx), 0.0 MB uploaded
+[page] [hitch] 183 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 1.3 MB in 4 downloads (602 ms waiting)
+[page] [hitch] 184 ms frame, 156 switches, idle 12 ms: Loading.PreloadManager 127 ms, UnityGfxDeviceWorker 23 ms, main 8 ms, thread 7 ms, Job.Worker 2 3 ms, idle waiting on file download 11 ms,
+[page] [hitch] 179 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.8 MB in 6 downloads (386 ms waiting)
+[page] [hitch] 180 ms frame, 175 switches, idle 0 ms: main 121 ms, UnityGfxDeviceWorker 42 ms, thread 13 ms, idle waiting on
+[page] [hitch] 161 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.1 MB in 4 downloads (202 ms waiting)
+[page] [hitch] 160 ms frame, 194 switches, idle 2 ms: main 113 ms, thread 20 ms, Loading.PreloadManager 17 ms, UnityGfxDeviceWorker 4 ms, idle waiting on
+[page] [hitch] 364 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.0 MB in 10 downloads (143 ms waiting)
+[page] [hitch] 364 ms frame, 285 switches, idle 0 ms: Loading.PreloadManager 317 ms, thread 16 ms, main 12 ms, UnityGfxDeviceWorker 7 ms, thread 6 ms, idle waiting on
+[page] [hitch] 169 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.4 MB in 6 downloads (190 ms waiting)
+[page] [hitch] 169 ms frame, 216 switches, idle 19 ms: main 108 ms, thread 30 ms, UnityGfxDeviceWorker 5 ms, Loading.PreloadManager 3 ms, idle waiting on file download 19 ms,
+[page] [hitch] 134 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.8 MB in 7 downloads (252 ms waiting)
+[page] [hitch] 134 ms frame, 208 switches, idle 34 ms: UnityGfxDeviceWorker 72 ms, main 16 ms, thread 5 ms, Loading.PreloadManager 3 ms, idle waiting on file download 34 ms,
+[page] [hitch] 104 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.0 MB in 0 downloads (0 ms waiting)
+[page] [hitch] 105 ms frame, 120 switches, idle 51 ms: main 37 ms, UnityGfxDeviceWorker 5 ms, Loading.PreloadManager 5 ms, thread 4 ms, idle waiting on file download 51 ms,
+[page] [hitch] 111 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.5 MB in 5 downloads (126 ms waiting)
+[page] [hitch] 111 ms frame, 94 switches, idle 15 ms: main 79 ms, Loading.PreloadManager 8 ms, thread 4 ms, UnityGfxDeviceWorker 3 ms, idle waiting on file download 15 ms,
+[page] [hitch] 134 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.2 MB in 5 downloads (274 ms waiting)
+[page] [hitch] 134 ms frame, 141 switches, idle 17 ms: main 101 ms, UnityGfxDeviceWorker 5 ms, thread 4 ms, Loading.PreloadManager 4 ms, idle waiting on file download 17 ms,
+[page] [hitch] 245 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.6 MB in 20 downloads (840 ms waiting)
+[page] [hitch] 245 ms frame, 132 switches, idle 3 ms: main 125 ms, UnityGfxDeviceWorker 42 ms, Loading.PreloadManager 33 ms, thread 20 ms, Job.Worker 2 17 ms, idle waiting on
+[page] [hitch] 289 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 13.3 MB in 20 downloads (887 ms waiting)
+[page] [hitch] 289 ms frame, 273 switches, idle 0 ms: Loading.PreloadManager 136 ms, main 121 ms, thread 17 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 113 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.4 MB in 8 downloads (247 ms waiting)
+[page] [hitch] 113 ms frame, 206 switches, idle 0 ms: thread 46 ms, main 42 ms, Loading.PreloadManager 15 ms, UnityGfxDeviceWorker 5 ms, idle waiting on
+[page] [hitch] 187 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.6 MB in 9 downloads (426 ms waiting)
+[page] [hitch] 187 ms frame, 98 switches, idle 27 ms: main 141 ms, thread 7 ms, UnityGfxDeviceWorker 6 ms, Loading.PreloadManager 4 ms, idle waiting on file download 27 ms,
+[page] [hitch] 149 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.6 MB in 4 downloads (156 ms waiting)
+[page] [hitch] 149 ms frame, 149 switches, idle 38 ms: UnityGfxDeviceWorker 67 ms, main 35 ms, thread 5 ms, idle waiting on file download 38 ms,
+[page] [hitch] 205 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 10.5 MB in 10 downloads (543 ms waiting)
+[page] [hitch] 205 ms frame, 163 switches, idle 5 ms: main 107 ms, UnityGfxDeviceWorker 58 ms, Job.Worker 2 14 ms, thread 9 ms, Loading.PreloadManager 6 ms, idle waiting on file download 5 ms,
+[page] [hitch] 330 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.3 MB in 16 downloads (605 ms waiting)
+[page] [hitch] 330 ms frame, 336 switches, idle 0 ms: Loading.PreloadManager 276 ms, main 25 ms, thread 12 ms, UnityGfxDeviceWorker 5 ms, thread 4 ms, idle waiting on
+[page] [hitch] 368 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 10.2 MB in 16 downloads (1271 ms waiting)
+[page] [hitch] 368 ms frame, 291 switches, idle 0 ms: Loading.PreloadManager 303 ms, main 31 ms, thread 14 ms, UnityGfxDeviceWorker 9 ms, thread 3 ms, idle waiting on
+[page] [hitch] 165 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 14.1 MB in 5 downloads (339 ms waiting)
+[page] [hitch] 165 ms frame, 217 switches, idle 36 ms: main 90 ms, Job.Worker 2 18 ms, UnityGfxDeviceWorker 9 ms, thread 7 ms, idle waiting on file download 36 ms,
+[page] [hitch] 170 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 11.9 MB in 5 downloads (399 ms waiting)
+[page] [hitch] 171 ms frame, 210 switches, idle 36 ms: main 52 ms, Loading.PreloadManager 47 ms, UnityGfxDeviceWorker 23 ms, thread 9 ms, idle waiting on file download 36 ms,
+[page] [hitch] 152 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.9 MB in 9 downloads (341 ms waiting)
+[page] [hitch] 152 ms frame, 191 switches, idle 0 ms: main 88 ms, Loading.PreloadManager 28 ms, thread 24 ms, UnityGfxDeviceWorker 5 ms, Loading.AsyncRead 2 ms, idle waiting on
+[page] [hitch] 137 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.9 MB in 7 downloads (215 ms waiting)
+[page] [hitch] 137 ms frame, 157 switches, idle 0 ms: main 78 ms, UnityGfxDeviceWorker 40 ms, Loading.PreloadManager 10 ms, thread 6 ms, idle waiting on
+[page] [hitch] 141 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.3 MB in 7 downloads (275 ms waiting)
+[page] [hitch] 141 ms frame, 185 switches, idle 1 ms: Loading.PreloadManager 52 ms, main 40 ms, UnityGfxDeviceWorker 35 ms, thread 8 ms, idle waiting on
+[page] [hitch] 274 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.9 MB in 15 downloads (721 ms waiting)
+[page] [hitch] 274 ms frame, 210 switches, idle 16 ms: Loading.PreloadManager 174 ms, main 31 ms, UnityGfxDeviceWorker 27 ms, thread 13 ms, thread 6 ms, idle waiting on file download 16 ms,
+[page] [hitch] 289 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.6 MB in 8 downloads (194 ms waiting)
+[page] [hitch] 289 ms frame, 259 switches, idle 0 ms: Loading.PreloadManager 181 ms, main 77 ms, thread 16 ms, UnityGfxDeviceWorker 6 ms, thread 3 ms, idle waiting on
+[page] [hitch] 185 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.7 MB in 11 downloads (509 ms waiting)
+[page] [hitch] 185 ms frame, 226 switches, idle 13 ms: main 91 ms, UnityGfxDeviceWorker 46 ms, Loading.PreloadManager 20 ms, thread 10 ms, idle waiting on next browser frame 12 ms,
+[page] [hitch] 148 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.1 MB in 12 downloads (545 ms waiting)
+[page] [hitch] 148 ms frame, 188 switches, idle 13 ms: main 101 ms, thread 18 ms, UnityGfxDeviceWorker 7 ms, Loading.PreloadManager 3 ms, thread 2 ms, idle waiting on file download 13 ms,
+[page] [hitch] 164 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.1 MB in 11 downloads (511 ms waiting)
+[page] [hitch] 164 ms frame, 202 switches, idle 31 ms: main 81 ms, UnityGfxDeviceWorker 37 ms, thread 6 ms, Loading.PreloadManager 4 ms, thread 2 ms, idle waiting on file download 31 ms,
+[page] [hitch] 147 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.2 MB in 12 downloads (501 ms waiting)
+[page] [hitch] 147 ms frame, 190 switches, idle 27 ms: main 64 ms, thread 43 ms, UnityGfxDeviceWorker 4 ms, Loading.PreloadManager 3 ms, idle waiting on file download 27 ms,
+[page] [hitch] 113 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.7 MB in 11 downloads (612 ms waiting)
+[page] [hitch] 113 ms frame, 140 switches, idle 20 ms: thread 46 ms, main 34 ms, UnityGfxDeviceWorker 4 ms, Loading.PreloadManager 4 ms, thread 3 ms, idle waiting on file download 20 ms,
+[page] [hitch] 206 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.9 MB in 7 downloads (340 ms waiting)
+[page] [hitch] 206 ms frame, 189 switches, idle 0 ms: thread 88 ms, main 84 ms, Job.Worker 2 22 ms, UnityGfxDeviceWorker 4 ms, Loading.PreloadManager 3 ms, idle waiting on
+[page] [hitch] 131 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.7 MB in 10 downloads (565 ms waiting)
+[page] [hitch] 131 ms frame, 200 switches, idle 25 ms: main 83 ms, thread 10 ms, UnityGfxDeviceWorker 5 ms, Loading.PreloadManager 3 ms, idle waiting on file download 25 ms,
+[page] [hitch] 222 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.6 MB in 12 downloads (919 ms waiting)
+[page] [hitch] 222 ms frame, 187 switches, idle 42 ms: main 82 ms, thread 65 ms, UnityGfxDeviceWorker 26 ms, Loading.PreloadManager 3 ms, idle waiting on file download 42 ms,
+[page] [hitch] 178 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.9 MB in 11 downloads (616 ms waiting)
+[page] [hitch] 178 ms frame, 235 switches, idle 0 ms: main 126 ms, thread 37 ms, UnityGfxDeviceWorker 5 ms, Loading.PreloadManager 4 ms, thread 3 ms, idle waiting on
+[page] [hitch] 161 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 10.0 MB in 10 downloads (462 ms waiting)
+[page] [hitch] 162 ms frame, 95 switches, idle 7 ms: main 121 ms, thread 21 ms, UnityGfxDeviceWorker 5 ms, Loading.PreloadManager 4 ms, idle waiting on file download 7 ms,
+[page] [hitch] 146 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.9 MB in 6 downloads (434 ms waiting)
+[page] [hitch] 146 ms frame, 193 switches, idle 24 ms: main 52 ms, UnityGfxDeviceWorker 32 ms, thread 30 ms, Loading.PreloadManager 3 ms, idle waiting on file download 24 ms,
+[page] [hitch] 105 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.8 MB in 4 downloads (143 ms waiting)
+[page] [hitch] 106 ms frame, 111 switches, idle 15 ms: Job.Worker 2 43 ms, main 28 ms, UnityGfxDeviceWorker 8 ms, thread 6 ms, Loading.PreloadManager 3 ms, idle waiting on file download 15 ms,
+[page] [hitch] 156 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.8 MB in 10 downloads (470 ms waiting)
+[page] [hitch] 156 ms frame, 140 switches, idle 17 ms: main 77 ms, UnityGfxDeviceWorker 48 ms, Loading.PreloadManager 6 ms, thread 5 ms, idle waiting on file download 17 ms,
+[page] [hitch] 192 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.5 MB in 13 downloads (889 ms waiting)
+[page] [hitch] 192 ms frame, 164 switches, idle 5 ms: main 136 ms, Job.Worker 2 25 ms, UnityGfxDeviceWorker 8 ms, thread 8 ms, Loading.PreloadManager 5 ms, idle waiting on
+[page] [hitch] 202 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.9 MB in 11 downloads (709 ms waiting)
+[page] [hitch] 202 ms frame, 222 switches, idle 24 ms: main 89 ms, thread 31 ms, UnityGfxDeviceWorker 30 ms, thread 23 ms, idle waiting on file download 24 ms,
+[page] [hitch] 178 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.6 MB in 10 downloads (485 ms waiting)
+[page] [hitch] 178 ms frame, 205 switches, idle 0 ms: main 125 ms, UnityGfxDeviceWorker 25 ms, thread 17 ms, Loading.PreloadManager 4 ms, idle waiting on
+[page] [hitch] 130 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.0 MB in 12 downloads (356 ms waiting)
+[page] [hitch] 130 ms frame, 197 switches, idle 2 ms: main 44 ms, thread 34 ms, UnityGfxDeviceWorker 33 ms, Loading.PreloadManager 7 ms, Job.Worker 2 4 ms, idle waiting on
+[page] [hitch] 248 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.2 MB in 18 downloads (1233 ms waiting)
+[page] [hitch] 248 ms frame, 197 switches, idle 34 ms: main 132 ms, UnityGfxDeviceWorker 65 ms, thread 10 ms, idle waiting on file download 34 ms,
+[page] [hitch] 165 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.4 MB in 14 downloads (515 ms waiting)
+[page] [hitch] 165 ms frame, 217 switches, idle 0 ms: main 112 ms, UnityGfxDeviceWorker 31 ms, thread 9 ms, Loading.AsyncRead 5 ms, Loading.PreloadManager 2 ms, idle waiting on
+[page] [hitch] 107 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.3 MB in 10 downloads (317 ms waiting)
+[page] [hitch] 107 ms frame, 173 switches, idle 1 ms: UnityGfxDeviceWorker 53 ms, main 39 ms, thread 5 ms, thread 4 ms, idle waiting on
+[page] [hitch] 133 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.9 MB in 10 downloads (464 ms waiting)
+[page] [hitch] 133 ms frame, 148 switches, idle 4 ms: main 111 ms, UnityGfxDeviceWorker 8 ms, thread 4 ms, idle waiting on
+[page] [hitch] 207 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.8 MB in 14 downloads (659 ms waiting)
+[page] [hitch] 207 ms frame, 178 switches, idle 12 ms: main 118 ms, Loading.PreloadManager 59 ms, thread 8 ms, UnityGfxDeviceWorker 6 ms, idle waiting on file download 12 ms,
+[page] [hitch] 333 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.6 MB in 8 downloads (245 ms waiting)
+[page] [hitch] 333 ms frame, 324 switches, idle 0 ms: Loading.PreloadManager 295 ms, thread 13 ms, main 10 ms, thread 5 ms, UnityGfxDeviceWorker 4 ms, idle waiting on
+[page] [hitch] 262 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.2 MB in 4 downloads (202 ms waiting)
+[page] [hitch] 262 ms frame, 323 switches, idle 0 ms: Loading.PreloadManager 230 ms, thread 10 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 376 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.9 MB in 9 downloads (433 ms waiting)
+[page] [hitch] 376 ms frame, 324 switches, idle 0 ms: Loading.PreloadManager 339 ms, thread 13 ms, main 10 ms, UnityGfxDeviceWorker 4 ms, thread 4 ms, idle waiting on
+[page] [hitch] 427 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 11.4 MB in 10 downloads (296 ms waiting)
+[page] [hitch] 427 ms frame, 340 switches, idle 0 ms: Loading.PreloadManager 349 ms, thread 51 ms, main 9 ms, UnityGfxDeviceWorker 6 ms, thread 5 ms, idle waiting on
+[page] [hitch] 281 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.5 MB in 5 downloads (295 ms waiting)
+[page] [hitch] 281 ms frame, 321 switches, idle 0 ms: Loading.PreloadManager 245 ms, main 12 ms, thread 10 ms, UnityGfxDeviceWorker 6 ms, thread 3 ms, idle waiting on
+[page] [hitch] 264 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.6 MB in 4 downloads (482 ms waiting)
+[page] [hitch] 264 ms frame, 330 switches, idle 0 ms: Loading.PreloadManager 227 ms, main 14 ms, thread 10 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 372 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 13.0 MB in 12 downloads (1348 ms waiting)
+[page] [hitch] 372 ms frame, 340 switches, idle 0 ms: Loading.PreloadManager 331 ms, thread 15 ms, main 13 ms, UnityGfxDeviceWorker 4 ms, thread 4 ms, idle waiting on
+[page] [hitch] 325 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.2 MB in 3 downloads (136 ms waiting)
+[page] [hitch] 325 ms frame, 335 switches, idle 0 ms: Loading.PreloadManager 268 ms, thread 17 ms, main 14 ms, GC Finalizer 8 ms, UnityGfxDeviceWorker 7 ms, idle waiting on
+[page] [hitch] 252 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 0.3 MB in 4 downloads (649 ms waiting)
+[page] [hitch] 252 ms frame, 322 switches, idle 0 ms: Loading.PreloadManager 215 ms, thread 13 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 346 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.8 MB in 9 downloads (913 ms waiting)
+[page] [hitch] 346 ms frame, 334 switches, idle 0 ms: Loading.PreloadManager 309 ms, thread 13 ms, main 10 ms, UnityGfxDeviceWorker 4 ms, thread 3 ms, idle waiting on
+[page] [hitch] 270 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 1.1 MB in 7 downloads (533 ms waiting)
+[page] [hitch] 270 ms frame, 334 switches, idle 0 ms: Loading.PreloadManager 215 ms, thread 30 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 406 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.6 MB in 14 downloads (1298 ms waiting)
+[page] [hitch] 406 ms frame, 349 switches, idle 0 ms: Loading.PreloadManager 363 ms, thread 15 ms, main 10 ms, UnityGfxDeviceWorker 6 ms, thread 4 ms, idle waiting on
+[page] [hitch] 332 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.6 MB in 10 downloads (890 ms waiting)
+[page] [hitch] 332 ms frame, 337 switches, idle 0 ms: Loading.PreloadManager 287 ms, thread 16 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 5 ms, idle waiting on
+[page] [hitch] 349 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 6.8 MB in 14 downloads (1256 ms waiting)
+[page] [hitch] 349 ms frame, 337 switches, idle 0 ms: Loading.PreloadManager 302 ms, thread 23 ms, main 9 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] [hitch] 378 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 11.5 MB in 24 downloads (1610 ms waiting)
+[page] [hitch] 378 ms frame, 337 switches, idle 0 ms: Loading.PreloadManager 314 ms, UnityGfxDeviceWorker 24 ms, main 14 ms, thread 13 ms, thread 4 ms, idle waiting on
+[page] [hitch] 135 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.6 MB in 4 downloads (88 ms waiting)
+[page] [hitch] 135 ms frame, 221 switches, idle 10 ms: main 70 ms, Loading.PreloadManager 27 ms, UnityGfxDeviceWorker 17 ms, thread 5 ms, idle waiting on file download 10 ms,
+[page] [hitch] 111 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 1.9 MB in 8 downloads (205 ms waiting)
+[page] [hitch] 111 ms frame, 152 switches, idle 0 ms: Loading.PreloadManager 53 ms, main 44 ms, UnityGfxDeviceWorker 5 ms, thread 4 ms, idle waiting on
+[page] [hitch] 169 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.8 MB in 7 downloads (173 ms waiting)
+[page] [hitch] 169 ms frame, 154 switches, idle 0 ms: Loading.PreloadManager 89 ms, main 63 ms, UnityGfxDeviceWorker 7 ms, thread 6 ms, idle waiting on
+[page] [hitch] 253 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.3 MB in 9 downloads (241 ms waiting)
+[page] [hitch] 253 ms frame, 269 switches, idle 0 ms: Loading.PreloadManager 220 ms, thread 10 ms, main 9 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] The referenced script on this Behaviour (Game Object 'ACpipeModular(Clone)') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor_Button (1)') is missing!
+[page] [hitch] 322 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.3 MB in 9 downloads (432 ms waiting)
+[page] [hitch] 322 ms frame, 330 switches, idle 0 ms: Loading.PreloadManager 284 ms, thread 13 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 4 ms, idle waiting on
+[page] The referenced script on this Behaviour (Game Object 'BoundingBox') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor_Button (1)') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor_Button') is missing!
+[page] The referenced script on this Behaviour (Game Object 'BoundingBox') is missing!
+[page] [hitch] 299 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.4 MB in 3 downloads (250 ms waiting)
+[page] [hitch] 299 ms frame, 329 switches, idle 0 ms: Loading.PreloadManager 267 ms, thread 10 ms, main 9 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] The referenced script on this Behaviour (Game Object 'BoundingBox') is missing!
+[page] The referenced script on this Behaviour (Game Object 'BoundingBox') is missing!
+[page] The referenced script on this Behaviour (Game Object 'SM_GarageDoor_Button') is missing!
+[page] [hitch] 296 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.1 MB in 6 downloads (499 ms waiting)
+[page] [hitch] 296 ms frame, 323 switches, idle 0 ms: Loading.PreloadManager 245 ms, thread 28 ms, main 10 ms, UnityGfxDeviceWorker 5 ms, thread 3 ms, idle waiting on
+[page] The referenced script on this Behaviour (Game Object 'ACpipeModular(Clone)') is missing!
+[page] [hitch] 328 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.9 MB in 5 downloads (89 ms waiting)
+[page] [hitch] 328 ms frame, 324 switches, idle 0 ms: Loading.PreloadManager 291 ms, thread 12 ms, main 11 ms, UnityGfxDeviceWorker 4 ms, thread 3 ms, idle waiting on
+[page] [hitch] 362 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 8.5 MB in 6 downloads (692 ms waiting)
+[page] [hitch] 362 ms frame, 242 switches, idle 0 ms: Loading.PreloadManager 247 ms, main 79 ms, UnityGfxDeviceWorker 17 ms, thread 12 ms, thread 2 ms, idle waiting on
+[page] [hitch] 135 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 9.4 MB in 3 downloads (116 ms waiting)
+[page] [hitch] 135 ms frame, 212 switches, idle 0 ms: main 76 ms, Job.Worker 2 28 ms, UnityGfxDeviceWorker 19 ms, thread 7 ms, idle waiting on
+[page] [hitch] 104 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.5 MB in 3 downloads (130 ms waiting)
+[page] [hitch] 104 ms frame, 117 switches, idle 0 ms: main 72 ms, UnityGfxDeviceWorker 16 ms, thread 11 ms, idle waiting on
+[page] [hitch] 123 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 4.0 MB in 3 downloads (111 ms waiting)
+[page] [hitch] 123 ms frame, 90 switches, idle 14 ms: main 63 ms, UnityGfxDeviceWorker 37 ms, thread 5 ms, idle waiting on file download 14 ms,
+[page] [hitch] 123 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.1 MB in 4 downloads (162 ms waiting)
+[page] [hitch] 124 ms frame, 143 switches, idle 3 ms: main 88 ms, thread 22 ms, UnityGfxDeviceWorker 5 ms, idle waiting on
+[page] [hitch] 105 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.4 MB in 3 downloads (173 ms waiting)
+[page] [hitch] 106 ms frame, 121 switches, idle 14 ms: main 38 ms, thread 31 ms, UnityGfxDeviceWorker 21 ms, idle waiting on file download 14 ms,
+[page] [hitch] 105 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.3 MB in 2 downloads (76 ms waiting)
+[page] [hitch] 105 ms frame, 146 switches, idle 23 ms: main 64 ms, thread 8 ms, UnityGfxDeviceWorker 5 ms, idle waiting on file download 23 ms,
+[page] [hitch] 101 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.6 MB in 4 downloads (137 ms waiting)
+[page] [hitch] 101 ms frame, 104 switches, idle 15 ms: main 61 ms, UnityGfxDeviceWorker 15 ms, Job.Worker 2 4 ms, thread 4 ms, idle waiting on file download 15 ms,
+[page] [hitch] 123 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 7.5 MB in 6 downloads (251 ms waiting)
+[page] [hitch] 123 ms frame, 93 switches, idle 3 ms: main 95 ms, UnityGfxDeviceWorker 15 ms, thread 8 ms, idle waiting on
+[page] [hitch] 132 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.5 MB in 4 downloads (114 ms waiting)
+[page] [hitch] 133 ms frame, 137 switches, idle 14 ms: main 88 ms, UnityGfxDeviceWorker 16 ms, thread 8 ms, idle waiting on next browser frame 12 ms,
+[page] [hitch] 101 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 2.2 MB in 5 downloads (155 ms waiting)
+[page] [hitch] 101 ms frame, 88 switches, idle 17 ms: main 53 ms, UnityGfxDeviceWorker 25 ms, thread 3 ms, idle waiting on file download 17 ms,
+[page] [thread] 4276 created: start 1cdbea0, parameter 912b8d0, from 1cdc043 (stack e08bffd0, state 0x1946c2590; creator state 0x1856b88e0)
+[page] Curl error 6: Could not resolve host: cdp.cloud.unity3d.com
+[page] [hitch] 116 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.5 MB in 4 downloads (223 ms waiting)
+[page] [hitch] 117 ms frame, 114 switches, idle 15 ms: main 53 ms, UnityGfxDeviceWorker 40 ms, thread 4 ms, idle waiting on next browser frame 12 ms,
+[page] [webgpu] per frame: 145 draws, 0 GS draws, CB ring 329 KB (131 hits, 24 unchanged, 421 shared, 144 copies), 0 per-draw CB groups, res groups 31 memo / 109 cached / 1 hashed / 0 new, 109 live
+[page] [webgpu] frame 7800 (1083021 draws so far; skipped: 0 no pass, 0 no pipeline, 0 threw)
+[page] [webgpu] per frame: 42.0 passes (0.0 reopened), 3.2 buffer writes (31 KiB), 0.0 ring copies, 10.3 texture uploads, 0.0 bind groups made, 119 draws
+[page] [hitch] 105 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 5.5 MB in 4 downloads (179 ms waiting)
+[page] [hitch] 105 ms frame, 106 switches, idle 14 ms: main 75 ms, UnityGfxDeviceWorker 8 ms, thread 4 ms, idle waiting on file download 14 ms,
+[page] [hitch] 107 ms frame: 0 new shaders, 0 new pipelines (this frame and the one before), 0 GPU readbacks, 3.4 MB in 4 downloads (203 ms waiting)
+[page] [hitch] 107 ms frame, 125 switches, idle 17 ms: main 74 ms, thread 7 ms, UnityGfxDeviceWorker 4 ms, idle waiting on file download 17 ms,
+[page] Could not allocate memory: System out of memory!
+[page] Could not allocate memory: System out of memory!
+[page] [trap] stack: 1d9261c 26bc913 1d92e70 1d92e74 2155de0 15321a7 1530ea0 2155d00 1cdb19a 20c2358 1cdb200 20c2358 7d2400 20c2618 1cdb018 1dab61a
+[page] [trap] int3 at 1531e21 (rsp=e6ded4f0 rax=0 rcx=20c2388)
+[page] [trap] rdx=1 rbx=e6ded870 rbp=e6ded5f0 rsi=2 rdi=78e0020
+[page] [trap] call chain: game.wasm.rt_host_chain game.wasm.rt_trap game.wasm.F_1531440 game.wasm.F_1531e80 game.wasm.F_809570 game.wasm.F_809990 game.wasm.F_80c6b0
+[page] [uncaught] [object WebAssembly.Exception]
+[exception] Exception
+[exception stack] [object WebAssembly.Exception]
+[page] [watchdog] no frame for 8 s; threads:
+[page] [thr] 4260                          ready, 0.0 s, start=1cdbea0 ret=0
+[page] [thr] 4236 CloudJob.Worker 0        blocked on WaitOnAddress f0013cdc680, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4232 Loading.PreloadManager   waiting on wait (any of 1, no timeout) 658:event(auto,unset), 16.1 s, start=b632f0 ret=a85f54
+[page] [thr] 4228 HIDInput                 waiting on wait (any of 1, no timeout) 2f8:event(manual,unset), 102.3 s, start=b632f0 ret=ebd3dc
+[page] [thr] 4224                          ready, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4220                          ready, 0.0 s, start=1cdbea0 ret=0
+[page] [thr] 4216                          ready, 0.0 s, start=405f8 ret=0
+[page] [thr] 4212                          waiting on wait (any of 1, no timeout) 4b0:event(auto,unset), 9.0 s, start=1cdbea0 ret=1be6fd5
+[page] [thr] 4208                          ready, 0.0 s, start=1cdbea0 ret=0
+[page] [thr] 4204 UnityGfxDeviceWorker     running, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4200 Loading.AsyncRead        waiting on wait (any of 1, no timeout) 3b4:semaphore(0), 9.0 s, start=b632f0 ret=8ef2d6
+[page] [thr] 4196 BatchDeleteObjects       waiting on wait (any of 1, no timeout) 3ac:semaphore(0), 102.1 s, start=b632f0 ret=b65b18
+[page] [thr] 4192 Background Job.Worker 15 blocked on WaitOnAddress f0011301cc0, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4188 Background Job.Worker 14 blocked on WaitOnAddress f00112f9b00, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4184 Background Job.Worker 13 blocked on WaitOnAddress f00112f1940, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4180 Background Job.Worker 12 blocked on WaitOnAddress f00112e9780, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4176 Background Job.Worker 11 blocked on WaitOnAddress f00112e15c0, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4172 Background Job.Worker 10 blocked on WaitOnAddress f00112d9400, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4168 Background Job.Worker 9  blocked on WaitOnAddress f00112d1240, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4164 Background Job.Worker 8  blocked on WaitOnAddress f00112c9080, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4160 Background Job.Worker 7  blocked on WaitOnAddress f00112c0ec0, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4156 Background Job.Worker 6  blocked on WaitOnAddress f00112b8d00, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4152 Background Job.Worker 5  blocked on WaitOnAddress f00112b0b40, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4148 Background Job.Worker 4  blocked on WaitOnAddress f00112a8980, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4144 Background Job.Worker 3  blocked on WaitOnAddress f00112a07c0, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4140 Background Job.Worker 2  blocked on WaitOnAddress f0011298600, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4136 Background Job.Worker 1  blocked on WaitOnAddress f0011290440, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4132 Background Job.Worker 0  blocked on WaitOnAddress f0011288280, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4128 Job.Worker 2             blocked on WaitOnAddress f0010f50400, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4124 Job.Worker 1             blocked on WaitOnAddress f0010f48240, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4120 Job.Worker 0             blocked on WaitOnAddress f0010f40080, 0.0 s, start=b632f0 ret=0
+[page] [thr] 4116 GC Finalizer             waiting on wait (any of 1, no timeout) 344:semaphore(0), 21.6 s, start=2730ba0 ret=232ae42
+[page] [thr] 4112 AssetGarbageCollectorHelper waiting on wait (any of 1, no timeout) 2e8:semaphore(0), 141.2 s, start=b632f0 ret=a66c00
+[page] [thr] 4108 AssetGarbageCollectorHelper waiting on wait (any of 1, no timeout) 2dc:semaphore(0), 141.2 s, start=b632f0 ret=a66c00
+[page] [thr] 4104 AssetGarbageCollectorHelper waiting on wait (any of 1, no timeout) 2d0:semaphore(0), 141.2 s, start=b632f0 ret=a66c00
+[page] [thr] 4100                          waiting on wait (any of 1, no timeout) 3c8:semaphore(0), 9.0 s, start=0 ret=990653
+[page] [main] stack: 990653 f5c1f0 b89dd9 bb9183 1000000 c22817 1000000 806182 bb9183 b13543 b1dc10 b1dc10 887d44 170149e 170149e 170149e 21526a0 806182 21526a0 87c700 170149e 2152a00 2155140 806182 2155140 2152a00 8065f3 21526a0 806356 21526a0 21526a0 2152a00 80d81f b87d4c a6b74b 61b97f0 bb9183 27418d9 26d1117 2741389 80b09c 26bf6fa badec4 5f8ca78 a6ba19 27272e1 278769f 278955c bb9183 a1c0ee 27418d9 274
+7811

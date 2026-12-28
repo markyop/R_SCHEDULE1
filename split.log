@@ -1,0 +1,118 @@
+GameAssembly.dll 68688384 5
+Schedule I.exe 666624 1
+Schedule I_Data/Plugins/Steamworks.NET.txt 241 1
+Schedule I_Data/Plugins/x86_64/lib_burst_generated.dll 132608 1
+Schedule I_Data/Plugins/x86_64/steam_api64.dll 300392 1
+Schedule I_Data/Resources/unity default resources 1564240 1
+Schedule I_Data/Resources/unity_builtin_extra 360924 1
+Schedule I_Data/RuntimeInitializeOnLoads.json 8320 1
+Schedule I_Data/ScriptingAssemblies.json 5320 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Car Wash/Business.json 230 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Car Wash/Objects/launderingstation_9e5c54/Data.json 488 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Car Wash/Objects/smallstoragerack_2cd9f9/Data.json 1012 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Laundromat/Business.json 233 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Laundromat/Objects/launderingstation_8ffd1d/Data.json 489 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Laundromat/Objects/mediumstoragerack_c42d84/Data.json 1243 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Post Office/Business.json 233 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Post Office/Objects/launderingstation_ad5374/Data.json 488 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Post Office/Objects/mediumstoragerack_c5e2fc/Data.json 1242 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Taco Ticklers/Business.json 235 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Taco Ticklers/Objects/filingcabinet_acba06/Data.json 483 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Taco Ticklers/Objects/launderingstation_6e6751/Data.json 487 1
+Schedule I_Data/StreamingAssets/DefaultSave/Businesses/Taco Ticklers/Objects/mediumstoragerack_218e14/Data.json 1241 1
+Schedule I_Data/StreamingAssets/DefaultSave/Cartel.json 908 1
+Schedule I_Data/StreamingAssets/DefaultSave/Law.json 118 1
+Schedule I_Data/StreamingAssets/DefaultSave/Money.json 134 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Albert Hoover/NPC.json 267 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Albert Hoover/Relationship.json 165 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Austin Steiner/CustomerData.json 490 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Austin Steiner/NPC.json 112 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Austin Steiner/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Jessi Waters/CustomerData.json 826 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Jessi Waters/NPC.json 110 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Jessi Waters/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kathy Henderson/CustomerData.json 855 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kathy Henderson/NPC.json 113 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kathy Henderson/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kyle Cooley/CustomerData.json 856 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kyle Cooley/NPC.json 109 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Kyle Cooley/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Mick Lubbin/CustomerData.json 855 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Mick Lubbin/NPC.json 109 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Mick Lubbin/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Sam Thompson/CustomerData.json 1160 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Sam Thompson/NPC.json 110 1
+Schedule I_Data/StreamingAssets/DefaultSave/NPCs/Sam Thompson/Relationship.json 164 1
+Schedule I_Data/StreamingAssets/DefaultSave/Products.json 1023 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/Hyland Manor.json 451 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/Motel Room.json 6692 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/RV.json 9844 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/Sewer Office.json 10709 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/Storage Unit.json 267 1
+Schedule I_Data/StreamingAssets/DefaultSave/Properties/Sweatshop.json 4880 1
+Schedule I_Data/StreamingAssets/DefaultSave/Time.json 150 1
+Schedule I_Data/StreamingAssets/DefaultSave/Trash.json 352899 1
+Schedule I_Data/StreamingAssets/DefaultSave/WorldStorageEntities/Entity_110432.json 821 1
+Schedule I_Data/StreamingAssets/DefaultSave/WorldStorageEntities/Entity_4a1d3e.json 821 1
+Schedule I_Data/StreamingAssets/DefaultSave/WorldStorageEntities/Entity_b77c6f.json 820 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Game.json 125 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Metadata.json 656 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Money.json 135 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Andy/CustomerData.json 1067 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Andy/MessageConversation.json 518 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Andy/NPC.json 109 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Andy/Relationship.json 178 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Doug/CustomerData.json 1067 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Doug/MessageConversation.json 506 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Doug/NPC.json 109 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Doug/Relationship.json 178 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Joe/CustomerData.json 1087 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Joe/MessageConversation.json 512 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Joe/NPC.json 108 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/NPCs/Joe/Relationship.json 178 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Players/Player_0/Clothing.json 1205 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/ledgrowlight_6544dc/Data.json 1311 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/ledgrowlight_986486/Data.json 1311 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/mediumstoragerack_56d15f/Data.json 1179 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/packagingstation_72e96d/Data.json 903 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/plasticpot_46b275/Data.json 1064 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/plasticpot_78ec1f/Data.json 928 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/suspensionrack_011cc5/Data.json 483 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/suspensionrack_4b341e/Data.json 483 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Objects/trashcan_7ba519/Data.json 569 1
+Schedule I_Data/StreamingAssets/DefaultTutorialSave/Properties/RV/Property.json 253 1
+Schedule I_Data/StreamingAssets/UnityServicesProjectConfiguration.json 1458 1
+Schedule I_Data/app.info 15 1
+Schedule I_Data/boot.config 164 1
+Schedule I_Data/globalgamemanagers 4711420 1
+Schedule I_Data/globalgamemanagers.assets 27227796 2
+Schedule I_Data/globalgamemanagers.assets.resS 6925840 1
+Schedule I_Data/il2cpp_data/Metadata/global-metadata.dat 19105416 2
+Schedule I_Data/il2cpp_data/Resources/Newtonsoft.Json.dll-resources.dat 900 1
+Schedule I_Data/il2cpp_data/Resources/Ookii.Dialogs.dll-resources.dat 14606 1
+Schedule I_Data/il2cpp_data/Resources/System.Data.dll-resources.dat 93718 1
+Schedule I_Data/il2cpp_data/Resources/System.Drawing.dll-resources.dat 25453 1
+Schedule I_Data/il2cpp_data/Resources/System.Windows.Forms.dll-resources.dat 133950 1
+Schedule I_Data/il2cpp_data/Resources/mscorlib.dll-resources.dat 337563 1
+Schedule I_Data/level0 5221660 1
+Schedule I_Data/level1 291463992 18
+Schedule I_Data/level1.resS 45696 1
+Schedule I_Data/level2 43910100 3
+Schedule I_Data/level2.resS 68864 1
+Schedule I_Data/resources.assets 184706408 12
+Schedule I_Data/resources.assets.resS 302803728 19
+Schedule I_Data/resources.resource 69248 1
+Schedule I_Data/sharedassets0.assets 209300252 13
+Schedule I_Data/sharedassets0.assets.resS 3577613312 214
+Schedule I_Data/sharedassets0.resource 342265354 21
+Schedule I_Data/sharedassets1.assets 181474348 11
+Schedule I_Data/sharedassets1.assets.resS 2062806416 123
+Schedule I_Data/sharedassets1.resource 73283456 5
+Schedule I_Data/sharedassets2.assets 65568544 4
+Schedule I_Data/sharedassets2.assets.resS 372621712 23
+Schedule I_Data/sharedassets2.resource 6442848 1
+UnityCrashHandler64.exe 1185200 1
+UnityPlayer.dll 31006120 2
+baselib.dll 419760 1
+116 files, 577 chunks
+done

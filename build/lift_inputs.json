@@ -1,0 +1,39 @@
+{
+ "mem_mb": 14336,
+ "lifter": "rust",
+ "binaries": {
+  "Schedule I.exe": "ec99366083ae5a4068d0c8091d80f857b65c57fb6ef603ab952d835469246ecf",
+  "baselib.dll": "e4d1fc45c23b320496f851b8be98914a7507418c174e9a6567afcc4f92472894",
+  "GameAssembly.dll": "947a57ab2836fee4b19feefa53401f2cb37ba677564c8aaabcf94aac409b6a55",
+  "UnityPlayer.dll": "43fb0aea1b80c74963dae88ec7fc1c3c1993d893ce94d12972000fcc9b653ad1",
+  "Schedule I_Data/Plugins/x86_64/lib_burst_generated.dll": "9add707a910923153f524c834e10ea552529a2692354a27adbf27929b01cfb8f"
+ },
+ "lifter_files": {
+  "Wasm/recomp/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+  "Wasm/recomp/build.py": "457e935e87d0861253fef6645a74ad14f26074ebd033b442fed3b372425b40ca",
+  "Wasm/recomp/eh32.py": "cc4c374fba1204eb150d43321ccfce1eb4c0335d8b349c5580e6f9b25cbbe70f",
+  "Wasm/recomp/eh64.py": "d06b7b1e7e3ef18f498d30a8e29e5a8ff67cea6e5914dde3bf205fc161702b0c",
+  "Wasm/recomp/icon.py": "38e55f087bac756e766e4beeae9f11dc18d19105cc3cad7a8c22fa98ce4e8340",
+  "Wasm/recomp/inspect.py": "ff7d1292d2c83e217dfc1918797a0d5c01c3313bc8a9a47f2299fac9c531bec4",
+  "Wasm/recomp/jssig.py": "b9027ffa534cdfb6961d89699ab02749bf50ee06b76ad2ae6a32cb108233480b",
+  "Wasm/recomp/lift.py": "a9b17c88f1b527cd5da740d03275fec836067f2a8d14d497e5101df2413cdf50",
+  "Wasm/recomp/link.py": "42e93b3d6c0a18a64dee827e196a499f60030b6eb8da7645071235e4e18a1b6e",
+  "Wasm/recomp/media.py": "a90c6f8ce1e45cda8f7a84c180d25a9b42d0926c41b1a550dde881f72f030999",
+  "Wasm/recomp/package.py": "8c6c241271f2bd5e74a4402cd1f8eb3ea9f31f96a8b1eae9e527d3adeefe8462",
+  "Wasm/recomp/pe.py": "31dd91e56dcad527dd243206d3fdb621c541577bcc9c44810433195c15f4de75",
+  "Wasm/recomp/recompress.py": "7793148048ec483f461002b130a96326458eb17cdd64174b7906946a11487135",
+  "Wasm/recomp/resources.py": "57cc2b4d730abed6f45fa67bfca8a5fbf17180a60ce5bfa3828ac70d413ade73",
+  "Wasm/recomp/sse.py": "76a3349bbd18236c50f96efca6ffb58bd2d49a5a6e2e90f6476b639196c1d440",
+  "Wasm/recomp/stdcall.py": "642b17b685612dc065e1160845116de40633d3bc506e8998a90f0e7ec9405e70",
+  "Wasm/recomp/steamstub.py": "7959233f286601186411be3ad022b5e5554b9d88decbb31b55d106a53c1249c5",
+  "Wasm/recomp/upak.py": "c01e4aec8a91c8f9f34a6e693c1df687a5ec5b4bac0d37eaa0497c4e54828ca4",
+  "Wasm/recomp/x87.py": "6de023f5613eba7ad8a7184e01ee090da8dc7fb88f7fe0127c5170785f3ed01f",
+  "Wasm/recomp/stdcall32.json": "b16ca7d3e8bf5049eac63da91ac1829d797ae0e212e827bd451bbc31ec6bca15",
+  "rustlift/src/func.rs": "0a75e445e8b95559288374c9fb9500bbf1e25d38d7991392f8e5fb3d4ec3a772",
+  "rustlift/src/main.rs": "be619dd2c819708f27a79431b4de8e0aeb8917c2c0fc10912c15ca0c6efdda82",
+  "rustlift/src/prog.rs": "b65a610667482d678452acf4d55b4b1949e0bd8d6015eabb7b2b194755826d3c",
+  "rustlift/src/sse.rs": "3798fe18908b1d1a166da0ea2e48bba92446a51d6f3e75d209fa8f3140f0b311",
+  "rustlift/src/x87.rs": "55067b27f9b144867ea99b284709ca792d5572ef7d84e20421709b6e10cb6504",
+  "rustlift/Cargo.toml": "25227cd955b89044d3612b3e22f92166fc8e0f45008fd28b76a1e2a38ac40513"
+ }
+}

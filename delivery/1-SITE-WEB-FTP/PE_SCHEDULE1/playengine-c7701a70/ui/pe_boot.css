@@ -1,0 +1,385 @@
+/* PlayEngine title screen and start sequence ("Cinema"), shared by every console port.
+   The page keeps its own tokens (--bg, --fg, --accent, --acc-rgb, --display, --mono, --pad-x, --ease, --spring...),
+   its focus system, rows and buttons; this file only lays out the two screens. pe_boot.js builds the parts named here.
+   See docs/10-boot-screens.md. */
+@property --pe-done { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.pe-art { position: absolute; inset: -4%; background: radial-gradient(60% 60% at 60% 45%, #10241a 0%, var(--bg) 70%) center / cover no-repeat; }
+.pe-has-art .pe-art { background-image: var(--pe-art-url); background-position: 70% 40%; }
+.pe-grain { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); }
+.pe-icon { flex: none; display: none; border-radius: 1rem; background: var(--pe-icon-url) center / cover no-repeat;
+  box-shadow: 0 0 0 .12rem rgba(255,255,255,.16), 0 1.5rem 3.8rem rgba(0,0,0,.6); }
+.pe-has-icon .pe-icon { display: block; }
+
+/* The PlayEngine mark: hexagon drawn, chevron slides in, play triangle pops. */
+.pe-mark { display: block; color: var(--fg); overflow: visible; }
+.pe-mark .pe-play-tri, .pe-mark .pe-chev { transform-box: fill-box; transform-origin: center; }
+.pe-mark .pe-chev { opacity: .55; }
+.pe-anim .pe-hex { stroke-dasharray: 1; animation: pe-draw 1.3s var(--ease) both; }
+.pe-anim .pe-chev { animation: pe-chev .7s var(--ease) .5s both; }
+.pe-anim .pe-play-tri { animation: pe-popin .7s var(--spring) .8s both; }
+.pe-brand { display: flex; align-items: center; gap: .9rem; }
+.pe-brand .pe-mark { width: 2.6rem; height: 2.6rem; }
+.pe-word { font: 850 1.55rem/1 var(--display); font-stretch: 112%; letter-spacing: -.01em; }
+.pe-word b { font-weight: 450; color: var(--fg-2); }
+.pe-api { padding: .25rem .55rem; border-radius: .4rem; border: .07rem solid rgba(236,242,238,.18); font: 600 .8rem var(--mono); letter-spacing: .1em;
+  color: var(--muted); text-transform: uppercase; }
+
+/* Title screen: key art on the right, everything else in a column on the left. */
+.pe-title { position: fixed; inset: 0; z-index: 6; overflow: hidden; background: var(--bg); transition: opacity .65s var(--ease), transform .65s var(--ease); }
+.pe-title.pe-leaving { opacity: 0; transform: scale(1.05); pointer-events: none; }
+.pe-title .pe-art { animation: pe-kenburns 30s ease-in-out infinite alternate; }
+.pe-shade { position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(6,9,7,.97) 0%, rgba(6,9,7,.9) 36%, rgba(6,9,7,.4) 62%, rgba(6,9,7,0) 78%),
+              linear-gradient(0deg, rgba(6,9,7,.95) 0%, transparent 35%), linear-gradient(180deg, rgba(6,9,7,.7) 0%, transparent 22%); }
+.pe-title > .pe-brand { position: absolute; z-index: 1; top: calc(1.6rem + env(safe-area-inset-top)); left: calc(var(--pad-x) + env(safe-area-inset-left));
+  animation: pe-rise .8s var(--ease) both; }
+.pe-title > .pe-brand .pe-mark { width: 3.2rem; height: 3.2rem; }
+.pe-title > .pe-brand .pe-word { font-size: 1.9rem; }
+.pe-panel { position: absolute; z-index: 1; top: 0; bottom: 0; left: calc(var(--pad-x) + env(safe-area-inset-left)); width: min(58rem, calc(100% - 2 * var(--pad-x)));
+  padding: calc(5rem + env(safe-area-inset-top)) 0 calc(5rem + env(safe-area-inset-bottom)); display: flex; flex-direction: column; justify-content: safe center;
+  align-items: stretch; gap: 2rem; text-align: start; }
+@media (min-aspect-ratio: 5/4) and (min-height: 501px) and (pointer: coarse) { .pe-panel { gap: 1.1rem; } .pe-panel .pe-opts { gap: .6rem; } } /* the phone test adds a row */
+.pe-panel > * { animation: pe-rise .8s var(--ease) both; }
+.pe-panel > :nth-child(2) { animation-delay: .1s; } .pe-panel > :nth-child(3) { animation-delay: .2s; } .pe-panel > :nth-child(4) { animation-delay: .3s; }
+.pe-panel > :nth-child(5) { animation-delay: .35s; } .pe-panel > :nth-child(6) { animation-delay: .4s; } .pe-panel > :nth-child(7) { animation-delay: .5s; }
+.pe-panel .pe-eyebrow { display: flex; align-items: center; gap: .9rem; font-size: 1.35rem; }
+.pe-chip { white-space: nowrap; padding: .15rem .55rem; border-radius: .32rem; background: var(--accent); color: var(--accent-ink); font-weight: 800; letter-spacing: .1em; }
+.pe-titlebox { display: flex; align-items: center; gap: 1.75rem; min-width: 0; }
+.pe-titlebox .pe-icon { width: 21.6rem; height: 12rem; border-radius: 1.3rem; animation: pe-icon-in 1.2s var(--ease) .1s both; }
+.pe-icon-square .pe-titlebox .pe-icon { width: 12rem; }
+.pe-icon-cover .pe-titlebox .pe-icon { width: 8.5rem; border-radius: .9rem; }
+.pe-panel h1 { margin: 0; min-width: 0; font: 900 6.4rem/.92 var(--display); font-stretch: 125%; letter-spacing: -.03em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto;
+  text-shadow: 0 .3em 1.2em rgba(0,0,0,.6); }
+.pe-panel h1.long { font-size: 4.4rem; font-stretch: 105%; }
+.pe-meta { margin: 0; font: 500 1.35rem var(--mono); color: var(--muted); }
+.pe-load { display: flex; flex-direction: column; gap: .65rem; width: 100%; }
+.pe-load-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.pe-load-head > p { margin: 0; font: 400 1.4rem var(--mono); font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.pe-load-pct { font: 700 1.8rem var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+.pe-load .small { font-size: 1.25rem; }
+.pe-load .bar { height: .5rem; background: rgba(236,242,238,.12); }
+.pe-opts { display: flex; flex-direction: column; gap: .9rem; width: 100%; }
+.pe-title .row { min-height: 4.6rem; padding: .5rem 1.6rem; font-size: 1.65rem; border-radius: 1rem;
+  background: rgba(20,26,23,.58); border-color: rgba(236,242,238,.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.pe-title .row.is-f, html[data-input="mouse"] .pe-title .row:hover { background: rgba(30,38,34,.92); }
+.btn.pe-play { position: relative; overflow: hidden; align-self: flex-start; min-width: 20rem; height: 6.2rem; padding: 0 3.4rem; font-size: 2.3rem; border-radius: 1.1rem; margin-top: .6rem; }
+/* Never squeezed: while a long title and the download bar share the column, the Play button shrank to a 6 px line. */
+.pe-panel > .pe-play { flex: none; }
+@media (min-width: 1000px) and (min-height: 560px) {
+  .pe-has-icon:not(.pe-icon-square):not(.pe-icon-cover) .pe-panel h1.long { font-size: 3.5rem; line-height: 1; hyphens: manual; }
+  .pe-panel:has(.pe-load:not([hidden])) { gap: 1.35rem; }
+}
+.btn.pe-play::before { content: ""; flex: none; width: 1.35rem; height: 1.6rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.btn.pe-play:disabled::before { width: 1.3rem; height: 1.3rem; clip-path: none; background: none; border-radius: 50%;
+  border: .2rem solid var(--line-2); border-top-color: var(--muted); animation: pe-spin .9s linear infinite; }
+/* A download that failed before Play: its message in red, without the percentage, the "still loading" note or the waiting button (RULE 5, part 4). */
+.pe-title.pe-failed .pe-load-head > p { color: var(--danger, #ff8270); }
+.pe-title.pe-failed :is(.pe-load-pct, .pe-load > .small, .pe-play:disabled) { display: none; }
+.btn.pe-play:not(:disabled)::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.5) 50%, transparent 65%); transform: translateX(-120%);
+  animation: pe-shine 3.2s var(--ease) 1.2s infinite; }
+/* Narrow or portrait screens: the art moves behind a full-width veil. */
+@media (max-aspect-ratio: 5/4) {
+  .pe-title .pe-art { inset: 0 0 auto; height: 62%; background-position: 65% 30%; }
+  .pe-shade { background: linear-gradient(0deg, var(--bg) 38%, rgba(6,9,7,.6) 62%, rgba(6,9,7,.15) 85%, rgba(6,9,7,.55) 100%); }
+  .pe-panel { justify-content: flex-end; }
+  .pe-titlebox .pe-icon { width: 9rem; height: 5rem; }
+  .pe-icon-square .pe-titlebox .pe-icon { width: 5rem; }
+  .pe-icon-cover .pe-titlebox .pe-icon { width: 3.55rem; }
+  .pe-panel h1 { font-size: 4.6rem; }
+  .pe-panel h1.long { font-size: 3.4rem; }
+}
+
+/* Start sequence: the art pushes in and blurs, the PlayEngine mark orbits in the middle, a band at the bottom carries
+   the game and the overall progress. */
+.pe-boot { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--bg); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.pe-boot.pe-leaving { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.pe-boot .pe-art { filter: blur(14px) saturate(1.2) brightness(.42); animation: pe-push 18s ease-out both; }
+.pe-boot-core { position: absolute; z-index: 1; left: var(--pad-x); right: var(--pad-x); top: 0; bottom: 13rem; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.4rem; text-align: center; }
+.pe-ringed { position: relative; display: grid; place-items: center; width: 14rem; height: 14rem; border-radius: 50%;
+  background: rgba(4,6,5,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: pe-rise .6s var(--ease) both; }
+.pe-ringed .pe-mark { width: 8rem; height: 8rem; position: relative; z-index: 1; }
+.pe-orbit { position: absolute; inset: 0; border-radius: 50%; animation: pe-spin 1.8s linear infinite;
+  background: conic-gradient(transparent 0 62%, rgba(var(--acc-rgb), .95));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - .25rem), #000 calc(100% - .2rem));
+          mask: radial-gradient(farthest-side, transparent calc(100% - .25rem), #000 calc(100% - .2rem)); }
+.pe-orbit.pe-o2 { inset: 1.25rem; animation-duration: 2.8s; animation-direction: reverse; opacity: .5; }
+.pe-halo { position: absolute; inset: -3.75rem; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--acc-rgb), .25), transparent);
+  animation: pe-pulse 2.6s ease-in-out infinite; }
+.pe-boot h2 { margin: .4rem 0 0; font: 850 3.6rem/1.1 var(--display); font-stretch: 112%; animation: pe-rise .6s var(--ease) .15s both; }
+/* One row of equal columns, the whole row centred: a step never drops alone onto a second line, and a detail that
+   changes (bytes, speed) wraps inside its own column instead of pushing the others sideways. */
+.pe-steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1rem 2.6rem; width: min(100%, 118rem);
+  margin: .4rem auto 0; padding: 0; list-style: none; animation: pe-rise .6s var(--ease) .3s both; }
+.pe-step { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: .2rem .9rem; align-items: center; align-content: start;
+  text-align: start; color: var(--dim); transition: color .4s; }
+.pe-step .pe-detail { font-variant-numeric: tabular-nums; }
+.pe-step .pe-dot { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: .2rem solid var(--line-2); transition: background .3s, border-color .3s; }
+.pe-step[data-state="active"] { color: var(--fg); }
+.pe-step[data-state="active"] .pe-dot { border-color: rgba(236,242,238,.14); border-top-color: var(--accent); animation: pe-spin .9s linear infinite; }
+.pe-step[data-state="done"] { color: var(--fg-2); }
+.pe-step[data-state="done"] .pe-dot { border-color: var(--accent); background: var(--accent) center / .8rem no-repeat
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' fill='none' stroke='%2302150a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pe-step b { font-weight: 650; font-size: 1.5rem; }
+.pe-step .pe-detail { grid-column: 2; font-size: 1.2rem; color: var(--muted); }
+.pe-step .pe-detail:empty { display: none; }
+.pe-band { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2.9rem;
+  padding: 2.2rem calc(var(--pad-x) + env(safe-area-inset-right)) calc(2.2rem + env(safe-area-inset-bottom)) calc(var(--pad-x) + env(safe-area-inset-left));
+  background: linear-gradient(0deg, rgba(4,6,5,.96), rgba(4,6,5,.78)); border-top: .07rem solid rgba(236,242,238,.08); animation: pe-band-in .9s var(--ease) .2s both; }
+.pe-band .pe-icon { width: 15.6rem; height: 8.7rem; border-radius: .75rem; }
+.pe-icon-square .pe-band .pe-icon { width: 8.7rem; }
+.pe-icon-cover .pe-band .pe-icon { width: 6.15rem; }
+.pe-band-info { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+.pe-band-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
+.pe-band-top b { font: 800 2.2rem var(--display); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pe-boot-pct { font: 700 2rem var(--mono); font-variant-numeric: tabular-nums; }
+.pe-meter { height: .5rem; border-radius: 1rem; background: rgba(236,242,238,.12); overflow: hidden; }
+.pe-meter i { display: block; height: 100%; width: calc(var(--pe-done) * 100%); border-radius: inherit; transition: --pe-done .8s var(--ease);
+  background: linear-gradient(90deg, #1f9a55, var(--accent)); box-shadow: 0 0 1rem rgba(var(--acc-rgb), .6); }
+.pe-band-foot { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.pe-band-foot .pe-note { margin: 0; font-size: 1.2rem; line-height: 1.45; color: var(--muted); }
+.pe-band .pe-brand { flex: none; gap: .6rem; font: 500 1.1rem var(--mono); color: var(--dim); }
+.pe-band .pe-brand .pe-mark { width: 1.5rem; height: 1.5rem; color: var(--muted); }
+@media (max-aspect-ratio: 1/1) {
+  .pe-band { grid-template-columns: 1fr; gap: 1.2rem; }
+  .pe-band .pe-icon { display: none; }
+  .pe-band-foot { flex-direction: column; align-items: flex-start; }
+  .pe-steps { grid-auto-flow: row; grid-auto-columns: auto; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-title *, .pe-boot *, .pe-title, .pe-boot { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+}
+
+@keyframes pe-rise     { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+@keyframes pe-spin     { to { transform: rotate(360deg); } }
+@keyframes pe-draw     { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pe-chev     { from { opacity: 0; transform: translateX(-60%); } }
+@keyframes pe-popin    { from { opacity: 0; transform: scale(.2); } }
+@keyframes pe-shine    { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+@keyframes pe-pulse    { 50% { opacity: .45; transform: scale(.9); } }
+@keyframes pe-kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.12) translate(-2%, -1.5%); } }
+@keyframes pe-push     { from { transform: scale(1); filter: blur(0) saturate(1) brightness(.8); } to { transform: scale(1.15); } }
+@keyframes pe-icon-in  { from { opacity: 0; transform: scale(.85) translateY(1.2rem); } }
+@keyframes pe-band-in  { from { transform: translateY(100%); } }
+
+/* "Your device" on the right of the title screen: PlayTab Big Picture's device check (same card, same colours). */
+.pe-bench { position: absolute; z-index: 1; right: calc(var(--pad-x) + env(safe-area-inset-right)); bottom: calc(5rem + env(safe-area-inset-bottom));
+  width: min(32rem, 34vw); display: flex; flex-direction: column; gap: .9rem; padding: 1.3rem 1.4rem; border-radius: 1.1rem;
+  background: rgba(9,11,10,.62); border: .08rem solid rgba(255,255,255,.08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  animation: pe-rise .8s var(--ease) .45s both; }
+.pe-bench-h { display: flex; align-items: center; gap: .7rem; font-size: max(1.3rem, 13px); }
+.pe-bench-h svg { width: 1.7rem; height: 1.7rem; flex: none; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.pe-bench-h b { font-weight: 800; }
+.pe-bench-st { margin-inline-start: auto; color: var(--muted); font-size: max(1.1rem, 11.5px); }
+.pe-bench-spec { display: flex; flex-direction: column; gap: .3rem; margin: 0; padding-bottom: .8rem; border-bottom: .07rem solid rgba(255,255,255,.08); font-size: max(1.1rem, 11.5px); }
+.pe-bench-spec > div { display: flex; gap: 1rem; min-width: 0; }
+.pe-bench-spec dt { flex: none; color: var(--muted); }
+.pe-bench-spec dd { flex: 1; min-width: 0; margin: 0; color: var(--fg); font-weight: 650; text-align: end; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pe-bench-bar { height: .35rem; border-radius: 1rem; background: rgba(255,255,255,.08); overflow: hidden; }
+.pe-bench-bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
+.pe-bench.pe-done .pe-bench-bar { display: none; }
+.pe-bench-rows { display: flex; flex-direction: column; gap: .75rem; }
+.pe-bench-row { display: flex; flex-direction: column; gap: .3rem; font-size: max(1.2rem, 12px); color: var(--fg-2); }
+.pe-bench-rh { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pe-bench-vs { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 0; font-size: max(1.05rem, 11px); }
+.pe-bench-vs > div { min-width: 0; }
+.pe-bench-vs dt { color: var(--muted); }
+.pe-bench-vs dd { margin: 0; color: var(--fg); font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pe-bench-vs > div + div dd { color: var(--fg-2); font-weight: 550; }
+.pe-bench-lv { display: flex; align-items: center; gap: .5rem; font-weight: 750; white-space: nowrap; }
+.pe-bench-lv i { width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
+.pe-bench-row.pe-sk .pe-bench-lv { color: var(--dim, #7f8b84); animation: pe-bench-pulse 1.2s ease-in-out infinite; }
+.pe-bench-row.pe-l2 .pe-bench-lv { color: var(--accent); }
+.pe-bench-row.pe-l1 .pe-bench-lv { color: #ffb547; }
+.pe-bench-row.pe-l0 .pe-bench-lv { color: var(--danger, #ff5a4a); }
+.pe-bench-sum { margin: 0; color: var(--fg-2); font-size: max(1.15rem, 12px); line-height: 1.45; }
+.pe-bench-sum:empty { display: none; }
+.pe-bench-sum.pe-l1 { color: #ffcf85; }
+.pe-bench-sum.pe-l0 { color: #ffb0a3; }
+.pe-bench-again { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: max(1.1rem, 11.5px);
+  font-weight: 750; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.pe-bench:not(.pe-done) .pe-bench-again { display: none; }
+@keyframes pe-bench-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .pe-bench-row.pe-sk .pe-bench-lv { animation: none; } }
+/* Portrait: a compact card over the top of the art, levels side by side. */
+@media (max-aspect-ratio: 5/4) {
+  .pe-bench { top: calc(5.6rem + env(safe-area-inset-top)); bottom: auto; left: calc(var(--pad-x) + env(safe-area-inset-left)); width: auto; padding: 1rem 1.1rem; gap: .7rem; }
+  .pe-bench-spec { display: none; }
+  .pe-bench-rows { gap: .45rem; }
+  .pe-bench-vs { gap: .6rem; }
+}
+/* a phone held upright with its browser bars: the card keeps its levels only, so it never runs over the game's name */
+@media (max-aspect-ratio: 5/4) and (max-height: 860px) { .pe-bench-vs { display: none; } }
+@media (max-aspect-ratio: 5/4) and (max-height: 740px) { .pe-bench-sum { display: none; } }
+/* The same phone: the three levels side by side and no backend line (the brand's chip says it), or the card ran over the name. */
+@media (max-aspect-ratio: 5/4) and (max-height: 860px) {
+  .pe-bench.pe-done .pe-bench-rows { flex-direction: row; justify-content: space-between; gap: .8rem; }
+  .pe-bench.pe-done .pe-bench-rh { flex-direction: column; align-items: flex-start; gap: .2rem; }
+  .pe-panel .pe-meta { display: none; }
+  .pe-panel { gap: 1.3rem; }
+}
+/* A long name beside a wide icon: at full size it broke inside words and pushed the console's line under the card. */
+@media (max-aspect-ratio: 5/4) {
+  .pe-panel h1.long { font-size: 2.6rem; line-height: 1; hyphens: manual; }
+}
+/* Landscape: the panel keeps clear of the device card on its right. */
+@media (min-aspect-ratio: 5/4) {
+  .pe-title:has(.pe-bench) .pe-panel { width: min(58rem, calc(100% - 2 * var(--pad-x) - min(32rem, 34vw) - 2.5rem)); }
+}
+/* Short landscape screens (a phone on its side: 759×291 CSS px in Chrome with its toolbar). The panel and the card were
+   taller than the screen and ran over each other: smaller title and icon, the panel scrolls when it still does not fit,
+   and the card goes compact, held inside the screen. */
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .pe-title > .pe-brand { top: calc(.8rem + env(safe-area-inset-top)); }
+  .pe-title > .pe-brand .pe-mark { width: 2.4rem; height: 2.4rem; }
+  .pe-title > .pe-brand .pe-word { font-size: 1.5rem; }
+  .pe-panel { justify-content: safe center; gap: .6rem; overflow-y: auto; scrollbar-width: none;
+    padding: calc(3.8rem + env(safe-area-inset-top)) 0 calc(1.2rem + env(safe-area-inset-bottom)); }
+  .pe-panel .pe-meta { display: none; } /* the brand's backend chip says it already */
+  /* Two columns on the whole width (one column left half the screen empty): the game's name on the left, the
+     options, Play and the notes on the right. The inline padding keeps Play's focus ring inside the scroll box. */
+  .pe-title:not(:has(.pe-bench)) .pe-panel { width: calc(100% - 2 * var(--pad-x) - env(safe-area-inset-left) - env(safe-area-inset-right)); }
+  .pe-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-auto-rows: max-content;
+    column-gap: 2.4rem; align-content: safe center; padding-inline: .8rem; margin-left: -.8rem; }
+  .pe-panel > * { grid-column: 2; min-width: 0; }
+  /* the options are one tall grid row: the name shares it, under the eyebrow, with its icon above (the column is narrow) */
+  .pe-panel > .pe-eyebrow { grid-column: 1; grid-row: 1; align-self: start; font-size: 0; } /* only the chip: the console's full name does not fit */
+  .pe-panel > .pe-eyebrow .pe-chip { font-size: 1.35rem; }
+  .pe-panel > .pe-titlebox { grid-column: 1; grid-row: 1 / span 8; align-self: start; margin-top: 2.8rem; flex-direction: column; align-items: flex-start; }
+  .pe-panel .btn.pe-play { align-self: stretch; margin-top: .2rem; }
+  .pe-panel > * { flex-shrink: 0; }
+  .pe-opts { gap: .45rem; }
+  /* beside the device card the options need more than half: a narrow column cut their right arrows off */
+  .pe-title:has(.pe-bench) .pe-panel { grid-template-columns: minmax(0, .7fr) minmax(0, 1.6fr); column-gap: 1.4rem; }
+  .pe-opts > .row { width: 100%; min-width: 0; padding-inline: .9rem; gap: .5rem; }
+  .pe-opts { grid-template-columns: minmax(0, 1fr); }
+  .pe-opts .opt-value b { min-width: 5rem; }
+  .pe-panel .pe-play { min-height: 4.2rem; padding-block: .4rem; }
+  .pe-titlebox { gap: 1.2rem; }
+  .pe-titlebox .pe-icon { width: 9rem; height: 5rem; border-radius: .7rem; }
+  .pe-icon-square .pe-titlebox .pe-icon { width: 5rem; }
+  .pe-icon-cover .pe-titlebox .pe-icon { width: 3.55rem; }
+  .pe-panel h1, .pe-panel h1.long { font-size: 3rem; font-stretch: 105%; max-width: 100%; overflow-wrap: break-word; }
+  .pe-title .row { min-height: 3.5rem; }
+  .pe-bench { top: calc(1rem + env(safe-area-inset-top)); bottom: auto; max-height: calc(100% - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto; scrollbar-width: none; padding: 1rem 1.1rem; gap: .6rem; }
+  .pe-bench-spec { display: none; }
+  .pe-bench-rows { gap: .45rem; }
+  .pe-bench-vs { gap: .6rem; }
+}
+
+/* ---------- In-game menu ("Vignette", PEBoot.menu): the paused game shrinks into a card on the left, over the key art
+   blurred, and the menu fills the right in sections. The page's rows keep the page's own styles. */
+.pe-menu-room { position: fixed; inset: 0; z-index: 6; overflow: hidden; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .45s var(--ease), visibility 0s .45s; }
+.pe-menu-room .pe-art { filter: blur(3rem) saturate(1.4) brightness(.45); transform: scale(1.1); }
+.pe-menu-room::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 30% 45%, transparent, rgba(5,7,6,.88)); }
+html.pe-menu-open .pe-menu-room { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }
+html.pe-at-launch .pe-menu-card { display: none; }
+.pe-menu-lift { transform-origin: 0 0; transition: transform .5s var(--ease); }
+html.pe-menu-up .pe-menu-lift { position: relative; z-index: 7; overflow: hidden; border-radius: calc(1.375rem / var(--pe-k, 1)); }
+
+.pe-menu { position: fixed; inset: 0; z-index: 8; display: grid; grid-template-columns: minmax(0, 44rem) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 3.5rem;
+  padding: calc(5rem + env(safe-area-inset-top)) calc(4.5rem + env(safe-area-inset-right)) calc(5rem + env(safe-area-inset-bottom)) calc(4.5rem + env(safe-area-inset-left)); }
+.pe-menu-side { display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; min-height: 0; }
+.pe-menu-card { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 1.375rem; cursor: pointer;
+  box-shadow: 0 0 0 .07rem rgba(255,255,255,.14), 0 2.5rem 6rem rgba(0,0,0,.7);
+  background: linear-gradient(0deg, rgba(0,0,0,.6), transparent 35%); }
+.pe-menu-paused { position: absolute; left: 1.9rem; bottom: 1.5rem; display: flex; align-items: center; gap: .75rem;
+  font: 600 1rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--fg); }
+.pe-menu-paused i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); }
+.pe-menu-head { display: flex; align-items: center; gap: 1.25rem; min-width: 0; margin-top: .6rem; animation: pe-rise .6s var(--ease) .15s both; }
+.pe-menu-head .pe-icon { width: 7.9rem; height: 4.4rem; border-radius: .6rem; box-shadow: 0 0 0 .12rem rgba(255,255,255,.14); }
+.pe-icon-square .pe-menu-head .pe-icon { width: 4.4rem; }
+.pe-icon-cover .pe-menu-head .pe-icon { width: 3.3rem; border-radius: .45rem; }
+.pe-menu-name { min-width: 0; }
+.pe-menu-chip { margin: 0 0 .45rem; font: 600 .9rem var(--mono); letter-spacing: .1em; }
+.pe-menu-name h2 { margin: 0; font: 900 3.1rem/.95 var(--display); font-stretch: 125%; letter-spacing: -.02em; color: var(--fg); overflow-wrap: anywhere; }
+.pe-menu-brand { margin: 0; display: flex; align-items: center; gap: .6rem; font: 500 1rem var(--mono); color: var(--muted); animation: pe-rise .6s var(--ease) .2s both; }
+.pe-menu-brand .pe-mark { width: 1.5rem; height: 1.5rem; }
+.pe-menu-brand span:nth-of-type(2) { color: var(--fg); font-weight: 600; }
+.pe-menu-info { margin: 0; font: 500 .95rem var(--mono); color: var(--muted); }
+
+.pe-menu-main { display: flex; flex-direction: column; gap: 1.4rem; min-width: 0; min-height: 0; }
+.pe-tabs { flex: none; display: flex; align-items: center; gap: .4rem; overflow-x: auto; scrollbar-width: none; }
+.pe-tab { flex: none; padding: .75rem .85rem; border: 0; border-radius: .6rem; background: none; font: 650 1.2rem var(--display); color: var(--muted); white-space: nowrap; cursor: pointer; }
+.pe-tab[aria-selected="true"] { color: var(--fg); background: rgba(236,242,238,.08); box-shadow: inset 0 -.19rem 0 var(--accent); }
+html[data-input="mouse"] .pe-tab:hover { color: var(--fg); }
+.pe-cap { display: none; flex: none; place-items: center; min-width: 2.5rem; height: 1.9rem; padding: 0 .45rem; border-radius: .55rem;
+  background: #222b26; border: .12rem solid #3d4a43; font: 800 .8rem var(--display); color: #fff; }
+html[data-input="pad"] .pe-cap-pad, html[data-input="key"] .pe-cap-key { display: inline-grid; }
+.pe-menu-x { flex: none; margin-left: auto; width: 3.4rem; height: 3.4rem; display: grid; place-items: center; border-radius: 50%; padding: 0; cursor: pointer;
+  background: rgba(20,26,23,.85); border: .07rem solid rgba(236,242,238,.16); color: var(--fg); font-size: 1.4rem; }
+html[data-input="pad"] .pe-menu-x, html[data-input="key"] .pe-menu-x { display: none; }
+/* The list scrolls when it is longer than the screen: its end fades out, and room after the last row lets it scroll clear of the fade. */
+.pe-menu-body { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; padding: .8rem .8rem 3rem; margin: -.8rem -.8rem 0;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent); mask-image: linear-gradient(#000 calc(100% - 2.4rem), transparent); }
+/* Two columns, so that a section shows whole without scrolling: short rows take one, anything else the full width, in the
+   wrappers too (the page's .list and .modal, the host's group). */
+.pe-sec, .pe-sec > .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: .7rem; align-content: start; }
+.pe-sec > *, .pe-sec > :is(.list, .modal, .pe-host-group) > * { grid-column: 1 / -1; }
+.pe-sec .row.act, .pe-sec .row.opt, .pe-sec .ptc-row { grid-column: auto; }
+.pe-menu .opt-value b { min-width: 5rem; }
+.pe-menu .pe-sec .credit { order: 1; font-size: max(1rem, 10px); line-height: 1.4; color: var(--muted); }   /* last, the host's rows included */
+/* No zoom on focus in here: the list clips sideways and a wide button grew out of it. The ring alone shows the focus. */
+.pe-menu-main .btn, .pe-menu-main .row { transform: none !important; }
+.pe-sec:not(.pe-on) { display: none; }
+.pe-measure .pe-sec { display: grid; }
+.pe-sec.pe-on > * { animation: pe-rise .45s var(--ease) both; }
+.pe-sec.pe-on > :nth-child(2) { animation-delay: .04s; } .pe-sec.pe-on > :nth-child(3) { animation-delay: .08s; } .pe-sec.pe-on > :nth-child(n+4) { animation-delay: .12s; }
+.pe-menu h3 { margin: .9rem 0 0; font: 600 1rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pe-sec > h3:first-child, .pe-sec > .list:first-child > h3:first-child { margin-top: 0; }
+
+/* Phone in landscape: a smaller card, the menu takes the width. */
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .pe-menu { grid-template-columns: 24% minmax(0, 1fr); gap: 1.6rem;
+    padding: calc(1.4rem + env(safe-area-inset-top)) calc(1.6rem + env(safe-area-inset-right)) 0 calc(1.6rem + env(safe-area-inset-left)); }
+  .pe-menu-chip, .pe-menu-info, .pe-cap { display: none !important; }
+  .pe-menu-main { gap: .9rem; }
+  .pe-tab { padding: .7rem .55rem; font-size: 1.15rem; }
+  .pe-menu-x { width: max(3.4rem, 34px); height: max(3.4rem, 34px); }
+  /* Finger-sized rows; the list scrolls to the screen's bottom edge. */
+  .pe-menu .row, .pe-menu .btn { min-height: max(3.6rem, 40px); }
+  .pe-menu .pe-sec .btn.is-primary { height: max(3.6rem, 40px); }
+  .pe-sec, .pe-sec > .list { gap: .5rem; }
+  .pe-menu-body { padding-bottom: calc(1.4rem + env(safe-area-inset-bottom));
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 1.2rem), transparent); mask-image: linear-gradient(#000 calc(100% - 1.2rem), transparent); }
+  .pe-menu-name h2 { font-size: 2.2rem; }
+  .pe-menu-head .pe-icon { width: 5.6rem; height: 3.1rem; }
+}
+/* Portrait: the card and the game's name on top, the menu under them. */
+@media (max-aspect-ratio: 5/4) {
+  .pe-menu { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1.6rem;
+    padding: calc(1.6rem + env(safe-area-inset-top)) calc(1.6rem + env(safe-area-inset-right)) calc(1.4rem + env(safe-area-inset-bottom)) calc(1.6rem + env(safe-area-inset-left)); }
+  .pe-menu-side { display: grid; grid-template-columns: 45% minmax(0, 1fr); align-items: center; gap: 1rem 1.4rem; }
+  .pe-menu-card { grid-row: span 3; }
+  .pe-menu-head { margin: 0; } .pe-menu-head .pe-icon { display: none; }
+  .pe-menu-name h2 { font-size: 2.2rem; }
+  .pe-menu-chip { display: none; }
+  .pe-menu { padding-bottom: 0; }
+  .pe-menu-card { justify-self: center; }
+  html.pe-at-launch .pe-menu-side { grid-template-columns: minmax(0, 1fr); } html.pe-at-launch .pe-menu-head .pe-icon { display: block; }
+  .pe-tabs { flex-wrap: wrap; gap: .3rem .1rem; overflow: visible; }
+  .pe-tab { padding-inline: .6rem; }   /* the four names and the cross on one line at 375 px */
+  .pe-cap { display: none !important; }
+  .pe-menu .row, .pe-menu .btn { min-height: max(3.6rem, 44px); }
+  .pe-sec .row.opt { grid-column: 1 / -1; }   /* half a width is too narrow for a name and its value */
+  .pe-menu-body { padding-bottom: calc(3rem + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .pe-menu-lift, .pe-menu-room { transition: none; } }
+
+/* Host rows (PlayTab's Big Picture frames the game): they take the page's .row look. */
+.pe-menu .pe-host-group { display: contents; }
+.pe-menu .row.act.pe-host-toggle::after { content: none; }
+.pe-menu .pe-host-danger { color: #ff9b8f; }
+.pe-menu .pe-host-replaced { display: none !important; }
+.pe-host-note pre { margin: .5rem 0 0; white-space: pre-wrap; font: 500 1rem/1.5 var(--mono); color: var(--fg); }
+/* The host draws its 300 x 250 promo over this box; only where the card can give up the height for it. */
+.pe-host-slot { display: none; flex: none; width: 300px; height: 250px; margin-top: auto; }
+@media (min-aspect-ratio: 5/4) and (min-height: 501px) { .pe-slot-on .pe-host-slot { display: block; } }
+/* With the promo box the side column tightens before the card shrinks: smaller gaps, no technical line. */
+.pe-slot-on .pe-menu-side { gap: .8rem; }
+.pe-slot-on .pe-menu-info { display: none; }

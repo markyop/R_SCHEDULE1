@@ -1,0 +1,55 @@
+/* pe_controls.js: the Game controls window (RULE 7), shown in the menu's place. Page tokens when it has them. */
+.pe-ct-label { display: grid; min-width: 0; }
+.pe-ct-on > :not(.pe-ct) { display: none !important; }
+.pe-measure .pe-menu-main.pe-ct-on > .pe-menu-body { display: block !important; }   /* PEBoot looks which tabs have rows */
+.pe-ct { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .8rem; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
+.pe-ct > * { flex: none; }
+.pe-ct-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .6rem 0; }
+.pe-ct-head h2 { margin: 0; font: 850 2.1rem/1.15 var(--display, sans-serif); }
+.pe-menu .pe-ct .btn { height: auto; min-height: max(3rem, 36px); padding: .4rem 1.2rem; font-size: max(1.15rem, 12px); }
+.pe-ct-tabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 .6rem; border-bottom: .07rem solid var(--line, #222b26); }
+.pe-ct-tab { position: relative; min-height: max(3.4rem, 40px); padding: .6rem 1.1rem; border: 0; border-radius: .7rem .7rem 0 0; background: none; color: var(--muted, #98a39d);
+  font: 650 max(1.3rem, 13px) var(--body, sans-serif); cursor: pointer; }
+.pe-ct-tab.off { opacity: .45; }
+.pe-ct-tab.on { color: var(--fg, #ecf2ee); font-weight: 750; }
+.pe-ct-tab.on::after { content: ""; position: absolute; left: 1.1rem; right: 1.1rem; bottom: -.07rem; height: .18rem; background: var(--accent, #34e27f); }
+.pe-ct-tab:hover, .pe-ct-tab:focus-visible { color: var(--fg, #ecf2ee); background: var(--card, #141a17); outline: none; }
+.pe-ct-body { padding: .6rem; }
+.pe-ct-none, .pe-ct-hint { margin: 0 0 .9rem; color: var(--fg-2, #c9d2cd); font-size: max(1.2rem, 12px); }
+
+.pe-ct-pad { display: block; width: 100%; height: auto; max-height: 60vh; font-family: var(--body, sans-serif); }
+.pe-ct-pad .shell { fill: var(--fg, #ecf2ee); } .pe-ct-pad .trig { fill: var(--fg-2, #c9d2cd); opacity: .55; }
+.pe-ct-pad .cut .k, .pe-ct-pad .face circle { fill: var(--bg, #090b0a); } .pe-ct-pad .cut .f { fill: var(--fg, #ecf2ee); }
+.pe-ct-pad .cut .padp { fill: var(--fg, #ecf2ee); stroke: var(--bg, #090b0a); stroke-width: 4; }
+.pe-ct-pad .face text { fill: var(--fg, #ecf2ee); font-weight: 800; font-size: 13px; text-anchor: middle; }
+.pe-ct-pad .face .sym { fill: none; stroke: var(--fg, #ecf2ee); stroke-width: 2; }
+.pe-ct-pad .ln path { fill: none; stroke: var(--dim, #8a958f); stroke-width: 1.5; }
+.pe-ct-pad .ln circle { fill: var(--fg, #ecf2ee); stroke: var(--bg, #090b0a); stroke-width: 2; }
+.pe-ct-pad .ln .t { fill: var(--fg, #ecf2ee); font-size: 18px; font-weight: 750; }
+.pe-ct-pad .ln .s { fill: var(--muted, #98a39d); font-size: 14px; }
+.pe-ct-pad .ln.lit path { stroke: var(--accent, #34e27f); stroke-width: 2.5; }
+.pe-ct-pad .ln.lit circle { fill: var(--accent, #34e27f); }
+.pe-ct-pad .ln.lit .t { fill: var(--accent, #34e27f); }
+.pe-ct-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1.6rem; margin-top: 1rem; padding-top: 1rem; border-top: .07rem solid var(--line, #222b26);
+  font-size: max(1.2rem, 12px); color: var(--fg-2, #c9d2cd); }
+.pe-ct-swap { min-height: max(3.2rem, 40px); padding: .5rem .9rem; border: 0; border-radius: .6rem; background: none; color: var(--accent, #34e27f); font: 750 max(1.25rem, 12px) var(--body, sans-serif); cursor: pointer; }
+.pe-ct-swap:hover, .pe-ct-swap:focus-visible { background: rgba(52, 226, 127, .14); outline: none; }
+
+.pe-ct-kb { display: flex; align-items: flex-end; gap: 1.4rem; }
+.pe-ct-keys { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .4rem; }
+.pe-ct-krow { display: flex; gap: .4rem; }
+.pe-ct-extra { flex-wrap: wrap; margin-top: .6rem; }
+.pe-ct-extra .pe-ct-key { flex: 0 0 9rem; }
+.pe-ct-key { flex: 1 1 0; min-width: 0; height: max(4.2rem, 38px); padding: .3rem .4rem; box-sizing: border-box; border-radius: .5rem; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--card, #141a17); border: .07rem solid var(--line, #222b26); border-bottom-width: .2rem; }
+.pe-ct-key b { font: 600 max(.95rem, 10.5px) var(--mono, monospace); color: var(--dim, #8a958f); }
+.pe-ct-key small { font-size: max(.9rem, 10.5px); font-weight: 750; line-height: 1.1; color: var(--fg, #ecf2ee); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pe-ct-key.on { background: rgba(52, 226, 127, .14); border-color: rgba(52, 226, 127, .55); }
+.pe-ct-key.on b { color: var(--accent, #34e27f); }
+.pe-ct-arrows { flex: none; display: grid; grid-template-columns: repeat(3, max(4.2rem, 38px)); gap: .4rem; }
+.pe-ct-arrows .pe-ct-key { align-items: center; justify-content: center; }
+.pe-ct-arrows .pe-ct-key small { max-width: 100%; }
+.pe-ct-arrows .pe-ct-key b { font: 700 max(1.4rem, 14px) var(--body, sans-serif); }
+.pe-ct-list > div { display: grid; grid-template-columns: minmax(9rem, 22rem) 1fr; gap: 1.4rem; padding: 1rem 0; border-bottom: .07rem solid var(--line, #222b26); font-size: max(1.3rem, 13px); }
+.pe-ct-list b { font-weight: 750; } .pe-ct-list span { color: var(--fg-2, #c9d2cd); }
+@media (max-width: 700px) { .pe-ct-kb { flex-direction: column; align-items: stretch; } .pe-ct-arrows { align-self: center; } }

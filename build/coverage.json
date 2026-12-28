@@ -1,0 +1,331 @@
+{
+  "exe": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\Schedule I.exe",
+  "modules": {
+    "schedule i.exe": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\Schedule I.exe",
+    "unityplayer.dll": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\unityplayer.dll",
+    "baselib.dll": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\baselib.dll",
+    "gameassembly.dll": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\GameAssembly.dll",
+    "lib_burst_generated.dll": "E:\\PLAYTAB RECOMPS\\Schedule 1\\src\\Schedule I\\Schedule I_Data\\Plugins\\x86_64\\lib_burst_generated.dll"
+  },
+  "functions": 250828,
+  "imports": 953,
+  "unsupported_total": 552,
+  "unsupported": {
+    "VBROADCASTSS": 102,
+    "VMOVDQU": 61,
+    "VFMADD213SD": 47,
+    "VBLENDVPS": 31,
+    "VFMADD231SD": 23,
+    "ANDN": 23,
+    "MOVQ": 20,
+    "VFMADD213SS": 20,
+    "VFNMADD231SD": 19,
+    "VMOVLPS": 19,
+    "VMOVUPS": 14,
+    "VFMADDPS": 13,
+    "VMOVLHPS": 13,
+    "AESENC": 10,
+    "AESENCLAST": 10,
+    "VINSERTF128": 10,
+    "SHLX": 10,
+    "MOVD": 8,
+    "VFNMADD213SD": 8,
+    "VMOVNTDQ": 8,
+    "VBROADCASTF128": 6,
+    "VFMADD132SD": 6,
+    "VPCMPEQB": 5,
+    "VPCMPEQW": 4,
+    "VFNMADD132SD": 4,
+    "VPSHUFD": 4,
+    "VPXOR": 4,
+    "AESKEYGENASSIST": 3,
+    "VPERMQ": 3,
+    "SHRX": 3,
+    "VBLENDVPD": 3,
+    "PXOR": 2,
+    "VFMSUB132SD": 2,
+    "VPCMPEQQ": 2,
+    "VFNMADD213SS": 2,
+    "VFNMADD231SS": 2,
+    "IN": 2,
+    "RETF": 2,
+    "MULX": 2,
+    "VPBROADCASTQ": 2,
+    "MOVDQ2Q": 1,
+    "AESDEC": 1,
+    "AESDECLAST": 1,
+    "AESIMC": 1,
+    "PCLMULQDQ": 1,
+    "VRSQRTPS": 1,
+    "VPMULLQ": 1,
+    "VPSLLVQ": 1,
+    "VPMAXUQ": 1,
+    "VPCMPEQD": 1,
+    "VFMADD231SS": 1,
+    "VFMSUB213SD": 1,
+    "VMOVDQA": 1,
+    "INT1": 1,
+    "LOOPNE": 1,
+    "JRCXZ": 1,
+    "VPBROADCASTB": 1,
+    "VMOVAPS": 1,
+    "VPERMILPD": 1,
+    "VPERMILPS": 1
+  },
+  "unsupported_examples": {
+    "VFMADD213SD": [
+      "0x40bf9f",
+      "0x40c044"
+    ],
+    "MOVD": [
+      "0x4b13c2",
+      "0x4b51ff",
+      "0x4b543a",
+      "0x4b656f"
+    ],
+    "MOVDQ2Q": [
+      "0x4b7fd6"
+    ],
+    "MOVQ": [
+      "0x4b101e",
+      "0x4b106f",
+      "0x4b4d5a",
+      "0x4b4dd9",
+      "0x4b4e38"
+    ],
+    "PXOR": [
+      "0x4b50b5",
+      "0x4b5157"
+    ],
+    "AESDEC": [
+      "0x170d990"
+    ],
+    "AESDECLAST": [
+      "0x170d99e"
+    ],
+    "AESENC": [
+      "0x170d9b0",
+      "0x170dc20",
+      "0x170df21",
+      "0x170e010",
+      "0x170e190"
+    ],
+    "AESENCLAST": [
+      "0x170d9be",
+      "0x170dc2e",
+      "0x170df2f",
+      "0x170e01e",
+      "0x170e19e"
+    ],
+    "AESIMC": [
+      "0x170caf0"
+    ],
+    "AESKEYGENASSIST": [
+      "0x170e8b3",
+      "0x170eafc",
+      "0x170ed8e"
+    ],
+    "PCLMULQDQ": [
+      "0x170e6b0"
+    ],
+    "VFMADDPS": [
+      "0x183be78",
+      "0x183ccdf",
+      "0x18401d6",
+      "0x184020f",
+      "0x18402a4"
+    ],
+    "VBROADCASTF128": [
+      "0x1c368eb",
+      "0x1c36b78",
+      "0x1c36f49",
+      "0x1c371da",
+      "0x1c377c3"
+    ],
+    "VBROADCASTSS": [
+      "0x1c37558",
+      "0x1c37b66"
+    ],
+    "VINSERTF128": [
+      "0x1c36968",
+      "0x1c36fc8",
+      "0x1c375a9",
+      "0x1c37bb9"
+    ],
+    "VMOVUPS": [
+      "0x1c36c61",
+      "0x1c36c80",
+      "0x1c37288",
+      "0x1c3729f",
+      "0x1c378ac"
+    ],
+    "VRSQRTPS": [
+      "0x1c378cb"
+    ],
+    "VMOVDQU": [
+      "0x1c95001"
+    ],
+    "VPERMQ": [
+      "0x1c9501c",
+      "0x1c950f4",
+      "0x1c951b8"
+    ],
+    "VPCMPEQB": [
+      "0x1cd5b89"
+    ],
+    "VPCMPEQW": [
+      "0x1cd5d13"
+    ],
+    "VFMADD132SD": [
+      "0x1cd8f31"
+    ],
+    "VFNMADD231SD": [
+      "0x1cde824"
+    ],
+    "VFMADD213SS": [
+      "0x1ce3816",
+      "0x1ce38a0",
+      "0x1ce3c69",
+      "0x1ce3cf0"
+    ],
+    "VFMADD231SD": [
+      "0x1ce2654",
+      "0x1ce2738",
+      "0x1ce2780",
+      "0x1ce2c00",
+      "0x1ce2e11"
+    ],
+    "VFNMADD132SD": [
+      "0x1ce2bd8"
+    ],
+    "VFNMADD213SD": [
+      "0x1ce2618"
+    ],
+    "VFMSUB132SD": [
+      "0x1cfe088"
+    ],
+    "VPMULLQ": [
+      "0x2786785"
+    ],
+    "VPSLLVQ": [
+      "0x278800c"
+    ],
+    "VPMAXUQ": [
+      "0x2788441"
+    ],
+    "VPCMPEQD": [
+      "0x2790bc0"
+    ],
+    "VPCMPEQQ": [
+      "0x2790cb0",
+      "0x2790fe1"
+    ],
+    "SHRX": [
+      "0x27b4e3f",
+      "0x27b6692"
+    ],
+    "VBLENDVPD": [
+      "0x27b4f1a",
+      "0x27b676c"
+    ],
+    "VFMADD231SS": [
+      "0x27b5fb3"
+    ],
+    "VFMSUB213SD": [
+      "0x27b5afa"
+    ],
+    "VFNMADD213SS": [
+      "0x27b5cc6",
+      "0x27b5f28"
+    ],
+    "VFNMADD231SS": [
+      "0x27b5d4c",
+      "0x27b5f77"
+    ],
+    "SHLX": [
+      "0x27bc8bd",
+      "0x27bc969"
+    ],
+    "VMOVDQA": [
+      "0x27c7490"
+    ],
+    "VMOVNTDQ": [
+      "0x27c7550",
+      "0x27c75b7",
+      "0x27c75c1",
+      "0x27c75cb",
+      "0x27c75d5"
+    ],
+    "INT1": [
+      "0x414f1f1"
+    ],
+    "IN": [
+      "0x41d215e"
+    ],
+    "LOOPNE": [
+      "0x4382c94"
+    ],
+    "RETF": [
+      "0x4c8cb20",
+      "0x4c8cc58"
+    ],
+    "JRCXZ": [
+      "0x510fe60"
+    ],
+    "MULX": [
+      "0x67efca8"
+    ],
+    "VBLENDVPS": [
+      "0x67eeb59",
+      "0x67eec29",
+      "0x67eec9d",
+      "0x67eee29",
+      "0x67eeef9"
+    ],
+    "VPBROADCASTB": [
+      "0x67ef45d"
+    ],
+    "VPBROADCASTQ": [
+      "0x67ef9eb"
+    ],
+    "VPSHUFD": [
+      "0x67efaea",
+      "0x67efbba"
+    ],
+    "VPXOR": [
+      "0x67efa90",
+      "0x67efb60"
+    ],
+    "ANDN": [
+      "0x67f3f82",
+      "0x67f40d1",
+      "0x67f4351",
+      "0x67f44b0",
+      "0x67f4883"
+    ],
+    "VMOVAPS": [
+      "0x67f3266"
+    ],
+    "VMOVLHPS": [
+      "0x67f0a8d",
+      "0x67f0c9d",
+      "0x67f0da9",
+      "0x67f116c",
+      "0x67f1372"
+    ],
+    "VMOVLPS": [
+      "0x67f0d18",
+      "0x67f0e1f",
+      "0x67f13f6",
+      "0x67f14fd"
+    ],
+    "VPERMILPD": [
+      "0x67f3dca"
+    ],
+    "VPERMILPS": [
+      "0x67f414f"
+    ]
+  },
+  "missing_imports": [],
+  "seconds": 20.8
+}

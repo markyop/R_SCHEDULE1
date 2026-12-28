@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="en" style="background:#090b0a" data-input="mouse">
+<head>
+<meta charset="utf-8">
+<script>
+// The page needs coi-sw.js on every host: it gives the game its files (pieces) and, on a host without COOP/COEP (sto1), the isolation. A page that
+// the worker does not control yet, or that is not isolated, reloads once.
+if (window.isSecureContext && navigator.serviceWorker) {
+  const ok = window.crossOriginIsolated && navigator.serviceWorker.controller;
+  if (ok) sessionStorage.removeItem('pe-coi');
+  navigator.serviceWorker.register('coi-sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+    if ((!window.crossOriginIsolated || !navigator.serviceWorker.controller) && !sessionStorage.getItem('pe-coi')) { sessionStorage.setItem('pe-coi', '1'); location.reload(); }
+  }).catch(() => {});
+}
+// One of the page's own scripts lost on the way (seen once in a test): the page starts again, twice at most.
+function peAgain() {
+  const n = Number(sessionStorage.getItem('pe-again') || 0);
+  if (n < 2) { sessionStorage.setItem('pe-again', n + 1); location.reload(); }
+}
+addEventListener('load', () => { if (window.PEBoot && window.PEPage && window.PETouch) sessionStorage.removeItem('pe-again'); });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b0a">
+<meta name="robots" content="noindex">
+<title>Schedule I</title>
+<script src="playengine-c7701a70/js/pe_focus.js" onerror="peAgain()"></script>
+<script src="playengine-c7701a70/ui/pe_controls.js" onerror="peAgain()"></script>
+<script src="playengine-c7701a70/ui/pe_page.js" onerror="peAgain()"></script>
+<link rel="stylesheet" href="playengine-c7701a70/ui/pe_page.css">
+<link rel="stylesheet" href="playengine-c7701a70/ui/pe_controls.css">
+<style>
+  /* PlayTab Big Picture look (PAGE_DESIGN.md): 1rem is 16 px of a 1920x1080 mock-up. */
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url(fonts/archivo-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(fonts/jbmono.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(fonts/jbmono-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root {
+    --bg: #090b0a; --bg-raise: #0f1311; --raise-rgb: 15, 19, 17; --card: #141a17; --card-2: #1b221e; --line: #222b26; --line-2: #2c3832;
+    --fg: #ecf2ee; --fg-2: #c9d2cd; --muted: #98a39d; --dim: #69746e;
+    --accent: #34e27f; --acc-rgb: 52, 226, 127; --accent-hover: #6ff0a6; --accent-ink: #02150a; --accent-soft: rgba(var(--acc-rgb), .16);
+    --danger: #ff8270;
+    --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+    --body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --pad-x: 4.5rem; --ease: cubic-bezier(.2, .8, .2, 1); --spring: cubic-bezier(.34, 1.56, .64, 1); --t: .22s;
+    color-scheme: dark;
+  }
+  html.contrast { --fg-2: #eef3f0; --muted: #c8d1cc; --dim: #a9b4ae; --line: #4a574f; --line-2: #627068; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  body { display: flex; flex-direction: column; color: var(--fg); font: 400 1.25rem/1.45 var(--body); -webkit-font-smoothing: antialiased;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  html[data-input="pad"] body, html[data-input="key"] body { cursor: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+  #stage { position: relative; flex: 1; min-height: 0; background: #000; overflow: hidden; }
+
+  /* focus: white ring, green halo, small spring zoom; the mouse hover looks the same */
+  .f { outline: none; transition: transform var(--t) var(--spring), box-shadow var(--t), background var(--t), color var(--t); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .9rem; height: 4rem; padding: 0 1.9rem; border-radius: .8rem;
+    border: .07rem solid rgba(236,242,238,.22); background: rgba(9,11,10,.55); backdrop-filter: blur(8px);
+    font-size: 1.4rem; font-weight: 650; white-space: nowrap; color: var(--fg); }
+  .btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 850; }
+  .btn.is-xl { height: 5rem; font-size: 1.85rem; padding: 0 2.8rem; }
+  .btn.is-icon { width: 4rem; padding: 0; }
+  .btn:disabled { background: var(--card); border-color: var(--line-2); color: var(--muted); cursor: default; }
+  .btn.is-f, html[data-input="mouse"] .btn:not(:disabled):hover { transform: scale(1.06); box-shadow: 0 0 0 .25rem var(--fg), 0 0 0 .55rem rgba(var(--acc-rgb), .35), 0 1.2rem 3rem rgba(0,0,0,.5); }
+  .btn.is-primary.is-f { box-shadow: 0 0 0 .25rem var(--fg), 0 0 0 .6rem rgba(var(--acc-rgb), .4), 0 1.2rem 3rem rgba(var(--acc-rgb), .3); animation: breathe 2.4s ease-in-out infinite; }
+  .btn.bump { animation: bump .3s var(--ease); }
+  .row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; min-height: 3.6rem; padding: .5rem 1.2rem; border-radius: .8rem;
+    background: var(--card); border: .07rem solid var(--line); text-align: start; font-size: 1.3rem; color: var(--fg-2); width: 100%; }
+  .row.is-f, html[data-input="mouse"] .row:not(.off):hover { transform: scale(1.015); box-shadow: 0 0 0 .2rem var(--fg), 0 0 0 .45rem rgba(var(--acc-rgb), .3); background: var(--card-2); color: var(--fg); }
+  .row.off { opacity: .55; }
+  .row.bump { animation: bump .3s var(--ease); }
+  .opt-value { display: inline-flex; align-items: center; gap: .5rem; font-weight: 650; color: var(--fg); }
+  .opt-value b { min-width: 9rem; text-align: center; font-family: var(--mono); font-weight: 600; font-size: 1.2rem; }
+  .opt-value button { width: 2.6rem; height: 2.6rem; border-radius: 50%; color: var(--muted); font-size: 1rem; }
+  html[data-input="mouse"] .opt-value button:hover { background: var(--line-2); color: var(--fg); }
+  .row.act::after { content: "›"; font-size: 1.8rem; line-height: 1; color: var(--dim); }
+  .row.help { display: block; min-height: 0; padding: .8rem 1.2rem; font-size: 1.1rem; line-height: 1.5; color: var(--fg-2); }
+  .row.help span { display: block; }
+  .row.help span + span { margin-top: .3rem; }
+  .eyebrow { margin: 0; font: 600 1.1rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .small { margin: 0; font-size: 1.1rem; line-height: 1.45; color: var(--muted); }
+  .bar { width: 100%; height: .36rem; border-radius: 1rem; background: var(--line); overflow: hidden; }
+  .bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #1f9a55, var(--accent)); box-shadow: 0 0 1rem rgba(52,226,127,.6); transition: width .2s; }
+  .bar.busy i { width: 35%; animation: load 1.1s ease-in-out infinite; }
+  /* credit: start screen */
+  .credit { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--dim); }
+
+  /* start screen (dressed by PEBoot.title) */
+  #loading { display: grid; gap: .8rem; width: 100%; }
+  #loading-text { margin: 0; font-size: 1.35rem; color: var(--fg-2); }
+  #help { margin: 0; font-size: 1.2rem; line-height: 1.5; color: var(--danger); }
+  .list { display: grid; grid-auto-rows: max-content; gap: .7rem; width: 100%; }
+
+  /* menu and halt windows */
+  .modal-wrap { position: fixed; inset: 0; z-index: 7; display: grid; place-items: center; padding: 1rem; background: rgba(3,5,4,.45); }
+  .modal { display: flex; flex-direction: column; gap: 1.3rem; width: min(52rem, 94vw); max-height: 86vh; padding: 2.4rem 2.6rem; border-radius: 1.4rem;
+    background: var(--bg-raise); border: .07rem solid var(--line-2); box-shadow: 0 2rem 6rem rgba(0,0,0,.7); animation: pop .35s var(--spring) both; }
+  .modal h2 { margin: 0; font-size: 2.1rem; font-weight: 850; line-height: 1.15; }
+  .modal p { margin: 0; font-size: 1.35rem; line-height: 1.5; color: var(--fg-2); }
+  .modal p.small { font-size: 1.1rem; color: var(--muted); }
+  .modal .scroll { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; padding: .8rem 1rem; margin: -.8rem -1rem; }
+  .list .btn.is-f, html[data-input="mouse"] .list .btn:not(:disabled):hover { transform: scale(1.02); }
+  .modal h3 { margin: .9rem 0 0; font: 600 1rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  #menu .btn.is-primary { width: 100%; }
+  #info { font-size: 1rem; color: var(--dim); }
+
+  /* game overlays */
+  #menu-button { position: fixed; z-index: 4; top: calc(1.2rem + env(safe-area-inset-top)); left: calc(1.2rem + env(safe-area-inset-left)); width: 4rem; height: 4rem;
+    font-size: 1.8rem; transition: opacity .4s, transform var(--t) var(--spring), box-shadow var(--t); }
+  #menu-button.idle, html[data-input="pad"] #menu-button, html[data-input="key"] #menu-button { opacity: 0; pointer-events: none; }
+  #toasts { position: fixed; z-index: 8; left: calc(1.6rem + env(safe-area-inset-left)); bottom: calc(4.4rem + env(safe-area-inset-bottom)); display: grid; gap: .6rem; justify-items: start; pointer-events: none; }
+  .toast { max-width: min(34rem, calc(100vw - 3.2rem)); padding: 1rem 1.4rem; border-radius: .9rem; background: rgba(27,34,30,.96); border: .07rem solid var(--line-2);
+    box-shadow: 0 1rem 3rem rgba(0,0,0,.5); font-size: 1.2rem; color: var(--fg); animation: rise .4s var(--ease) both; overflow-wrap: anywhere; }
+  #stats { position: fixed; z-index: 3; left: calc(1.2rem + env(safe-area-inset-left)); bottom: calc(1rem + env(safe-area-inset-bottom)); max-width: calc(100vw - 2.4rem);
+    padding: .4rem .8rem; border-radius: .5rem; background: rgba(9,11,10,.72); font-size: .95rem; color: var(--fg-2); pointer-events: none; white-space: pre-wrap; }
+  #stats:empty { display: none; }
+  #busy-note { position: fixed; z-index: 5; left: 50%; bottom: calc(5.6rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(40rem, calc(100% - 3.2rem));
+    padding: 1rem 1.4rem; border-radius: .9rem; background: rgba(27,34,30,.96); border: .07rem solid var(--line-2); box-shadow: 0 1rem 3rem rgba(0,0,0,.5);
+    font-size: 1.2rem; text-align: center; pointer-events: none; transition: opacity .3s; }
+  #busy-note.quiet { opacity: 0; }
+  #hints { position: fixed; z-index: 9; right: calc(var(--pad-x) + env(safe-area-inset-right)); bottom: calc(1.6rem + env(safe-area-inset-bottom)); display: flex; gap: 1.6rem;
+    font-size: 1.3rem; color: #d4dcd7; pointer-events: none; }
+  #hints span { display: inline-flex; align-items: center; gap: .75rem; }
+  html[data-input="touch"] #hints, html[data-input="mouse"] #hints { display: none; }
+  .g { display: inline-grid; place-items: center; min-width: 2.15rem; height: 2.15rem; padding: 0 .35rem; border-radius: 50%; font: 900 1.05rem/1 var(--body); color: #fff; background: #3a4741; }
+  .g-xbox.g-a { background: #5fbf3f; color: #061a00; } .g-xbox.g-b { background: #e5484d; }
+  .g-ps { background: #1b221e; border: .14rem solid #4d5a53; font-size: 1.2rem; } .g-ps.g-a { color: #7aa6ff; } .g-ps.g-b { color: #ff6b6b; }
+  .g-nin { background: #2a332e; border: .14rem solid #4d5a53; }
+  .g-sys { background: #222b26; border: .14rem solid #3d4a43; color: var(--fg); font-size: .95rem; border-radius: .55rem; }
+  .g-key { border-radius: .45rem; background: #1b221e; border: .14rem solid #3d4a43; border-bottom-width: .3rem; color: var(--fg); font: 600 .9rem var(--mono); height: 2.2rem; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(1.5rem) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 .25rem var(--fg), 0 0 0 .9rem rgba(var(--acc-rgb), .18), 0 1.2rem 3.5rem rgba(var(--acc-rgb), .45); } }
+  @keyframes load { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+  @keyframes bump { 30% { translate: 0 var(--bump, .5rem); } }
+  @media (prefers-reduced-motion: reduce) { :root { --t: 0s; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  .pe-sec > .modal { display: contents; }
+  /* the menu body clips at .8rem: the focus ring of Resume stays inside it, like the rows' */
+  #menu .pe-sec .btn.is-primary.is-f { animation: none; box-shadow: 0 0 0 .2rem var(--fg), 0 0 0 .45rem rgba(var(--acc-rgb), .3); }
+  /* this art is light: the start sequence's texts stay readable over it */
+  .pe-boot::after { content: ''; position: absolute; inset: 0; z-index: 0; background: rgba(6, 9, 7, .62); pointer-events: none; }
+  .pe-boot > :not(.pe-art) { z-index: 1; }
+  /* a phone on its side: the options and the credit lie on the art, and Play takes the whole column (grown, it was cut) */
+  @media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+    .pe-title .pe-art { filter: brightness(.35); }
+    .pe-title .btn.pe-play { transform: none !important; }
+  }
+  @media (max-height: 500px) { #title .credit { font-size: .85rem; line-height: 1.3; } }
+  #stage { isolation: isolate; background: #000; }
+  #frame { position: absolute; left: 50%; top: 50%; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); margin-left: calc(min(100vw, 177.78vh) / -2); margin-top: calc(min(56.25vw, 100vh) / -2); }   /* no transform: the game finds its canvas by offsetLeft, which ignores one */
+  #pe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; pointer-events: none; }
+  /* the game's own canvas: invisible, over PlayEngine's, it takes the mouse and the pointer lock; the picture is PlayEngine's */
+  #canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; outline: none; touch-action: none; }
+  html[data-input="touch"] #menu-button { display: none !important; }   /* the touch controls have their own */
+  #touch { position: fixed; inset: 0; z-index: 3; }
+  #touch[hidden] { display: none; }
+</style>
+<link rel="stylesheet" href="playengine-c7701a70/ui/pe_boot.css">
+<script src="playengine-c7701a70/ui/pe_boot.js" onerror="peAgain()"></script>
+<link rel="stylesheet" href="playengine-c7701a70/ui/pe_touch.css">
+<script src="playengine-c7701a70/ui/pe_touch.js" onerror="peAgain()"></script>
+</head>
+<body>
+<!-- Schedule I in the browser: the Windows game (Unity, IL2CPP) as x64 translated to WebAssembly by UEWASM (UnityKit), its D3D11 calls run as WebGPU on PlayEngine's
+     device and shown through PlayEngine (ports/uew/pe_uew_host.js). Its files come in 16 MiB pieces (the game's own file layer). Page design: PAGE_DESIGN.md. -->
+<div id="stage"><div id="frame"><canvas id="pe-canvas"></canvas><canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
+</div></div>
+<button id="menu-button" class="btn is-icon f" type="button" data-act="menu" data-tx-label="menu" hidden>☰</button>
+<div id="stats" class="num" hidden></div>
+<div id="touch" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="busy-note" class="quiet" role="status"></div>
+<input id="import-file" type="file" accept=".zip,application/zip" hidden>
+
+<!-- the in-game menu is PlayEngine's ("Vignette", PEBoot.menu): the paused game shrinks into a card, the rows sit in
+     sections switched with LB / RB (Q / E); inside PlayTab's Big Picture it also holds the host's rows (reload, quit) -->
+<div id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="pe-menu-body">
+    <!-- .modal: the shared PlayTab cloud block puts its row after Resume and opens its view in place of this list -->
+    <section class="pe-sec" data-tab="game"><div class="modal">
+      <button class="btn is-primary f" type="button" data-act="resume" data-tx="resume"></button>
+      <div class="row opt f" data-option="data"></div>
+      <div class="row help f" tabindex="-1"><span id="data-help"></span></div>
+      <button class="row act f pe-st-open" type="button" data-act="storage"></button>
+      <button class="row act f" type="button" data-act="export-logs" data-tx="exportLogs"></button>
+      <p class="credit">Schedule I © TVGS. Web port with UEWASM, upgraded by PlayEngine.</p>
+    </div></section>
+    <section class="pe-sec" data-tab="display">
+      <div class="row opt f" data-option="quality"></div>
+      <button class="row act f" type="button" data-act="fullscreen" id="fullscreen-row" data-tx="fullscreen" data-pe-key="fullscreen" hidden></button>
+      <div class="row opt f" data-option="stats"></div>
+      <div class="row opt f" data-option="contrast"></div>
+      <div class="row opt f" data-option="lang"></div>
+    </section>
+    <section class="pe-sec" data-tab="controls">
+      <div class="row opt f" data-option="volume"></div>
+      <div class="row opt f" data-option="touch"></div>
+      <button class="row act f pe-ct-open" type="button" data-act="controls"></button>
+      <button class="row act f" type="button" data-act="edit-touch" data-tx="editTouch"></button>
+      <div class="row help f" tabindex="-1"><span data-tx="helpKeys"></span><span data-tx="helpPad"></span><span data-tx="helpTouch"></span></div>
+    </section>
+    <section class="pe-sec" data-tab="saves">
+      <button class="row act f" type="button" data-act="export-saves" data-tx="exportSaves"></button>
+      <button class="row act f" type="button" data-act="import-saves" data-tx="importSaves"></button>
+    </section>
+  </div>
+  <p id="info" class="num"></p>
+</div>
+
+<div id="halt" class="modal-wrap" hidden role="alertdialog" aria-modal="true" aria-labelledby="halt-title"><div class="modal">
+  <h2 id="halt-title" data-tx="halted"></h2>
+  <p data-tx="haltHelp"></p>
+  <p class="small num" id="halt-reason"></p>
+  <div><button class="btn is-primary f" type="button" data-act="reload" data-tx="reload"></button> <button class="btn f" type="button" data-act="export-logs" data-tx="exportLogs"></button></div>
+</div></div>
+
+<div id="title"><div id="title-panel">
+  <p class="eyebrow" data-tx="eyebrow"></p>
+  <h1>Schedule I</h1>
+  <div id="loading" class="pe-load"><p id="loading-text" class="num"></p><div class="bar busy" id="loading-bar"><i id="loading-fill"></i></div><p class="small" data-tx="reassure"></p></div>
+  <p id="help" hidden></p>
+  <div id="options" class="list pe-opts">
+    <div class="row opt f" data-option="quality"></div>
+    <div class="row opt f" data-option="lang"></div>
+  </div>
+  <button id="start" class="btn is-primary is-xl f pe-play" type="button" data-act="start" disabled></button>
+  <p class="credit">© TVGS · Web port with UEWASM · upgraded by PlayEngine</p>
+</div></div>
+<div id="hints" aria-hidden="true"></div>
+
+<script>
+'use strict';
+// ---------------------------------------------------------------------------------------------------------------------
+// What the page and the game's runtime share: keys, picture counting, pause, the hooks the game's runtime is started with.
+// ---------------------------------------------------------------------------------------------------------------------
+const ENGINE_BUILD = 'f46281f9cb31', PE = 'playengine-c7701a70/';
+const versioned = (name) => name + (name.includes('?') ? '&' : '?') + 'v=' + ENGINE_BUILD;
+const urlParams = new URLSearchParams(location.search);
+var params = urlParams;   // the name the shared cloud script looks for
+var uiReady = false;
+let layer = 'start', bootOpen = false, running = false;
+const gated = () => !!layer || bootOpen;
+
+// The runtime reads the keyboard itself. While a page layer or the boot window is open, it must not see a key.
+window.addEventListener('keydown', (e) => {
+  if (!e.isTrusted) return;   // the touch controls' own keys
+  setInput('key');
+  if (/^F([2-9]|1[0-2])$/.test(e.code)) return;   // the browser's own (reload, full screen, tools)
+  if (layer) { navKey(e); e.stopImmediatePropagation(); return; }
+  if (e.code === 'F1') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat && running) openMenu(); return; }
+  if (bootOpen) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  controlsUi.learnKey(e.code);
+}, true);
+window.addEventListener('keyup', (e) => {
+  if (!e.isTrusted) return;
+  if (layer || bootOpen) e.stopImmediatePropagation();
+}, true);
+
+// Pictures: those PlayEngine showed, read from the shared ring header on every page frame.
+const pageFrames = { count: 0, last: 0, samples: [] };
+function countFrames(now) {
+  if (!host || !host.M) return;
+  const n = host.stats().frames, more = n - pageFrames.count;
+  if (more <= 0) return;
+  if (pageFrames.last) for (let k = 0; k < more; k++) pageFrames.samples.push((now - pageFrames.last) / more);
+  if (pageFrames.samples.length > 600) pageFrames.samples.splice(0, pageFrames.samples.length - 600);
+  pageFrames.last = now;
+  pageFrames.count = n;
+}
+const onFrame = (fn) => requestAnimationFrame(fn);
+
+// ---------- the game: its pause and volume through UewHost (ports/uew/pe_uew_host.js)
+let enginePaused = false, engine = null, peStats = null;
+let host = null;   // UewHost (ports/uew/pe_uew_host.js), made at Play
+const realGetGamepads = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : () => [];   // the host wraps navigator.getGamepads for the game
+const sound = { volume: 10 };
+const soundLevel = () => (sound.volume / 10) ** 2;
+// Paused for real from the menu: the game thread waits at its next frame, the sound stops (AudioContext.suspend)
+function setEnginePause(on) {
+  if (enginePaused === on) return;
+  enginePaused = on;
+  pageFrames.last = 0;
+  if (host && host.M) host.pause(on);
+}
+function setVolume() { if (host) host.setVolume(soundLevel()); }
+</script>
+<script>
+'use strict';
+// ---------------------------------------------------------------------------------------------------------------------
+// The page: domain lock, languages, settings, menu, pad, start, boot window, saves.
+// ---------------------------------------------------------------------------------------------------------------------
+const LANGS = ['en', 'fr', 'es', 'de', 'it', 'pt', 'pl', 'tr'];
+const LANG_NAMES = { en: 'English', fr: 'Français', es: 'Español', de: 'Deutsch', it: 'Italiano', pt: 'Português (BR)', pl: 'Polski', tr: 'Türkçe' };
+const TX = {
+  en: {
+    eyebrow: 'Rockstar Games', play: 'Play', loading: 'Loading…', checking: 'Checking the game data…',
+    reassure: 'The game is downloaded piece by piece while you play; what was downloaded once stays on this device.',
+    unsupported: 'Browser not compatible', noGpu: 'This game needs WebGPU. A current Chrome, Edge or Brave has it.', needChrome: 'On a phone or tablet, open this game in Google Chrome.',
+    noIsolation: 'This game runs on several threads and the page could not turn them on here. Reload the page; if it stays, open it in a current Chrome, Edge or Brave.',
+    startFailed: 'The game could not start on this device ({e}). Close other tabs and apps, then reload the page.',
+    noData: 'No game data', noDataHelp: 'The game data could not be loaded. Check your connection, then reload the page.',
+    menu: 'Menu', resume: 'Resume', quality: 'Graphics quality', qLow: 'Low', qMedium: 'Medium', qHigh: 'High',
+    language: 'Language', volume: 'Volume', stats: 'Performance figures', contrast: 'High contrast', on: 'On', off: 'Off', fullscreen: 'Fullscreen',
+    gameData: 'Game data', dataStream: 'Download as you play', dataAll: 'Download the whole game now ({gb} GB)',
+    dataProgress: 'Whole game: {done} / {total} pieces · {a} / {b} GB', dataComplete: 'The whole game is on this device.',
+    dataNoRoom: 'Not enough browser storage for the whole game: it keeps downloading as you play.',
+    dataStreamHelp: 'Pieces are downloaded when the game needs them and kept on this device ({n} so far).',
+    helpKeys: 'Keyboard: the game’s own keys (Esc the game’s pause menu) · F1 this menu',
+    helpPad: 'Pad: the game’s own controls (Start the game’s pause menu) · L3 + R3 this menu',
+    helpTouch: 'Touch screen: on-screen controls (drag on the right to look around) · ☰ this menu',
+    touchMode: 'Touch controls', touchAuto: 'Automatic', editTouch: 'Edit the touch layout',
+    tc: {"edit": "Edit layout", "done": "Done", "reset": "Reset", "size": "Size", "opacity": "Opacity", "all": "all controls", "selected": "selected control", "context": "Shown", "hint": "Drag a control to move it. Tap one to pick it, then change its size.", "foot": "On foot", "car": "Car", "bike": "Bike", "boat": "Boat", "air": "Aircraft", "menu": "Menus", "cut": "Cutscene", "sprint": "Sprint", "jump": "Jump", "enter": "Enter", "fire": "Fire", "aim": "Aim", "crouch": "Crouch", "horn": "Horn", "weapon": "Weapon", "action": "Action", "lookL": "Look L", "lookR": "Look R", "behind": "Behind", "gas": "Gas", "brake": "Brake", "exit": "Exit", "hbrake": "H-brake", "mission": "Mission", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Thrust", "skip": "Skip", "ok": "OK", "back": "Back"},
+    reload: 'Reload', back: 'Back', select: 'Select', change: 'Change', menuHint: 'Menu: F1, L3 + R3, or the ☰ button',
+    bootTitle: 'Starting the game', bootData: 'Downloading the game’s start-up data', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Downloading the whole game, it starts at 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Loading data', lpData: 'Game data', lpDataD: '{p} % · {mb} MB left', lpGfx: 'Compiling shaders', lpGfxD: '{n} left',
+    bootStart: 'Starting the game', bootStartD: 'Game code {a} / {b} MB', bootStartDn: 'Game code {a} MB',
+    bootStartCode: 'Preparing the game code', bootStartRun: 'Starting the game’s threads',
+    bootGfx: 'Preparing graphics', bootGfxD: '{done} / {total} graphics programs', bootGfxDevice: 'Opening the graphics device',
+    bootWorld: 'Loading the world', bootWorldD: '{n} pictures · {fps} fps',
+    bootReassure: 'If nothing seems to move, don’t panic: the game is still loading. Leave the page open.',
+    busy: 'Loading… The game may look stuck for a few seconds. Don’t panic, that is normal: leave the page open.',
+    unavailable: 'Unavailable', unavailableHelp: 'This game is not available on this site.',
+    halted: 'The game stopped', haltHelp: 'Reload the page to start again. Your saves are kept in this browser.',
+    saves: 'Saves', logsCopy: 'Copy', logsCopied: 'Copied', logsClose: 'Close', exportLogs: 'Export the logs', bootStuck: 'No progress for {s} s. Export the logs (menu) and send them to support.', exportSaves: 'Export the saves', importSaves: 'Import saves', savesEmpty: 'No save yet.',
+    savesBad: 'That file is not a San Andreas saves archive (.zip).', savesDone: 'Saves imported. Restarting…', importFail: 'Import failed: {e}',
+    dataInfo: 'Game {gb} GB', gpuName: 'GPU {name}',
+  },
+  fr: {
+    eyebrow: 'Rockstar Games', play: 'Jouer', loading: 'Chargement…', checking: 'Vérification des données du jeu…',
+    reassure: 'Le jeu se télécharge morceau par morceau pendant que tu joues ; ce qui a été téléchargé une fois reste sur cet appareil.',
+    unsupported: 'Navigateur non compatible', noGpu: 'Ce jeu a besoin de WebGPU. Un Chrome, Edge ou Brave récent l’a.', needChrome: 'Sur téléphone ou tablette, ouvre ce jeu dans Google Chrome.',
+    noIsolation: 'Ce jeu tourne sur plusieurs threads et la page n’a pas pu les activer ici. Recharge la page ; si ça reste, ouvre-la dans un Chrome, Edge ou Brave récent.',
+    startFailed: 'Le jeu n’a pas pu démarrer sur cet appareil ({e}). Ferme les autres onglets et applis, puis recharge la page.',
+    noData: 'Pas de données du jeu', noDataHelp: 'Les données du jeu n’ont pas pu être chargées. Vérifie ta connexion, puis recharge la page.',
+    menu: 'Menu', resume: 'Reprendre', quality: 'Qualité graphique', qLow: 'Basse', qMedium: 'Moyenne', qHigh: 'Haute',
+    language: 'Langue', volume: 'Volume', stats: 'Mesures de performance', contrast: 'Contraste renforcé', on: 'Oui', off: 'Non', fullscreen: 'Plein écran',
+    gameData: 'Données du jeu', dataStream: 'Télécharger en jouant', dataAll: 'Télécharger tout le jeu maintenant ({gb} Go)',
+    dataProgress: 'Jeu complet : {done} / {total} morceaux · {a} / {b} Go', dataComplete: 'Tout le jeu est sur cet appareil.',
+    dataNoRoom: 'Pas assez de stockage dans le navigateur pour tout le jeu : il continue de se télécharger en jouant.',
+    dataStreamHelp: 'Les morceaux sont téléchargés quand le jeu en a besoin et gardés sur cet appareil ({n} pour l’instant).',
+    helpKeys: 'Clavier : les touches du jeu (Échap le menu pause du jeu) · F1 ce menu',
+    helpPad: 'Manette : les commandes du jeu (Start le menu pause du jeu) · L3 + R3 ce menu',
+    helpTouch: 'Écran tactile : commandes à l’écran (glisse à droite pour regarder autour) · ☰ ce menu',
+    touchMode: 'Commandes tactiles', touchAuto: 'Automatique', editTouch: 'Modifier la disposition tactile',
+    tc: {"edit": "Modifier la disposition", "done": "Terminé", "reset": "Réinitialiser", "size": "Taille", "opacity": "Opacité", "all": "toutes les commandes", "selected": "commande choisie", "context": "Affiché", "hint": "Fais glisser une commande pour la déplacer. Touche-la pour la choisir, puis change sa taille.", "foot": "À pied", "car": "Voiture", "bike": "Moto", "boat": "Bateau", "air": "Avion", "menu": "Menus", "cut": "Cinématique", "sprint": "Courir", "jump": "Sauter", "enter": "Monter", "fire": "Tirer", "aim": "Viser", "crouch": "Accroupi", "horn": "Klaxon", "weapon": "Arme", "action": "Action", "lookL": "Regard G", "lookR": "Regard D", "behind": "Derrière", "gas": "Accél.", "brake": "Frein", "exit": "Sortir", "hbrake": "Frein à main", "mission": "Mission", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Poussée", "skip": "Passer", "ok": "OK", "back": "Retour"},
+    reload: 'Recharger', back: 'Retour', select: 'Choisir', change: 'Changer', menuHint: 'Menu : F1, L3 + R3 ou le bouton ☰',
+    bootTitle: 'Démarrage du jeu', bootData: 'Téléchargement des données de démarrage', bootDataD: '{p} % · {a} / {b} Mo · {s} Mo/s',
+    bootDataAllD: 'Téléchargement de tout le jeu, il démarre à 75 % : {p} % · {a} / {b} Go · {s} Mo/s',
+    lpLoad: 'Chargement des données', lpData: 'Données du jeu', lpDataD: '{p} % · reste {mb} Mo', lpGfx: 'Compilation des shaders', lpGfxD: '{n} restants',
+    bootStart: 'Démarrage du jeu', bootStartD: 'Code du jeu {a} / {b} Mo', bootStartDn: 'Code du jeu {a} Mo',
+    bootStartCode: 'Préparation du code du jeu', bootStartRun: 'Démarrage des threads du jeu',
+    bootGfx: 'Préparation des graphismes', bootGfxD: '{done} / {total} programmes graphiques', bootGfxDevice: 'Ouverture de la carte graphique',
+    bootWorld: 'Chargement du monde', bootWorldD: '{n} images · {fps} i/s',
+    bootReassure: 'Si rien ne semble bouger, pas de panique : le jeu charge encore. Laisse la page ouverte.',
+    busy: 'Chargement… Le jeu peut sembler figé quelques secondes. Pas de panique, c’est normal : laisse la page ouverte.',
+    unavailable: 'Indisponible', unavailableHelp: 'Ce jeu n’est pas disponible sur ce site.',
+    halted: 'Le jeu s’est arrêté', haltHelp: 'Recharge la page pour recommencer. Tes sauvegardes restent dans ce navigateur.',
+    saves: 'Sauvegardes', logsCopy: 'Copier', logsCopied: 'Copié', logsClose: 'Fermer', exportLogs: 'Exporter les journaux', bootStuck: 'Rien n’avance depuis {s} s. Exporte les journaux (menu) et envoie-les au support.', exportSaves: 'Exporter les sauvegardes', importSaves: 'Importer des sauvegardes', savesEmpty: 'Pas encore de sauvegarde.',
+    savesBad: 'Ce fichier n’est pas une archive de sauvegardes San Andreas (.zip).', savesDone: 'Sauvegardes importées. Redémarrage…', importFail: 'Échec de l’import : {e}',
+    dataInfo: 'Jeu {gb} Go', gpuName: 'GPU {name}',
+  },
+  es: {
+    eyebrow: 'Rockstar Games', play: 'Jugar', loading: 'Cargando…', checking: 'Comprobando los datos del juego…',
+    reassure: 'El juego se descarga por partes mientras juegas; lo que se descargó una vez se queda en este dispositivo.',
+    unsupported: 'Navegador no compatible', noGpu: 'Este juego necesita WebGPU. Un Chrome, Edge o Brave actual lo tiene.', needChrome: 'En móvil o tableta, abre este juego en Google Chrome.',
+    noIsolation: 'Este juego usa varios hilos y la página no pudo activarlos aquí. Recarga la página; si sigue igual, ábrela en un Chrome, Edge o Brave actual.',
+    startFailed: 'El juego no pudo arrancar en este dispositivo ({e}). Cierra otras pestañas y apps y recarga la página.',
+    noData: 'Sin datos del juego', noDataHelp: 'No se pudieron cargar los datos del juego. Revisa tu conexión y recarga la página.',
+    menu: 'Menú', resume: 'Continuar', quality: 'Calidad gráfica', qLow: 'Baja', qMedium: 'Media', qHigh: 'Alta',
+    language: 'Idioma', volume: 'Volumen', stats: 'Cifras de rendimiento', contrast: 'Alto contraste', on: 'Sí', off: 'No', fullscreen: 'Pantalla completa',
+    gameData: 'Datos del juego', dataStream: 'Descargar mientras juegas', dataAll: 'Descargar todo el juego ahora ({gb} GB)',
+    dataProgress: 'Juego completo: {done} / {total} partes · {a} / {b} GB', dataComplete: 'Todo el juego está en este dispositivo.',
+    dataNoRoom: 'No hay espacio suficiente en el navegador para todo el juego: se sigue descargando mientras juegas.',
+    dataStreamHelp: 'Las partes se descargan cuando el juego las necesita y se guardan en este dispositivo ({n} por ahora).',
+    helpKeys: 'Teclado: las teclas del juego (Esc el menú de pausa del juego) · F1 este menú',
+    helpPad: 'Mando: los controles del juego (Start el menú de pausa del juego) · L3 + R3 este menú',
+    helpTouch: 'Pantalla táctil: controles en pantalla (desliza a la derecha para mirar) · ☰ este menú',
+    touchMode: 'Controles táctiles', touchAuto: 'Automático', editTouch: 'Editar la disposición táctil',
+    tc: {"edit": "Editar disposición", "done": "Listo", "reset": "Restablecer", "size": "Tamaño", "opacity": "Opacidad", "all": "todos los controles", "selected": "control elegido", "context": "Mostrado", "hint": "Arrastra un control para moverlo. Tócalo para elegirlo y cambia su tamaño.", "foot": "A pie", "car": "Coche", "bike": "Moto", "boat": "Barco", "air": "Aeronave", "menu": "Menús", "cut": "Cinemática", "sprint": "Correr", "jump": "Saltar", "enter": "Subir", "fire": "Disparar", "aim": "Apuntar", "crouch": "Agacharse", "horn": "Claxon", "weapon": "Arma", "action": "Acción", "lookL": "Mirar I", "lookR": "Mirar D", "behind": "Atrás", "gas": "Acelerar", "brake": "Frenar", "exit": "Bajar", "hbrake": "Freno de mano", "mission": "Misión", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Empuje", "skip": "Omitir", "ok": "OK", "back": "Volver"},
+    reload: 'Recargar', back: 'Atrás', select: 'Elegir', change: 'Cambiar', menuHint: 'Menú: F1, L3 + R3 o el botón ☰',
+    bootTitle: 'Iniciando el juego', bootData: 'Descargando los datos de inicio del juego', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Descargando todo el juego, empieza al 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Cargando datos', lpData: 'Datos del juego', lpDataD: '{p} % · faltan {mb} MB', lpGfx: 'Compilando shaders', lpGfxD: 'quedan {n}',
+    bootStart: 'Iniciando el juego', bootStartD: 'Código del juego {a} / {b} MB', bootStartDn: 'Código del juego {a} MB',
+    bootStartCode: 'Preparando el código del juego', bootStartRun: 'Iniciando los hilos del juego',
+    bootGfx: 'Preparando los gráficos', bootGfxD: '{done} / {total} programas gráficos', bootGfxDevice: 'Abriendo la tarjeta gráfica',
+    bootWorld: 'Cargando el mundo', bootWorldD: '{n} imágenes · {fps} fps',
+    bootReassure: 'Si nada parece moverse, tranquilo: el juego sigue cargando. Deja la página abierta.',
+    busy: 'Cargando… El juego puede parecer atascado unos segundos. Es normal: deja la página abierta.',
+    unavailable: 'No disponible', unavailableHelp: 'Este juego no está disponible en este sitio.',
+    halted: 'El juego se detuvo', haltHelp: 'Recarga la página para empezar de nuevo. Tus partidas se guardan en este navegador.',
+    saves: 'Partidas guardadas', logsCopy: 'Copiar', logsCopied: 'Copiado', logsClose: 'Cerrar', exportLogs: 'Exportar los registros', bootStuck: 'Nada avanza desde hace {s} s. Exporta los registros (menú) y envíalos al soporte.', exportSaves: 'Exportar las partidas', importSaves: 'Importar partidas', savesEmpty: 'Aún no hay partida guardada.',
+    savesBad: 'Ese archivo no es un archivo de partidas de San Andreas (.zip).', savesDone: 'Partidas importadas. Reiniciando…', importFail: 'Error al importar: {e}',
+    dataInfo: 'Juego {gb} GB', gpuName: 'GPU {name}',
+  },
+  de: {
+    eyebrow: 'Rockstar Games', play: 'Spielen', loading: 'Wird geladen…', checking: 'Spieldaten werden geprüft…',
+    reassure: 'Das Spiel wird Stück für Stück geladen, während du spielst; was einmal heruntergeladen wurde, bleibt auf diesem Gerät.',
+    unsupported: 'Browser nicht kompatibel', noGpu: 'Dieses Spiel braucht WebGPU. Ein aktueller Chrome, Edge oder Brave hat es.', needChrome: 'Auf Handy oder Tablet öffne dieses Spiel in Google Chrome.',
+    noIsolation: 'Dieses Spiel läuft auf mehreren Threads, und die Seite konnte sie hier nicht einschalten. Lade die Seite neu; bleibt es so, öffne sie in einem aktuellen Chrome, Edge oder Brave.',
+    startFailed: 'Das Spiel konnte auf diesem Gerät nicht starten ({e}). Schließe andere Tabs und Apps und lade die Seite neu.',
+    noData: 'Keine Spieldaten', noDataHelp: 'Die Spieldaten konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.',
+    menu: 'Menü', resume: 'Weiter', quality: 'Grafikqualität', qLow: 'Niedrig', qMedium: 'Mittel', qHigh: 'Hoch',
+    language: 'Sprache', volume: 'Lautstärke', stats: 'Leistungswerte', contrast: 'Hoher Kontrast', on: 'An', off: 'Aus', fullscreen: 'Vollbild',
+    gameData: 'Spieldaten', dataStream: 'Beim Spielen herunterladen', dataAll: 'Ganzes Spiel jetzt herunterladen ({gb} GB)',
+    dataProgress: 'Ganzes Spiel: {done} / {total} Stücke · {a} / {b} GB', dataComplete: 'Das ganze Spiel ist auf diesem Gerät.',
+    dataNoRoom: 'Nicht genug Browser-Speicher für das ganze Spiel: Es wird weiter beim Spielen heruntergeladen.',
+    dataStreamHelp: 'Stücke werden geladen, wenn das Spiel sie braucht, und auf diesem Gerät behalten (bisher {n}).',
+    helpKeys: 'Tastatur: die Tasten des Spiels (Esc das Pausenmenü des Spiels) · F1 dieses Menü',
+    helpPad: 'Controller: die Steuerung des Spiels (Start das Pausenmenü des Spiels) · L3 + R3 dieses Menü',
+    helpTouch: 'Touchscreen: Bildschirmtasten (rechts wischen zum Umsehen) · ☰ dieses Menü',
+    touchMode: 'Touch-Steuerung', touchAuto: 'Automatisch', editTouch: 'Touch-Layout bearbeiten',
+    tc: {"edit": "Layout bearbeiten", "done": "Fertig", "reset": "Zurücksetzen", "size": "Größe", "opacity": "Deckkraft", "all": "alle Tasten", "selected": "gewählte Taste", "context": "Angezeigt", "hint": "Ziehe eine Taste, um sie zu verschieben. Tippe sie an, um sie zu wählen, und ändere ihre Größe.", "foot": "Zu Fuß", "car": "Auto", "bike": "Motorrad", "boat": "Boot", "air": "Flugzeug", "menu": "Menüs", "cut": "Zwischensequenz", "sprint": "Sprint", "jump": "Springen", "enter": "Einsteigen", "fire": "Feuer", "aim": "Zielen", "crouch": "Ducken", "horn": "Hupe", "weapon": "Waffe", "action": "Aktion", "lookL": "Blick L", "lookR": "Blick R", "behind": "Hinten", "gas": "Gas", "brake": "Bremse", "exit": "Aussteigen", "hbrake": "Handbremse", "mission": "Mission", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Schub", "skip": "Überspringen", "ok": "OK", "back": "Zurück"},
+    reload: 'Neu laden', back: 'Zurück', select: 'Wählen', change: 'Ändern', menuHint: 'Menü: F1, L3 + R3 oder die Taste ☰',
+    bootTitle: 'Spiel wird gestartet', bootData: 'Startdaten des Spiels werden geladen', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Ganzes Spiel wird geladen, Start bei 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Daten werden geladen', lpData: 'Spieldaten', lpDataD: '{p} % · noch {mb} MB', lpGfx: 'Shader werden kompiliert', lpGfxD: 'noch {n}',
+    bootStart: 'Spiel wird gestartet', bootStartD: 'Spielcode {a} / {b} MB', bootStartDn: 'Spielcode {a} MB',
+    bootStartCode: 'Spielcode wird vorbereitet', bootStartRun: 'Threads des Spiels werden gestartet',
+    bootGfx: 'Grafik wird vorbereitet', bootGfxD: '{done} / {total} Grafikprogramme', bootGfxDevice: 'Grafikkarte wird geöffnet',
+    bootWorld: 'Welt wird geladen', bootWorldD: '{n} Bilder · {fps} fps',
+    bootReassure: 'Wenn sich nichts bewegt, keine Panik: Das Spiel lädt noch. Lass die Seite offen.',
+    busy: 'Wird geladen… Das Spiel kann einige Sekunden hängen. Keine Panik, das ist normal: Lass die Seite offen.',
+    unavailable: 'Nicht verfügbar', unavailableHelp: 'Dieses Spiel ist auf dieser Seite nicht verfügbar.',
+    halted: 'Das Spiel wurde beendet', haltHelp: 'Lade die Seite neu, um neu zu starten. Deine Spielstände bleiben in diesem Browser.',
+    saves: 'Spielstände', logsCopy: 'Kopieren', logsCopied: 'Kopiert', logsClose: 'Schließen', exportLogs: 'Protokolle exportieren', bootStuck: 'Seit {s} s kein Fortschritt. Exportiere die Protokolle (Menü) und schick sie an den Support.', exportSaves: 'Spielstände exportieren', importSaves: 'Spielstände importieren', savesEmpty: 'Noch kein Spielstand.',
+    savesBad: 'Diese Datei ist kein San-Andreas-Spielstandarchiv (.zip).', savesDone: 'Spielstände importiert. Neustart…', importFail: 'Import fehlgeschlagen: {e}',
+    dataInfo: 'Spiel {gb} GB', gpuName: 'GPU {name}',
+  },
+  it: {
+    eyebrow: 'Rockstar Games', play: 'Gioca', loading: 'Caricamento…', checking: 'Controllo dei dati del gioco…',
+    reassure: 'Il gioco si scarica pezzo per pezzo mentre giochi; ciò che è stato scaricato una volta resta su questo dispositivo.',
+    unsupported: 'Browser non compatibile', noGpu: 'Questo gioco richiede WebGPU. Un Chrome, Edge o Brave recente lo ha.', needChrome: 'Su telefono o tablet, apri questo gioco in Google Chrome.',
+    noIsolation: 'Questo gioco usa più thread e la pagina non è riuscita ad attivarli qui. Ricarica la pagina; se resta così, aprila in un Chrome, Edge o Brave recente.',
+    startFailed: 'Il gioco non è riuscito ad avviarsi su questo dispositivo ({e}). Chiudi le altre schede e app, poi ricarica la pagina.',
+    noData: 'Nessun dato di gioco', noDataHelp: 'Non è stato possibile caricare i dati del gioco. Controlla la connessione, poi ricarica la pagina.',
+    menu: 'Menu', resume: 'Riprendi', quality: 'Qualità grafica', qLow: 'Bassa', qMedium: 'Media', qHigh: 'Alta',
+    language: 'Lingua', volume: 'Volume', stats: 'Dati sulle prestazioni', contrast: 'Contrasto elevato', on: 'Sì', off: 'No', fullscreen: 'Schermo intero',
+    gameData: 'Dati del gioco', dataStream: 'Scarica mentre giochi', dataAll: 'Scarica tutto il gioco ora ({gb} GB)',
+    dataProgress: 'Gioco completo: {done} / {total} pezzi · {a} / {b} GB', dataComplete: 'Tutto il gioco è su questo dispositivo.',
+    dataNoRoom: 'Spazio del browser insufficiente per tutto il gioco: continua a scaricarsi mentre giochi.',
+    dataStreamHelp: 'I pezzi si scaricano quando il gioco ne ha bisogno e restano su questo dispositivo ({n} finora).',
+    helpKeys: 'Tastiera: i tasti del gioco (Esc il menu di pausa del gioco) · F1 questo menu',
+    helpPad: 'Controller: i comandi del gioco (Start il menu di pausa del gioco) · L3 + R3 questo menu',
+    helpTouch: 'Schermo tattile: comandi sullo schermo (trascina a destra per guardarti intorno) · ☰ questo menu',
+    touchMode: 'Comandi touch', touchAuto: 'Automatico', editTouch: 'Modifica la disposizione touch',
+    tc: {"edit": "Modifica disposizione", "done": "Fatto", "reset": "Ripristina", "size": "Dimensione", "opacity": "Opacità", "all": "tutti i comandi", "selected": "comando scelto", "context": "Mostrato", "hint": "Trascina un comando per spostarlo. Toccalo per sceglierlo, poi cambia la sua dimensione.", "foot": "A piedi", "car": "Auto", "bike": "Moto", "boat": "Barca", "air": "Velivolo", "menu": "Menu", "cut": "Filmato", "sprint": "Corri", "jump": "Salto", "enter": "Sali", "fire": "Spara", "aim": "Mira", "crouch": "Abbassati", "horn": "Clacson", "weapon": "Arma", "action": "Azione", "lookL": "Guarda S", "lookR": "Guarda D", "behind": "Dietro", "gas": "Accelera", "brake": "Freno", "exit": "Scendi", "hbrake": "Freno a mano", "mission": "Missione", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Spinta", "skip": "Salta", "ok": "OK", "back": "Indietro"},
+    reload: 'Ricarica', back: 'Indietro', select: 'Scegli', change: 'Cambia', menuHint: 'Menu: F1, L3 + R3 o il pulsante ☰',
+    bootTitle: 'Avvio del gioco', bootData: 'Download dei dati di avvio del gioco', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Download di tutto il gioco, parte al 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Caricamento dati', lpData: 'Dati del gioco', lpDataD: '{p} % · mancano {mb} MB', lpGfx: 'Compilazione shader', lpGfxD: '{n} rimasti',
+    bootStart: 'Avvio del gioco', bootStartD: 'Codice del gioco {a} / {b} MB', bootStartDn: 'Codice del gioco {a} MB',
+    bootStartCode: 'Preparazione del codice del gioco', bootStartRun: 'Avvio dei thread del gioco',
+    bootGfx: 'Preparazione della grafica', bootGfxD: '{done} / {total} programmi grafici', bootGfxDevice: 'Apertura della scheda video',
+    bootWorld: 'Caricamento del mondo', bootWorldD: '{n} immagini · {fps} fps',
+    bootReassure: 'Se non si muove nulla, niente panico: il gioco sta ancora caricando. Lascia la pagina aperta.',
+    busy: 'Caricamento… Il gioco può sembrare bloccato per qualche secondo. È normale: lascia la pagina aperta.',
+    unavailable: 'Non disponibile', unavailableHelp: 'Questo gioco non è disponibile su questo sito.',
+    halted: 'Il gioco si è fermato', haltHelp: 'Ricarica la pagina per ricominciare. I tuoi salvataggi restano in questo browser.',
+    saves: 'Salvataggi', logsCopy: 'Copia', logsCopied: 'Copiato', logsClose: 'Chiudi', exportLogs: 'Esporta i log', bootStuck: 'Nessun progresso da {s} s. Esporta i log (menu) e inviali al supporto.', exportSaves: 'Esporta i salvataggi', importSaves: 'Importa salvataggi', savesEmpty: 'Ancora nessun salvataggio.',
+    savesBad: 'Questo file non è un archivio di salvataggi di San Andreas (.zip).', savesDone: 'Salvataggi importati. Riavvio…', importFail: 'Importazione non riuscita: {e}',
+    dataInfo: 'Gioco {gb} GB', gpuName: 'GPU {name}',
+  },
+  pt: {
+    eyebrow: 'Rockstar Games', play: 'Jogar', loading: 'Carregando…', checking: 'Verificando os dados do jogo…',
+    reassure: 'O jogo é baixado por partes enquanto você joga; o que foi baixado uma vez fica neste aparelho.',
+    unsupported: 'Navegador não compatível', noGpu: 'Este jogo precisa de WebGPU. Um Chrome, Edge ou Brave atual tem.', needChrome: 'No celular ou tablet, abra este jogo no Google Chrome.',
+    noIsolation: 'Este jogo usa várias threads e a página não conseguiu ativá-las aqui. Recarregue a página; se continuar, abra-a num Chrome, Edge ou Brave atual.',
+    startFailed: 'O jogo não conseguiu iniciar neste aparelho ({e}). Feche outras abas e apps e recarregue a página.',
+    noData: 'Sem dados do jogo', noDataHelp: 'Não foi possível carregar os dados do jogo. Confira sua conexão e recarregue a página.',
+    menu: 'Menu', resume: 'Continuar', quality: 'Qualidade gráfica', qLow: 'Baixa', qMedium: 'Média', qHigh: 'Alta',
+    language: 'Idioma', volume: 'Volume', stats: 'Números de desempenho', contrast: 'Alto contraste', on: 'Sim', off: 'Não', fullscreen: 'Tela cheia',
+    gameData: 'Dados do jogo', dataStream: 'Baixar enquanto joga', dataAll: 'Baixar o jogo inteiro agora ({gb} GB)',
+    dataProgress: 'Jogo inteiro: {done} / {total} partes · {a} / {b} GB', dataComplete: 'O jogo inteiro está neste aparelho.',
+    dataNoRoom: 'Não há espaço suficiente no navegador para o jogo inteiro: ele continua sendo baixado enquanto você joga.',
+    dataStreamHelp: 'As partes são baixadas quando o jogo precisa delas e ficam neste aparelho ({n} até agora).',
+    helpKeys: 'Teclado: as teclas do jogo (Esc o menu de pausa do jogo) · F1 este menu',
+    helpPad: 'Controle: os comandos do jogo (Start o menu de pausa do jogo) · L3 + R3 este menu',
+    helpTouch: 'Tela de toque: controles na tela (arraste à direita para olhar em volta) · ☰ este menu',
+    touchMode: 'Controles de toque', touchAuto: 'Automático', editTouch: 'Editar o layout de toque',
+    tc: {"edit": "Editar layout", "done": "Pronto", "reset": "Redefinir", "size": "Tamanho", "opacity": "Opacidade", "all": "todos os controles", "selected": "controle escolhido", "context": "Mostrado", "hint": "Arraste um controle para movê-lo. Toque nele para escolher e mude o tamanho.", "foot": "A pé", "car": "Carro", "bike": "Moto", "boat": "Barco", "air": "Aeronave", "menu": "Menus", "cut": "Cena", "sprint": "Correr", "jump": "Pular", "enter": "Entrar", "fire": "Atirar", "aim": "Mirar", "crouch": "Agachar", "horn": "Buzina", "weapon": "Arma", "action": "Ação", "lookL": "Olhar E", "lookR": "Olhar D", "behind": "Trás", "gas": "Acelerar", "brake": "Freio", "exit": "Sair", "hbrake": "Freio de mão", "mission": "Missão", "radio": "Rádio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Impulso", "skip": "Pular cena", "ok": "OK", "back": "Voltar"},
+    reload: 'Recarregar', back: 'Voltar', select: 'Escolher', change: 'Mudar', menuHint: 'Menu: F1, L3 + R3 ou o botão ☰',
+    bootTitle: 'Iniciando o jogo', bootData: 'Baixando os dados de início do jogo', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Baixando o jogo inteiro, ele começa em 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Carregando dados', lpData: 'Dados do jogo', lpDataD: '{p} % · faltam {mb} MB', lpGfx: 'Compilando shaders', lpGfxD: 'faltam {n}',
+    bootStart: 'Iniciando o jogo', bootStartD: 'Código do jogo {a} / {b} MB', bootStartDn: 'Código do jogo {a} MB',
+    bootStartCode: 'Preparando o código do jogo', bootStartRun: 'Iniciando as threads do jogo',
+    bootGfx: 'Preparando os gráficos', bootGfxD: '{done} / {total} programas gráficos', bootGfxDevice: 'Abrindo a placa de vídeo',
+    bootWorld: 'Carregando o mundo', bootWorldD: '{n} imagens · {fps} fps',
+    bootReassure: 'Se nada parecer se mexer, calma: o jogo ainda está carregando. Deixe a página aberta.',
+    busy: 'Carregando… O jogo pode parecer travado por alguns segundos. É normal: deixe a página aberta.',
+    unavailable: 'Indisponível', unavailableHelp: 'Este jogo não está disponível neste site.',
+    halted: 'O jogo parou', haltHelp: 'Recarregue a página para recomeçar. Seus saves ficam neste navegador.',
+    saves: 'Saves', logsCopy: 'Copiar', logsCopied: 'Copiado', logsClose: 'Fechar', exportLogs: 'Exportar os registros', bootStuck: 'Nada avança há {s} s. Exporte os registros (menu) e envie ao suporte.', exportSaves: 'Exportar os saves', importSaves: 'Importar saves', savesEmpty: 'Nenhum save ainda.',
+    savesBad: 'Esse arquivo não é um pacote de saves de San Andreas (.zip).', savesDone: 'Saves importados. Reiniciando…', importFail: 'Falha ao importar: {e}',
+    dataInfo: 'Jogo {gb} GB', gpuName: 'GPU {name}',
+  },
+  pl: {
+    eyebrow: 'Rockstar Games', play: 'Graj', loading: 'Wczytywanie…', checking: 'Sprawdzanie danych gry…',
+    reassure: 'Gra pobiera się po kawałku podczas gry; to, co raz pobrano, zostaje na tym urządzeniu.',
+    unsupported: 'Przeglądarka niezgodna', noGpu: 'Ta gra wymaga WebGPU. Ma je aktualny Chrome, Edge lub Brave.', needChrome: 'Na telefonie lub tablecie otwórz tę grę w Google Chrome.',
+    noIsolation: 'Ta gra działa na kilku wątkach, a strona nie mogła ich tu włączyć. Odśwież stronę; jeśli to nie pomoże, otwórz ją w aktualnym Chrome, Edge lub Brave.',
+    startFailed: 'Gra nie mogła się uruchomić na tym urządzeniu ({e}). Zamknij inne karty i aplikacje, potem odśwież stronę.',
+    noData: 'Brak danych gry', noDataHelp: 'Nie udało się wczytać danych gry. Sprawdź połączenie, potem odśwież stronę.',
+    menu: 'Menu', resume: 'Wznów', quality: 'Jakość grafiki', qLow: 'Niska', qMedium: 'Średnia', qHigh: 'Wysoka',
+    language: 'Język', volume: 'Głośność', stats: 'Dane wydajności', contrast: 'Wysoki kontrast', on: 'Wł.', off: 'Wył.', fullscreen: 'Pełny ekran',
+    gameData: 'Dane gry', dataStream: 'Pobieraj podczas gry', dataAll: 'Pobierz teraz całą grę ({gb} GB)',
+    dataProgress: 'Cała gra: {done} / {total} części · {a} / {b} GB', dataComplete: 'Cała gra jest na tym urządzeniu.',
+    dataNoRoom: 'Za mało miejsca w przeglądarce na całą grę: dalej pobiera się podczas gry.',
+    dataStreamHelp: 'Części są pobierane, gdy gra ich potrzebuje, i zostają na tym urządzeniu (na razie {n}).',
+    helpKeys: 'Klawiatura: klawisze gry (Esc menu pauzy gry) · F1 to menu',
+    helpPad: 'Pad: sterowanie gry (Start menu pauzy gry) · L3 + R3 to menu',
+    helpTouch: 'Ekran dotykowy: przyciski na ekranie (przeciągnij po prawej, by się rozglądać) · ☰ to menu',
+    touchMode: 'Sterowanie dotykowe', touchAuto: 'Automatycznie', editTouch: 'Edytuj układ dotykowy',
+    tc: {"edit": "Edytuj układ", "done": "Gotowe", "reset": "Przywróć", "size": "Rozmiar", "opacity": "Krycie", "all": "wszystkie przyciski", "selected": "wybrany przycisk", "context": "Widok", "hint": "Przeciągnij przycisk, aby go przesunąć. Dotknij go, aby go wybrać, i zmień rozmiar.", "foot": "Pieszo", "car": "Auto", "bike": "Motocykl", "boat": "Łódź", "air": "Samolot", "menu": "Menu", "cut": "Przerywnik", "sprint": "Sprint", "jump": "Skok", "enter": "Wsiądź", "fire": "Strzał", "aim": "Celuj", "crouch": "Kucnij", "horn": "Klakson", "weapon": "Broń", "action": "Akcja", "lookL": "Patrz L", "lookR": "Patrz P", "behind": "Za siebie", "gas": "Gaz", "brake": "Hamulec", "exit": "Wysiądź", "hbrake": "Ręczny", "mission": "Misja", "radio": "Radio", "zoomIn": "Zoom +", "zoomOut": "Zoom −", "thrust": "Ciąg", "skip": "Pomiń", "ok": "OK", "back": "Wstecz"},
+    reload: 'Odśwież', back: 'Wstecz', select: 'Wybierz', change: 'Zmień', menuHint: 'Menu: F1, L3 + R3 lub przycisk ☰',
+    bootTitle: 'Uruchamianie gry', bootData: 'Pobieranie danych startowych gry', bootDataD: '{p} % · {a} / {b} MB · {s} MB/s',
+    bootDataAllD: 'Pobieranie całej gry, start przy 75 %: {p} % · {a} / {b} GB · {s} MB/s',
+    lpLoad: 'Wczytywanie danych', lpData: 'Dane gry', lpDataD: '{p} % · zostało {mb} MB', lpGfx: 'Kompilacja shaderów', lpGfxD: 'zostało {n}',
+    bootStart: 'Uruchamianie gry', bootStartD: 'Kod gry {a} / {b} MB', bootStartDn: 'Kod gry {a} MB',
+    bootStartCode: 'Przygotowywanie kodu gry', bootStartRun: 'Uruchamianie wątków gry',
+    bootGfx: 'Przygotowywanie grafiki', bootGfxD: '{done} / {total} programów graficznych', bootGfxDevice: 'Otwieranie karty graficznej',
+    bootWorld: 'Wczytywanie świata', bootWorldD: '{n} klatek · {fps} kl./s',
+    bootReassure: 'Jeśli nic się nie rusza, spokojnie: gra nadal się wczytuje. Zostaw stronę otwartą.',
+    busy: 'Wczytywanie… Gra może wyglądać na zawieszoną przez kilka sekund. To normalne: zostaw stronę otwartą.',
+    unavailable: 'Niedostępne', unavailableHelp: 'Ta gra nie jest dostępna na tej stronie.',
+    halted: 'Gra się zatrzymała', haltHelp: 'Odśwież stronę, aby zacząć od nowa. Zapisy zostają w tej przeglądarce.',
+    saves: 'Zapisy', logsCopy: 'Kopiuj', logsCopied: 'Skopiowano', logsClose: 'Zamknij', exportLogs: 'Eksportuj dzienniki', bootStuck: 'Brak postępu od {s} s. Wyeksportuj dzienniki (menu) i wyślij je do pomocy technicznej.', exportSaves: 'Eksportuj zapisy', importSaves: 'Importuj zapisy', savesEmpty: 'Brak zapisu.',
+    savesBad: 'Ten plik nie jest archiwum zapisów San Andreas (.zip).', savesDone: 'Zapisy zaimportowane. Ponowne uruchamianie…', importFail: 'Import nieudany: {e}',
+    dataInfo: 'Gra {gb} GB', gpuName: 'GPU {name}',
+  },
+  tr: {
+    eyebrow: 'Rockstar Games', play: 'Oyna', loading: 'Yükleniyor…', checking: 'Oyun verileri kontrol ediliyor…',
+    reassure: 'Oyun sen oynarken parça parça indirilir; bir kez indirilen bu cihazda kalır.',
+    unsupported: 'Tarayıcı uyumlu değil', noGpu: 'Bu oyun WebGPU gerektirir. Güncel bir Chrome, Edge veya Brave bunu destekler.', needChrome: 'Telefon veya tablette bu oyunu Google Chrome\'da aç.',
+    noIsolation: 'Bu oyun birkaç iş parçacığında çalışır ve sayfa bunları burada açamadı. Sayfayı yenile; devam ederse güncel bir Chrome, Edge veya Brave’de aç.',
+    startFailed: 'Oyun bu cihazda başlatılamadı ({e}). Diğer sekmeleri ve uygulamaları kapatıp sayfayı yenile.',
+    noData: 'Oyun verisi yok', noDataHelp: 'Oyun verileri yüklenemedi. Bağlantını kontrol et, sonra sayfayı yenile.',
+    menu: 'Menü', resume: 'Devam et', quality: 'Grafik kalitesi', qLow: 'Düşük', qMedium: 'Orta', qHigh: 'Yüksek',
+    language: 'Dil', volume: 'Ses düzeyi', stats: 'Performans değerleri', contrast: 'Yüksek kontrast', on: 'Açık', off: 'Kapalı', fullscreen: 'Tam ekran',
+    gameData: 'Oyun verisi', dataStream: 'Oynarken indir', dataAll: 'Oyunun tamamını şimdi indir ({gb} GB)',
+    dataProgress: 'Oyunun tamamı: {done} / {total} parça · {a} / {b} GB', dataComplete: 'Oyunun tamamı bu cihazda.',
+    dataNoRoom: 'Tarayıcıda oyunun tamamı için yeterli yer yok: oynarken indirilmeye devam ediyor.',
+    dataStreamHelp: 'Parçalar oyun ihtiyaç duyduğunda indirilir ve bu cihazda tutulur (şimdiye kadar {n}).',
+    helpKeys: 'Klavye: oyunun kendi tuşları (Esc oyunun duraklatma menüsü) · F1 bu menü',
+    helpPad: 'Kumanda: oyunun kendi kontrolleri (Start oyunun duraklatma menüsü) · L3 + R3 bu menü',
+    helpTouch: 'Dokunmatik ekran: ekran kontrolleri (etrafa bakmak için sağda sürükle) · ☰ bu menü',
+    touchMode: 'Dokunmatik kontroller', touchAuto: 'Otomatik', editTouch: 'Dokunmatik düzeni düzenle',
+    tc: {"edit": "Düzeni düzenle", "done": "Bitti", "reset": "Sıfırla", "size": "Boyut", "opacity": "Opaklık", "all": "tüm kontroller", "selected": "seçili kontrol", "context": "Gösterilen", "hint": "Taşımak için bir kontrolü sürükle. Seçmek için dokun, sonra boyutunu değiştir.", "foot": "Yaya", "car": "Araba", "bike": "Motor", "boat": "Tekne", "air": "Uçak", "menu": "Menüler", "cut": "Ara sahne", "sprint": "Koş", "jump": "Zıpla", "enter": "Bin", "fire": "Ateş", "aim": "Nişan", "crouch": "Eğil", "horn": "Korna", "weapon": "Silah", "action": "Eylem", "lookL": "Sola bak", "lookR": "Sağa bak", "behind": "Arkaya", "gas": "Gaz", "brake": "Fren", "exit": "İn", "hbrake": "El freni", "mission": "Görev", "radio": "Radyo", "zoomIn": "Yakınlaş", "zoomOut": "Uzaklaş", "thrust": "İtki", "skip": "Geç", "ok": "Tamam", "back": "Geri"},
+    reload: 'Yenile', back: 'Geri', select: 'Seç', change: 'Değiştir', menuHint: 'Menü: F1, L3 + R3 veya ☰ düğmesi',
+    bootTitle: 'Oyun başlatılıyor', bootData: 'Oyunun başlangıç verileri indiriliyor', bootDataD: '{p} % · {a} / {b} MB · {s} MB/sn',
+    bootDataAllD: "Oyunun tamamı indiriliyor, %75'te başlar: %{p} · {a} / {b} GB · {s} MB/sn",
+    lpLoad: 'Veri yükleniyor', lpData: 'Oyun verisi', lpDataD: '%{p} · {mb} MB kaldı', lpGfx: 'Shader derleniyor', lpGfxD: '{n} kaldı',
+    bootStart: 'Oyun başlatılıyor', bootStartD: 'Oyun kodu {a} / {b} MB', bootStartDn: 'Oyun kodu {a} MB',
+    bootStartCode: 'Oyun kodu hazırlanıyor', bootStartRun: 'Oyunun iş parçacıkları başlatılıyor',
+    bootGfx: 'Grafikler hazırlanıyor', bootGfxD: '{done} / {total} grafik programı', bootGfxDevice: 'Ekran kartı açılıyor',
+    bootWorld: 'Dünya yükleniyor', bootWorldD: '{n} kare · {fps} fps',
+    bootReassure: 'Hiçbir şey kıpırdamıyorsa panik yapma: oyun hâlâ yükleniyor. Sayfayı açık bırak.',
+    busy: 'Yükleniyor… Oyun birkaç saniye takılmış görünebilir. Bu normal: sayfayı açık bırak.',
+    unavailable: 'Kullanılamıyor', unavailableHelp: 'Bu oyun bu sitede kullanılamaz.',
+    halted: 'Oyun durdu', haltHelp: 'Yeniden başlamak için sayfayı yenile. Kayıtların bu tarayıcıda kalır.',
+    saves: 'Kayıtlar', logsCopy: 'Kopyala', logsCopied: 'Kopyalandı', logsClose: 'Kapat', exportLogs: 'Günlükleri dışa aktar', bootStuck: '{s} sn’dir ilerleme yok. Günlükleri dışa aktar (menü) ve desteğe gönder.', exportSaves: 'Kayıtları dışa aktar', importSaves: 'Kayıtları içe aktar', savesEmpty: 'Henüz kayıt yok.',
+    savesBad: 'Bu dosya bir San Andreas kayıt arşivi (.zip) değil.', savesDone: 'Kayıtlar içe aktarıldı. Yeniden başlatılıyor…', importFail: 'İçe aktarma başarısız: {e}',
+    dataInfo: 'Oyun {gb} GB', gpuName: 'GPU {name}',
+  },
+};
+// Schedule I texts on top of the shared page texts (tx.js): 8 languages. Generated by gen_tx_schedule1.js.
+const TX_SCHED = {
+ "en": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "The new graphics preset applies the next time the game starts.",
+  "savesBad": "That file is not a Schedule I save (a .zip of the save folder).",
+  "saveFail": "This browser could not keep the save. Export your saves from the menu.",
+  "oldBrowser": "This browser is too old for this game (it needs WebAssembly JSPI and WebGPU). Update it, or open the game in a current Chrome or Edge.",
+  "dataPotatoHelp": "The game’s files ({gb} GB) download as you play: the first ones before the start, the rest while you play. They stay on this device."
+ },
+ "fr": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "Le nouveau préréglage graphique s’applique au prochain démarrage du jeu.",
+  "savesBad": "Ce fichier n’est pas une sauvegarde de Schedule I (un .zip du dossier de sauvegarde).",
+  "saveFail": "Ce navigateur n’a pas pu garder la sauvegarde. Exporte tes sauvegardes depuis le menu.",
+  "oldBrowser": "Ce navigateur est trop ancien pour ce jeu (il faut WebAssembly JSPI et WebGPU). Mets-le à jour, ou ouvre le jeu dans un Chrome ou Edge récent.",
+  "dataPotatoHelp": "Les fichiers du jeu ({gb} Go) se téléchargent pendant que tu joues : les premiers avant le départ, le reste en jouant. Ils restent sur cet appareil."
+ },
+ "es": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "El nuevo ajuste gráfico se aplica la próxima vez que arranque el juego.",
+  "savesBad": "Ese archivo no es una partida de Schedule I (un .zip de la carpeta de guardado).",
+  "saveFail": "Este navegador no pudo guardar la partida. Exporta tus partidas desde el menú.",
+  "oldBrowser": "Este navegador es demasiado antiguo para este juego (necesita WebAssembly JSPI y WebGPU). Actualízalo o abre el juego en un Chrome o Edge actual.",
+  "dataPotatoHelp": "Los archivos del juego ({gb} GB) se descargan mientras juegas: los primeros antes del inicio, el resto durante la partida. Se quedan en este dispositivo."
+ },
+ "de": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "Die neue Grafikvoreinstellung gilt beim nächsten Start des Spiels.",
+  "savesBad": "Diese Datei ist kein Schedule I-Spielstand (eine .zip des Speicherordners).",
+  "saveFail": "Dieser Browser konnte den Spielstand nicht behalten. Exportiere deine Spielstände im Menü.",
+  "oldBrowser": "Dieser Browser ist zu alt für dieses Spiel (er braucht WebAssembly JSPI und WebGPU). Aktualisiere ihn oder öffne das Spiel in einem aktuellen Chrome oder Edge.",
+  "dataPotatoHelp": "Die Spieldateien ({gb} GB) werden beim Spielen geladen: die ersten vor dem Start, der Rest währenddessen. Sie bleiben auf diesem Gerät."
+ },
+ "it": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "Il nuovo livello grafico si applica al prossimo avvio del gioco.",
+  "savesBad": "Quel file non è un salvataggio di Schedule I (uno .zip della cartella dei salvataggi).",
+  "saveFail": "Questo browser non ha potuto conservare il salvataggio. Esporta i salvataggi dal menu.",
+  "oldBrowser": "Questo browser è troppo vecchio per il gioco (servono WebAssembly JSPI e WebGPU). Aggiornalo o apri il gioco in un Chrome o Edge recente.",
+  "dataPotatoHelp": "I file del gioco ({gb} GB) si scaricano mentre giochi: i primi prima dell’avvio, il resto durante la partita. Restano su questo dispositivo."
+ },
+ "pt": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "A nova predefinição gráfica vale na próxima vez que o jogo iniciar.",
+  "savesBad": "Esse arquivo não é um save de Schedule I (um .zip da pasta de saves).",
+  "saveFail": "Este navegador não conseguiu guardar o save. Exporte seus saves pelo menu.",
+  "oldBrowser": "Este navegador é antigo demais para o jogo (precisa de WebAssembly JSPI e WebGPU). Atualize-o ou abra o jogo em um Chrome ou Edge atual.",
+  "dataPotatoHelp": "Os arquivos do jogo ({gb} GB) são baixados enquanto você joga: os primeiros antes do início, o resto durante a partida. Ficam neste dispositivo."
+ },
+ "pl": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "Nowy zestaw ustawień grafiki zadziała przy następnym starcie gry.",
+  "savesBad": "Ten plik nie jest zapisem Schedule I (.zip folderu zapisów).",
+  "saveFail": "Ta przeglądarka nie zapisała stanu gry. Wyeksportuj zapisy z menu.",
+  "oldBrowser": "Ta przeglądarka jest za stara dla tej gry (potrzebuje WebAssembly JSPI i WebGPU). Zaktualizuj ją lub otwórz grę w aktualnym Chrome albo Edge.",
+  "dataPotatoHelp": "Pliki gry ({gb} GB) pobierają się w trakcie gry: pierwsze przed startem, reszta podczas grania. Zostają na tym urządzeniu."
+ },
+ "tr": {
+  "eyebrow": "TVGS",
+  "qualityRestart": "Yeni grafik ayarı oyun bir sonraki açılışta uygulanır.",
+  "savesBad": "Bu dosya bir Schedule I kaydı değil (kayıt klasörünün .zip dosyası).",
+  "saveFail": "Bu tarayıcı kaydı saklayamadı. Kayıtlarını menüden dışa aktar.",
+  "oldBrowser": "Bu tarayıcı bu oyun için çok eski (WebAssembly JSPI ve WebGPU gerekir). Güncelle veya oyunu güncel bir Chrome ya da Edge’de aç.",
+  "dataPotatoHelp": "Oyun dosyaları ({gb} GB) oynarken indirilir: ilkleri başlamadan önce, kalanı oyun sırasında. Bu cihazda kalırlar."
+ }
+};
+for (const l of Object.keys(TX_SCHED)) Object.assign(TX[l], TX_SCHED[l]);
+const pickLang = (l) => { l = String(l || '').slice(0, 2).toLowerCase(); return LANGS.includes(l) ? l : ''; };
+const stored = (key) => { try { return localStorage.getItem('schedweb-' + key); } catch (e) { return null; } };
+const store = (key, value) => { try { localStorage.setItem('schedweb-' + key, value); } catch (e) {} };
+let lang = pickLang(urlParams.get('lang')) || pickLang(stored('lang'));
+if (!lang) (navigator.languages || [navigator.language]).some((l) => (lang = pickLang(l)));
+lang = lang || 'en';
+function t(key, vars) {
+  const text = (TX[lang] && TX[lang][key]) || TX.en[key] || PEPage.text(key);   // PlayEngine's own texts last
+  return vars ? text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : text;
+}
+const num = (v, digits = 1) => new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
+const liveTexts = new Map();
+function live(el, key, vars) {
+  if (!el) return;
+  liveTexts.set(el, [key, vars]);
+  el.textContent = typeof key === 'function' ? key() : t(key, vars);
+}
+function applyLanguage() {
+  PEPage.setLang(lang);
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.querySelectorAll('[data-tx]').forEach((el) => { el.textContent = t(el.dataset.tx); });
+  document.querySelectorAll('[data-tx-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.txLabel)));
+  for (const [el, [key, vars]] of liveTexts) el.textContent = typeof key === 'function' ? key() : t(key, vars);
+  if (window.PEBoot) PEBoot.setLang(lang);
+  if (touch) touch.setStrings(PEPage.touchStrings());
+  if (uiReady) { refreshOptions(); paintHints(); paintStart(); }
+}
+// ---------- size: 1rem = 16 px of a 1920x1080 mock-up, as PlayTab Big Picture does
+const TOUCH_SCREEN = matchMedia('(pointer: coarse)').matches;
+function fitRem() {
+  const w = innerWidth, h = innerHeight, small = Math.min(w, h);
+  let f = Math.min(w / 1920, h / 1080) * 16;
+  if (TOUCH_SCREEN) f = small < 600 ? Math.min(12, Math.max(8.4, small / (w < h ? 40 : 46))) : Math.max(f * 1.12, Math.min(12, small / 68));
+  document.documentElement.style.fontSize = Math.max(7, f).toFixed(3) + 'px';
+}
+fitRem(); addEventListener('resize', fitRem); if (window.visualViewport) visualViewport.addEventListener('resize', fitRem);
+const gmCanvas = document.getElementById('canvas');   // the game's own canvas (focus, mouse); PlayEngine's is #pe-canvas
+const stage = document.getElementById('stage');
+// The game draws at the size of the 16:9 frame (its internal resolution is its own video setting, set by the preset).
+// The game's data: its 16 MiB parts (the game's own file layer, counters from UewHost.stats).
+const data = { table: null, f64: new Float64Array(16), stored: true, pieces: 0, bytes: 0, launched: false };
+const C = { NET: 0, BATCH_GOT: 1, BATCH_TOTAL: 2, WAIT_MS: 3, KEPT: 4, KEPT_BYTES: 5, LAUNCH_GOT: 6, LAUNCH_TOTAL: 7, WAITING: 8, READ: 9 };
+const count = (k) => data.f64[k];
+let dataWorker = null;
+const frameEl = document.getElementById('frame');
+const applyRes = () => {};
+// ---------- the last input used: hides the cursor for pad and keyboard, picks the hint glyphs
+let padKind = 'xbox';
+function setInput(mode) {
+  if (document.documentElement.dataset.input === mode) return;
+  document.documentElement.dataset.input = mode;
+  if (uiReady) { paintHints(); }
+}
+const menuButton = document.getElementById('menu-button');
+let pointerTimer = 0;
+function pointerSeen(e) {
+  setInput(e.pointerType === 'touch' ? 'touch' : 'mouse');
+  menuButton.classList.remove('idle');
+  clearTimeout(pointerTimer);
+  if (e.pointerType !== 'touch') pointerTimer = setTimeout(() => menuButton.classList.add('idle'), 3000);
+}
+addEventListener('pointermove', pointerSeen, { passive: true });
+addEventListener('pointerdown', pointerSeen, { passive: true });
+
+const toasts = document.getElementById('toasts');
+function note(text) {
+  if ([...toasts.children].some((x) => x.textContent === text)) return;   // not twice on screen
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = text;
+  toasts.appendChild(toast);
+  while (toasts.children.length > 3) toasts.firstChild.remove();
+  setTimeout(() => toast.remove(), 6000);
+}
+
+// ---------- settings: one model drawn as the rows of the start screen and of the menu
+// Graphics presets (PlayTab rules: picked from the machine at the first launch, never High by default), from PlayEngine's
+// own device tiers (js/pe_tier.js): the game's internal resolution, draw distance and filtering (sendQuality).
+const QUALITIES = ['low', 'medium', 'high'];
+const QUALITY_TX = { low: 'qLow', medium: 'qMedium', high: 'qHigh' };
+let tier = null;   // PlayEngine's reading of this machine: { name, form, gpu }
+const machineQuality = () => (PEPage.HANDHELD || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 4) <= 4 || (tier && /phone|tablet|software/i.test(tier.name)) ? 'low' : 'medium');
+async function readTier(gpuName) {
+  try {
+    const T = await import('./' + PE + 'js/pe_tier.js');
+    const form = T.probeFormFactor(), gpu = T.classifyGpu({ description: gpuName });
+    tier = { name: T.tierName(T.decideTier(form, gpu)), form: form.form, gpu };
+    if (!stored('quality') && !urlParams.get('quality')) { quality = machineQuality(); refreshOptions(); }
+  } catch (e) { console.warn('[sched] tier:', e); }
+}
+let quality = QUALITIES.includes(urlParams.get('quality')) ? urlParams.get('quality') : QUALITIES.includes(stored('quality')) ? stored('quality') : machineQuality();
+let showStats = !TOUCH_SCREEN;   // PAGE_DESIGN 5.3.1: on by default, except on a touch screen
+if (stored('stats') !== null) showStats = stored('stats') === '1';
+let contrast = stored('contrast') === '1';
+document.documentElement.classList.toggle('contrast', contrast);
+const onOff = (on) => t(on ? 'on' : 'off');
+const statsEl = document.getElementById('stats');
+// Game data (RULE 5 part 6): as you play, or the whole game before the start. This game reads its whole scene before its menu, so the whole game is
+// its only mode (WHOLE_ONLY); a streamed game (to_potato.py) offers both. Read at Play (UewHost `whole`); a refused write (uew_files.js stops on
+// QuotaExceededError, `diskOff`) = back to as-you-play.
+const WHOLE_ONLY = false;   // the files stream as it plays: the player may also take the whole game before the start
+let dataMode = WHOLE_ONLY || stored('data') === 'all' ? 'all' : 'stream', dataNoRoom = false;
+function applyData() { if (running) note(t('qualityRestart')); }
+function dataFull() { dataNoRoom = true; if (!WHOLE_ONLY) { dataMode = 'stream'; store('data', 'stream'); } refreshOptions(); }
+const batch = () => (host && host.M ? host.loadBatch() : null);   // the game's files stream in play: the blocks asked for and not yet in
+function dataHelp() {
+  if (dataNoRoom) return t('dataNoRoom');
+  if (dataMode === 'all') { const s = host && host.M ? host.stats() : null; return s && s.partsTotal && s.partsDone >= s.partsTotal ? t('dataComplete') : t('dataAll', { gb: num(info.gb, 2) }); }
+  return t('dataPotatoHelp', { gb: num(info.gb, 2) });
+}
+let storageUi = null;
+// Game controls (RULE 7, docs/10): controls.json beside the page = what the game does with each button and key (read from the game itself, ?pe-learn=1).
+const controlsUi = PEControls.forPage({ name: 'Schedule I', url: versioned('controls.json'), focus: () => focusMain(),
+  bits: {} });
+if (/^(\d|10)$/.test(stored('volume') || '')) sound.volume = Number(stored('volume'));
+const settings = {
+  data: { label: 'gameData', values: () => (WHOLE_ONLY ? ['all'] : ['stream', 'all']), get: () => dataMode, text: (v) => (v === 'all' ? t('dataAll', { gb: num(info.gb, 2) }) : t('dataStream')),
+    set: (v) => { dataMode = v; store('data', v); applyData(); } },
+  volume: { label: 'volume', values: () => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], get: () => sound.volume, text: (v) => v * 10 + ' %',
+    set: (v) => { sound.volume = v; store('volume', v); setVolume(); } },
+  touch: { label: 'touchMode', values: () => ['auto', 'on', 'off'], get: () => touchMode, text: (v) => (v === 'auto' ? t('touchAuto') : onOff(v === 'on')),
+    set: (v) => { touchMode = v; store('touch', v); } },
+  quality: { label: 'quality', values: () => QUALITIES, get: () => quality, text: (v) => t(QUALITY_TX[v]),
+    set: (v) => { quality = v; store('quality', v); if (running) note(t('qualityRestart')); } },
+  lang: { label: 'language', values: () => LANGS, get: () => lang, text: (v) => LANG_NAMES[v], set: (v) => { lang = v; store('lang', v); applyLanguage(); } },
+  stats: { label: 'stats', toggle: true, get: () => showStats, set: (v) => { showStats = v; store('stats', v ? '1' : '0'); statsEl.hidden = !(v && running); } },
+  contrast: { label: 'contrast', toggle: true, get: () => contrast, set: (v) => { contrast = v; store('contrast', v ? '1' : '0'); document.documentElement.classList.toggle('contrast', v); } },
+};
+function optionRows(name) { return document.querySelectorAll('.opt[data-option="' + name + '"]'); }
+function buildRow(row) {
+  row.tabIndex = -1;
+  row.innerHTML = '<span class="opt-label"></span><span class="opt-value"><button type="button" tabindex="-1" data-step="-1">◀</button><b></b><button type="button" tabindex="-1" data-step="1">▶</button></span>';
+  row.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); setFocus(row); stepOption(row, Number(b.dataset.step)); }));
+  row.addEventListener('click', () => { setFocus(row); stepOption(row, 1); });
+}
+document.querySelectorAll('.opt[data-option]').forEach(buildRow);
+function refreshOptions() {
+  for (const [name, s] of Object.entries(settings)) {
+    for (const row of optionRows(name)) {
+      row.querySelector('.opt-label').textContent = t(s.label);
+      row.querySelector('b').textContent = s.toggle ? onOff(s.get()) : s.text(s.get());
+      row.querySelectorAll('[data-step]').forEach((b) => b.setAttribute('aria-label', t('change')));
+    }
+  }
+  document.getElementById('data-help').textContent = dataHelp();
+  // fullscreen belongs to PlayTab inside its player: the row only shows when the page is opened on its own
+  document.getElementById('fullscreen-row').hidden = window.top !== window || !document.fullscreenEnabled;
+  paintInfo();
+  if (storageUi && layer === 'menu') storageUi.paint();
+  controlsUi.paint();
+}
+function stepOption(row, step) {
+  const s = settings[row.dataset.option];
+  if (!s || row.classList.contains('off')) return bump(row, step);
+  if (s.toggle) s.set(!s.get());
+  else {
+    const values = s.values(), at = values.indexOf(s.get());
+    s.set(values[((at < 0 ? 0 : at) + step + values.length) % values.length]);
+  }
+  refreshOptions();
+}
+// ---------- footer: data size, GPU, build stamp
+const info = { gb: 0, gpu: '' };
+function paintInfo() {
+  const parts = [];
+  if (info.gb) parts.push(t('dataInfo', { gb: num(info.gb, 2) }));
+  if (info.gpu) parts.push(t('gpuName', { name: info.gpu }));
+  if (!ENGINE_BUILD.startsWith('__')) parts.push(ENGINE_BUILD);
+  document.getElementById('info').textContent = parts.join('  ·  ');
+}
+
+// ---------- console-style focus: one focused element in the open layer, moved by pad or keys
+const layers = { start: document.getElementById('title'), menu: document.getElementById('menu'), halt: document.getElementById('halt') };
+const launchUi = PEPage.launchMenu();
+let focused = null;
+function focusables() {
+  const root = layers[layer];
+  return root ? [...root.querySelectorAll('.f')].filter((el) => !el.disabled && !el.closest('[hidden]') && el.offsetParent !== null) : [];
+}
+function setFocus(el) {
+  if (focused) focused.classList.remove('is-f');
+  focused = el || null;
+  if (!focused) return;
+  focused.classList.add('is-f');
+  try { focused.focus({ preventScroll: true }); } catch (e) {}
+  focused.scrollIntoView({ block: 'nearest' });
+}
+function bump(el, step) {
+  if (!el) return;
+  el.style.setProperty('--bump', (step < 0 ? -.5 : .5) + 'rem');
+  el.classList.remove('bump');
+  void el.offsetWidth;
+  el.classList.add('bump');
+}
+function moveFocus(step) {
+  const list = focusables();
+  if (!list.length) return;
+  const at = list.indexOf(focused);
+  if (at < 0) return setFocus(list.find((el) => el.classList.contains('is-primary')) || list[0]);
+  if (at + step < 0 || at + step >= list.length) return bump(focused, step);
+  setFocus(list[at + step]);
+}
+function focusMain() {
+  const list = focusables();
+  setFocus(list.find((el) => el.classList.contains('is-primary') && !el.disabled) || list[0]);
+}
+document.addEventListener('mouseover', (e) => {
+  const el = e.target.closest && e.target.closest('.f');
+  if (el && document.documentElement.dataset.input === 'mouse' && focusables().includes(el)) setFocus(el);
+});
+function setLayer(name) {
+  for (const [key, el] of Object.entries(layers)) el.hidden = key !== name;
+  layer = name;
+  if (focused) focused.classList.remove('is-f');
+  focused = null;
+  if (name) { refreshOptions(); focusMain(); }
+  else { try { gmCanvas.focus({ preventScroll: true }); } catch (e) {} }
+  paintHints();
+}
+function horizontal(step) {
+  if (focused && focused.classList.contains('opt')) stepOption(focused, step);
+  else bump(focused, step);
+}
+function activate(el) {
+  if (!el || el.disabled) return;
+  if (el.classList.contains('opt')) return stepOption(el, 1);
+  const act = el.dataset.act;
+  if (act && actions[act]) actions[act](el);
+  else bump(el, 1);
+}
+function back() {
+  if (layer === 'start') return openMenu();
+  if (layer !== 'menu') return;
+  if (storageUi.close() || controlsUi.close()) focusMain(); else closeMenu();
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (el && !el.disabled && actions[el.dataset.act]) actions[el.dataset.act](el);
+});
+function navKey(e) {
+  const dir = { ArrowUp: -1, ArrowDown: 1 }[e.key], side = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (dir || side || ['Enter', ' ', 'Escape', 'Backspace', 'Tab', 'F1'].includes(e.key)) e.preventDefault();
+  if (dir) moveFocus(dir);
+  else if (side) horizontal(side);
+  else if (e.key === 'Enter' || e.key === ' ') { if (!e.repeat) activate(focused); }
+  else if (e.key === 'Escape' || e.key === 'Backspace') { if (!e.repeat) back(); }
+  else if (e.code === 'F1' && !e.repeat) { if (layer === 'menu') closeMenu(); else if (layer === 'start') openMenu(); }
+  else if (layer === 'menu' && TAB_KEYS[e.code]) { e.preventDefault(); tab(TAB_KEYS[e.code]); }
+}
+// sections of the in-game menu: LB / RB, Q / E, Page Up / Page Down
+const TAB_KEYS = { KeyQ: -1, PageUp: -1, KeyE: 1, PageDown: 1 };
+function tab(step) { if (peMenu && !peMenu.tab(step)) bump(focused, step); }
+
+// The hints name the buttons of the last pad used, or the keys (none for mouse and touch).
+const GLYPHS = { xbox: { a: 'A', b: 'B' }, ps: { a: '✕', b: '○' }, nin: { a: 'B', b: 'A' } };
+function glyph(button) {
+  const input = document.documentElement.dataset.input;
+  if (input === 'key') return '<b class="g g-key">' + ({ a: 'Enter', b: 'Esc', lr: '← →' })[button] + '</b>';
+  if (button === 'lr') return '<b class="g g-sys">◀ ▶</b>';
+  return '<b class="g g-' + padKind + ' g-' + button + '">' + GLYPHS[padKind][button] + '</b>';
+}
+function paintHints() {
+  const hints = document.getElementById('hints');
+  if (!hints) return;
+  const items = [];
+  if (layer === 'start' || layer === 'menu') items.push(['lr', 'change']);
+  if (layer === 'menu') items.push(['b', 'back']);
+  if (layer) items.push(['a', 'select']);
+  hints.hidden = !layer;
+  hints.innerHTML = items.map(([button, key]) => '<span>' + glyph(button) + '<span>' + t(key) + '</span></span>').join('');
+}
+
+// ---------- gamepads: the game reads navigator.getGamepads itself: every real pad and the touch controls are merged into it
+// (UewHost wraps navigator.getGamepads). While a page layer is open the game gets pads at rest (still plugged in).
+const DEAD_ZONE = 0.3;
+const padList = () => { try { return [...(realGetGamepads() || [])].filter((p) => p && p.connected !== false); } catch (e) { return []; } };
+let touchState = null;     // the touch controls' { buttons, axes } of this frame, or null
+let touchOnline = false;   // the touch controls were shown (set by pollTouch)
+const releaseKeys = () => {}, settleKeys = () => {};   // the game releases its keys itself when the window loses focus
+const AXES = [0, 0, 0, 0];
+function drive(pads) {
+  if (!host) return;
+  host.gated = () => gated() || enginePaused;
+  host.touchPad = () => touchState;
+  kbmDrive(pads);
+  // RULE 7: with ?pe-learn=1, what the game was given (the pad's standard buttons and sticks)
+  if (PEControls.learning && pads) for (const p of pads) {
+    p.buttons.forEach((b, i) => { if (b && (b.pressed || b.value > 0.5)) PEControls.read({ pad: i }); });
+    if (Math.hypot(p.axes[0] || 0, p.axes[1] || 0) > 0.5) PEControls.read({ pad: 'stick' });
+    if (Math.hypot(p.axes[2] || 0, p.axes[3] || 0) > 0.5) PEControls.read({ pad: 'rstick' });
+  }
+}
+const noPads = null;
+
+// ---------- pad and touch -> keyboard and mouse (the game reads no pad; words in controls.json). Walking mode (the game holds the pointer): left stick = WASD,
+// right stick = look; menu mode (the game shows its cursor): sticks move the cursor, A / RT click.
+const VK = { W: 0x57, A: 0x41, S: 0x53, D: 0x44, E: 0x45, F: 0x46, J: 0x4A, M: 0x4D, T: 0x54, V: 0x56, Space: 0x20, Tab: 0x09, Escape: 0x1B, Shift: 0xA0, Ctrl: 0xA2 };
+const VK_GENERIC = { 0xA0: 0x10, 0xA2: 0x11 };
+const kbHeld = new Set(), mbHeld = new Set(), dpadWas = {};
+const cursorAt = { x: 640, y: 360 };
+let kbmLast = 0;
+const gq = () => host && host.M && host.M.uewInput;
+function kbKey(vk, down) {
+  const q = gq();
+  if (!q || down === kbHeld.has(vk)) return;
+  down ? kbHeld.add(vk) : kbHeld.delete(vk);
+  if (VK_GENERIC[vk]) q.push([down ? 1 : 2, VK_GENERIC[vk], 0, 0, 0]);
+  q.push([down ? 1 : 2, vk, 0, 0, 0]);
+}
+function kbButton(b, down) {   // the game's button numbers: 0 left, 1 right, 2 middle
+  const q = gq();
+  if (!q || down === mbHeld.has(b)) return;
+  down ? mbHeld.add(b) : mbHeld.delete(b);
+  q.push([4, Math.round(cursorAt.x), Math.round(cursorAt.y), 0, 0]);
+  q.push([5, b, down ? 1 : 0, 0, 0]);
+}
+function kbmRelease() { for (const k of [...kbHeld]) kbKey(k, false); for (const b of [...mbHeld]) kbButton(b, false); }
+function kbmDrive(pads) {
+  const q = gq();
+  if (!q) return;
+  const now = performance.now(), dt = Math.min(0.05, Math.max(0.001, (now - (kbmLast || now - 16)) / 1000));
+  kbmLast = now;
+  const list = [...(pads || [])];
+  if (touchState && pads) list.push(touchState);
+  if (!list.length) { kbmRelease(); return; }
+  const btn = (i) => list.some((p) => p.buttons && p.buttons[i] && (p.buttons[i].pressed || p.buttons[i] > 0.5 || p.buttons[i].value > 0.5));
+  const axis = (i) => list.reduce((m, p) => { const v = (p.axes && p.axes[i]) || 0; return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
+  const dz = (v) => Math.abs(v) < 0.18 ? 0 : Math.sign(v) * (Math.abs(v) - 0.18) / 0.82;
+  const lx = axis(0), ly = axis(1), rx = dz(axis(2)), ry = dz(axis(3));
+  const canvas = host.M.canvas, cw = (canvas && canvas.width) || 1280, ch = (canvas && canvas.height) || 720;
+  if (!(host.M.uewWantLock)) {
+    // a menu: the cursor, moved by either stick; A or RT clicks, B is Escape
+    const mx = dz(lx) + rx, my = dz(ly) + ry;
+    if (mx || my) {
+      cursorAt.x = Math.max(0, Math.min(cw - 1, cursorAt.x + Math.sign(mx) * mx * mx * 900 * dt * cw / 1280));
+      cursorAt.y = Math.max(0, Math.min(ch - 1, cursorAt.y + Math.sign(my) * my * my * 900 * dt * ch / 720));
+      q.push([4, Math.round(cursorAt.x), Math.round(cursorAt.y), 0, 0]);
+    }
+    for (const k of ['W', 'A', 'S', 'D', 'Space', 'Shift', 'Ctrl', 'E', 'F', 'J', 'M', 'T', 'V', 'Tab']) kbKey(VK[k], false);
+    kbButton(0, btn(0) || btn(7));
+    kbButton(1, btn(6));
+    kbKey(VK.Escape, btn(1) || btn(9));
+    return;
+  }
+  kbKey(VK.W, ly < -0.35); kbKey(VK.S, ly > 0.35); kbKey(VK.A, lx < -0.35); kbKey(VK.D, lx > 0.35);
+  kbKey(VK.Space, btn(0)); kbKey(VK.Ctrl, btn(1)); kbKey(VK.E, btn(2)); kbKey(VK.Tab, btn(3));
+  kbKey(VK.F, btn(4)); kbKey(VK.J, btn(5)); kbKey(VK.M, btn(8)); kbKey(VK.Escape, btn(9)); kbKey(VK.Shift, btn(10));
+  kbKey(VK.V, btn(12)); kbKey(VK.T, btn(13));
+  kbButton(0, btn(7)); kbButton(1, btn(6));
+  for (const [i, dir] of [[14, 1], [15, -1]]) {   // d-pad left / right: the held item, as the mouse wheel does
+    const on = btn(i);
+    if (on && !dpadWas[i]) q.push([6, dir, 0, 0, 0]);
+    dpadWas[i] = on;
+  }
+  if (rx || ry) q.push([4, Math.round(cursorAt.x), Math.round(cursorAt.y), Math.round(Math.sign(rx) * rx * rx * 1100 * dt), Math.round(Math.sign(ry) * ry * ry * 1100 * dt)]);
+}
+// ---------- touch controls (PlayEngine ui/pe_touch.js, docs/14): a standard pad, with its layout editor
+let touchMode = ['auto', 'on', 'off'].includes(stored('touch')) ? stored('touch') : 'auto';
+// the standard pad, all its buttons and both sticks (the touch pad's layout is the PS2 one: it fills the standard pad)
+const SCHED_TOUCH = PETouch.profiles.ps2;
+const touchRoot = document.getElementById('touch');
+var touch = null;
+function touchWanted() {
+  if (touchMode !== 'auto') return touchMode === 'on';
+  const mode = document.documentElement.dataset.input;
+  return mode === 'touch' || (PEPage.HANDHELD && mode !== 'pad' && mode !== 'key');
+}
+function makeTouch() {
+  if (touch || !window.PETouch || !running) return touch;
+  touch = PETouch.create({ root: touchRoot, profile: SCHED_TOUCH, storageKey: 'sched-touch-layout', strings: PEPage.touchStrings(), onAction: (id) => { if (id === 'menu') openMenu(); } });
+  return touch;
+}
+function pollTouch() {
+  if (!makeTouch()) return;
+  const show = running && !gated() && touchWanted();
+  touch.setVisible(show);
+  touchRoot.hidden = !show && !touch.editing;
+  if (!show || touch.editing) { touch.releaseAll(); touchState = null; return; }
+  touchOnline = true;
+  const p = touch.poll();
+  touchState = p.active || p.buttons.some((v) => v > 0) ? p : null;   // `active` leaves the top row's buttons out
+}
+// RULE 8: the game keeps its mouse inside its own canvas (its Pointer Lock, host_lock_pointer), over PlayEngine's picture.
+
+const uiPads = new Map();
+let uiRepeat = 0;
+function pollPads(now) {
+  onFrame(pollPads);
+  const pads = padList();
+  for (const pad of pads) {
+    const held = uiPads.get(pad.index) || {};
+    const pressed = (i) => !!(pad.buttons[i] && pad.buttons[i].pressed);
+    const ax = pad.axes[0] || 0, ay = pad.axes[1] || 0, push = DEAD_ZONE + 0.2;
+    const input = { up: pressed(12) || ay < -push, down: pressed(13) || ay > push, left: pressed(14) || ax < -push, right: pressed(15) || ax > push,
+                    a: pressed(0), b: pressed(1), start: pressed(9), lb: pressed(4), rb: pressed(5), l3r3: pressed(10) && pressed(11) };
+    let used = pad.buttons.some((b, i) => b && b.pressed && !held['raw' + i]);
+    pad.buttons.forEach((b, i) => { held['raw' + i] = !!(b && b.pressed); });
+    for (const [name, on] of Object.entries(input)) {
+      const fresh = on && !held[name];
+      const repeat = on && held[name] && ['up', 'down', 'left', 'right'].includes(name) && now - uiRepeat > 160;
+      held[name] = on;
+      if (!fresh && !repeat) continue;
+      if (name === 'l3r3') {
+        if (layer === 'menu') closeMenu();
+        else openMenu();
+        continue;
+      }
+      if (!layer || (peMenu && peMenu.held)) continue;   // peMenu.held: PlayTab's own window is over the game
+      used = true;
+      uiRepeat = fresh ? now + 220 : now;
+      if (name === 'up' || name === 'down') moveFocus(name === 'up' ? -1 : 1);
+      else if (name === 'left' || name === 'right') horizontal(name === 'left' ? -1 : 1);
+      else if (name === 'a') activate(focused);
+      else if (name === 'b') back();
+      else if ((name === 'lb' || name === 'rb') && layer === 'menu') tab(name === 'lb' ? -1 : 1);
+      else if (name === 'start' && layer === 'start' && !startButton.disabled) activate(startButton);
+    }
+    uiPads.set(pad.index, held);
+    if (used) {
+      padKind = /054c|playstation|dualshock|dualsense/i.test(pad.id) ? 'ps' : /057e|nintendo/i.test(pad.id) ? 'nin' : 'xbox';
+      document.documentElement.dataset.input = '';
+      setInput('pad');
+    }
+  }
+  pollTouch();
+  if (running) { drive(gated() || enginePaused ? null : pads); countFrames(now); }
+}
+onFrame(pollPads);
+// ---------- menu (☰, F1, L3 + R3). It pauses the game for real.
+let peMenu = null;
+function openMenu() {
+  if (!peMenu || bootOpen || (layer !== 'start' && (layer || !running))) return;
+  launchUi.set(layer === 'start');   // no game yet: the few rows that serve before Play
+  if (!launchUi.on) releaseKeys();
+  peMenu.open();
+  setLayer('menu');
+  if (!launchUi.on) setEnginePause(true);
+}
+function closeMenu() {
+  if (layer !== 'menu') return;
+  storageUi.close();
+  controlsUi.close();
+  peMenu.close();
+  if (launchUi.on) { setLayer('start'); launchUi.set(false); return; }
+  setLayer(null);
+  applyRes();
+  setEnginePause(false);
+}
+// No pause on a focus or tab change (user, 2026-12-11; PlayEngine's pe_focus.js): the game goes on.
+
+function halt(reason) {
+  if (layer === 'halt' || layer === 'boot') return;
+  console.error('[sched] halt:', reason);
+  const why = PEPage.clean(reason);
+  if (bootUi) {
+    PEPage.bootError(bootUi, t('halted') + (why ? ': ' + why : ''), { fatal: true });
+    layers.boot = bootUi.el;
+    bootUi = null;
+    setEnginePause(true);
+    return setLayer('boot');
+  }
+  document.getElementById('halt-reason').textContent = why;
+  if (layer === 'menu') peMenu.close();
+  setEnginePause(true);
+  setLayer('halt');
+}
+
+const startButton = document.getElementById('start');
+const actions = {
+  leave: () => launchUi.leave(),
+  start: () => startGame(),
+  menu: () => openMenu(),
+  resume: () => closeMenu(),
+  fullscreen: () => { (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}); },
+  reload: () => location.reload(),
+  'pe-host': (el) => peMenu.act(el),   // PlayTab's rows (reload, quit...), see PEBoot.menu
+  storage: (el) => storageUi.act(el),
+  controls: (el) => controlsUi.act(el),
+  'export-saves': () => exportSaves(),
+  'import-saves': () => document.getElementById('import-file').click(),
+  'export-logs': () => PEPage.exportLogs(),
+  'edit-touch': () => { closeMenu(); if (makeTouch()) { touchRoot.hidden = false; touch.edit(true); } },
+};
+// =====================================================================================================================
+// Saves. The game keeps its files in /user (WASMFS memory); the page keeps them all as one package per page folder in IndexedDB
+// "xbox-saves"/"saves" (the PlayTab cloud kind "xbox": a stored ZIP, sorted names, no times). At Play the package is written back first.
+// =====================================================================================================================
+const SAVE_KEY = location.pathname.replace(/[^\/]*$/, '');  // one saves package per page folder (the cloud save key)
+var saveLocked = false;
+function idb(name, storeName, mode, fn) {
+  return new Promise((ok, no) => {
+    const r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(storeName);
+    r.onerror = () => no(r.error);
+    r.onsuccess = () => {
+      const tx = r.result.transaction(storeName, mode), rq = fn(tx.objectStore(storeName));
+      tx.oncomplete = () => { r.result.close(); ok(rq && rq.result); };
+      tx.onerror = tx.onabort = () => { r.result.close(); no(tx.error); };
+    };
+  });
+}
+function saveDb(mode, fn) { return idb('xbox-saves', 'saves', mode, fn); }
+// The game's files under its save folder: Users/Player/AppData/LocalLow/TVGS/Schedule I/Saves/<id>/SaveGame_N/*.json (the saves) and `.registry` (its PlayerPrefs: the graphics, audio and input options). Read when the game
+// says it saved (the SAVES word) and every 15 s (options), and kept as one package per page folder in IndexedDB "xbox-saves"/"saves".
+const isSaveFile = (name) => !!name && name !== '.threadnames' && !/(^|\/)Unity\//.test(name) && !/(^|\/)\.uewasm-quality$/.test(name) && !/\.(tmp|port-preset)$/.test(name);
+const saveName = (name) => name;
+const saves = new Map();   // name -> bytes
+const saveFiles = () => [...saves].map(([name, data]) => ({ name, data })).filter((f) => isSaveFile(f.name));
+const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+function pollSaves() {
+  if (!host || !host.M || !host.M.FS || saveLocked) return;
+  let now;
+  try { now = host.readSaves(); } catch (e) { return; }
+  const names = Object.keys(now);
+  if (names.length === saves.size && names.every((k) => saves.has(k) && same(saves.get(k), now[k]))) return;
+  saves.clear();
+  for (const k of names) saves.set(k, now[k]);
+  if (saves.size) keepSaves();
+}
+function watchSaves() {
+  setInterval(pollSaves, 5000);
+  setTimeout(pollSaves, 4000);
+  addEventListener('pagehide', pollSaves);
+}
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (d) => { let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = CRC_TABLE[(c ^ d[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipFiles(files) {
+  files = [...files].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const enc = new TextEncoder(), parts = [], central = [];
+  let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, f.data.length, true); h.setUint32(22, f.data.length, true); h.setUint16(26, name.length, true);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, f.data.length, true); c.setUint32(24, f.data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    parts.push(new Uint8Array(h.buffer), name, f.data);
+    central.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + f.data.length;
+  }
+  const size = central.reduce((s, p) => s + p.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  const all = [...parts, ...central, new Uint8Array(e.buffer)], out = new Uint8Array(all.reduce((s, p) => s + p.length, 0));
+  let at = 0;
+  for (const p of all) { out.set(p, at); at += p.length; }
+  return out;
+}
+// the whole zip is checked before anything is used: [{ name, data }] or null (only save files, no '..'). The first web Celeste exports
+// a compressed zip without the Saves/ folder: read too.
+async function unzipFiles(z) {
+  try {
+    const v = new DataView(z.buffer, z.byteOffset, z.byteLength), out = [];
+    let e = z.length - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) return null;
+    let p = v.getUint32(e + 16, true);
+    for (let i = 0, n = v.getUint16(e + 10, true); i < n; i++) {
+      if (v.getUint32(p, true) !== 0x02014b50 || v.getUint16(p + 10, true) & ~8) return null;   // stored or deflated
+      const size = v.getUint32(p + 20, true), full = v.getUint32(p + 24, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+      const name = new TextDecoder().decode(z.subarray(p + 46, p + 46 + nl)).replace(/\\/g, '/');
+      const start = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true);
+      let data = z.slice(start, start + size);
+      if (full > 16e6) return null;
+      if (v.getUint16(p + 10, true)) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      if (data.length !== full || crc32(data) !== v.getUint32(p + 16, true)) return null;
+      const nm = saveName(name);
+      if (isSaveFile(nm) && !nm.split('/').some((s) => s === '..' || s === '')) out.push({ name: nm, data });
+      p += 46 + nl + xl + cl;
+    }
+    return out.length ? out : null;
+  } catch (e) { return null; }
+}
+const buildPackage = async () => (running ? (saves.size ? zipFiles(saveFiles()) : null) : ((await saveDb('readonly', (s) => s.get(SAVE_KEY))) || {}).zip || null);
+let keeping = null, dirty = false;
+function keepSaves() {
+  dirty = true;
+  if (keeping || saveLocked) return;
+  keeping = (async () => {
+    while (dirty && !saveLocked) {
+      dirty = false;
+      try {
+        const zip = zipFiles(saveFiles()), rec = { zip, t: Date.now() };
+        await saveDb('readwrite', (s) => s.put(rec, SAVE_KEY));
+        Module.saveStored = rec;
+        if (Module.xboxSaved) Module.xboxSaved(rec);
+        console.log('[sched] saves package: ' + zip.length + ' bytes, ' + saves.size + ' file(s)');
+      } catch (e) { console.error('[sched] saves package:', e); note(t('saveFail')); }
+    }
+  })().finally(() => { keeping = null; });
+}
+// At Play: the saves package (this device's, or the cloud's written by the shared block) goes into the game's folder when that folder is still empty
+// (a new device): `Module.uewRestore`, called by the game once its folder is loaded. A folder that already has files is the player's and stays.
+let firstLaunch = true, pendingSaves = null;
+async function restorePackage() {
+  try {
+    const rec = await saveDb('readonly', (s) => s.get(SAVE_KEY));
+    pendingSaves = rec && rec.zip ? await unzipFiles(rec.zip) : null;
+  } catch (e) { console.warn('[sched] saves restore:', e); }
+  Module.uewRestore = (FS, dir) => {
+    const empty = FS.readdir(dir).filter((n) => n !== '.' && n !== '..').length === 0;
+    firstLaunch = empty;
+    if (empty && pendingSaves) {
+      for (const f of pendingSaves) { const p = dir + '/' + f.name; FS.mkdirTree(p.slice(0, p.lastIndexOf('/'))); FS.writeFile(p, f.data); }
+      console.log('[sched] saves: ' + pendingSaves.length + ' file(s) put in the game folder');
+    }
+  };
+}
+function download(name, bytes) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+async function exportSaves() {
+  const zip = await buildPackage().catch(() => null);
+  if (!zip) return note(t('savesEmpty'));
+  download('schedule-1-saves.zip', zip);
+}
+const importInput = document.getElementById('import-file');
+importInput.addEventListener('change', async () => {
+  const picked = importInput.files[0];
+  importInput.value = '';
+  if (!picked) return;
+  const bytes = picked.size < 64e6 ? new Uint8Array(await picked.arrayBuffer().catch(() => new ArrayBuffer(0))) : null;
+  let files = bytes ? await unzipFiles(bytes) : null;
+
+  // added to the saves already kept (one slot imported leaves the others)
+  const had = await saveDb('readonly', (s) => s.get(SAVE_KEY)).catch(() => null), old = had && had.zip ? (await unzipFiles(had.zip)) || [] : [];
+  files = [...old.filter((f) => !files.some((g) => g.name === f.name)), ...files];
+  // picking the file is the confirmation (no confirm() box: it breaks pad play); the page restarts with it
+  saveLocked = true;
+  try {
+    await saveDb('readwrite', (s) => s.put({ zip: zipFiles(files), t: Date.now() }, SAVE_KEY));
+  } catch (e) {
+    saveLocked = false;
+    return note(t('importFail', { e: e.message || e }));
+  }
+  note(t('savesDone'));
+  setTimeout(() => location.reload(), 900);
+});
+// names the shared PlayTab cloud block expects from a page
+const CARD_DIR = '/saves', CARD_FILE = '/saves', CARD_BYTES = 0;
+function storeCard(then) { if (then) setTimeout(then, 800); }
+// =====================================================================================================================
+// Start screen state
+// =====================================================================================================================
+// Module: what the shared cloud block uses (preRun, run dependencies, running, xboxSaved).
+let runDeps = 0;
+var Module = {
+  preRun: [],
+  running: false,
+  noCard: urlParams.has('nocard'),
+  addRunDependency: () => { runDeps++; paintStart(); },
+  removeRunDependency: () => { runDeps = Math.max(0, runDeps - 1); paintStart(); },
+};
+const boot = { data: false, browser: false, error: null };
+const ready = () => boot.data && boot.browser && !runDeps && !boot.error;
+function fail(button, helpKey, vars) {
+  if (boot.error) return;
+  boot.error = { button, helpKey, vars };
+  if (window.PEBoot) PEBoot.failed();
+  paintStart();
+}
+function paintStart() {
+  if (!uiReady) return;
+  const text = document.getElementById('loading-text');
+  const help = document.getElementById('help'), loading = document.getElementById('loading');
+  const wasDisabled = startButton.disabled;
+  if (boot.error) {
+    loading.hidden = true;
+    help.hidden = false;
+    help.textContent = t(boot.error.helpKey, boot.error.vars);
+    startButton.disabled = true;
+    startButton.textContent = t(boot.error.button);
+  } else if (ready()) {
+    loading.hidden = true;
+    help.hidden = true;
+    startButton.disabled = false;
+    startButton.textContent = t('play');
+  } else {
+    loading.hidden = false;
+    help.hidden = true;
+    startButton.disabled = true;
+    startButton.textContent = t('loading');
+    text.textContent = t('checking');
+  }
+  if (layer === 'start' && wasDisabled !== startButton.disabled) {
+    if (!startButton.disabled) setFocus(startButton);
+    else if (!focused || focused === startButton) focusMain();
+  }
+}
+
+// ---------- domain lock: /pt-lock.txt at the site root is "domain,domain:signature" (Ed25519, PlayTab's key; written by
+// domain-lock/sign_domains.js). The check lives in the page.
+const LOCK_KEY = new Uint8Array([0x08, 0x6c, 0x9d, 0x7e, 0x4d, 0x5b, 0xa9, 0x51, 0x89, 0x45, 0xe1, 0xb0, 0x25, 0x48, 0x79, 0xe5, 0x97, 0x55, 0x67, 0xbb, 0xff, 0x0b, 0x7e, 0x92, 0x41, 0xce, 0x12, 0x2f, 0x59, 0xa5, 0xa6, 0x4e]);
+async function allowedHere() {
+  try {
+    const [list, sig] = (await (await fetch('/pt-lock.txt', { cache: 'no-store' })).text()).trim().split(':');
+    const key = await crypto.subtle.importKey('raw', LOCK_KEY, { name: 'Ed25519' }, false, ['verify']);
+    const bytes = Uint8Array.from(sig.match(/../g), (h) => parseInt(h, 16));
+    if (!(await crypto.subtle.verify({ name: 'Ed25519' }, key, bytes, new TextEncoder().encode(list)))) return false;
+    const host = location.hostname.toLowerCase();
+    return list.split(',').some((d) => d === host || (d.startsWith('*.') && host.endsWith(d.slice(1))));
+  } catch (e) { return false; }
+}
+
+// ---------- the browser: isolation (the game's threads share memory), JSPI (the game suspends on its file and GPU waits), decompression, WebGPU
+let hostCode = null;
+async function checkBrowser() {
+  if (PEPage.HANDHELD && navigator.brave) return fail('unsupported', 'needChrome');
+  if (!window.crossOriginIsolated) return fail('unsupported', 'noIsolation');
+  if (typeof WebAssembly.Suspending !== 'function' || typeof WebAssembly.promising !== 'function' || typeof DecompressionStream === 'undefined' || !window.AudioWorkletNode) return fail('unsupported', 'oldBrowser');
+  const adapter = navigator.gpu ? await navigator.gpu.requestAdapter().catch(() => null) : null;
+  if (adapter) info.gpu = [(adapter.info || {}).vendor, (adapter.info || {}).architecture, (adapter.info || {}).description].filter(Boolean).join(' ').slice(0, 80) || 'WebGPU';
+  else return fail('unsupported', 'noGpu');   // WebGPU only: the game's shaders exist in WGSL only
+  // read while the title is open: a module lost on the way is never asked again by the same page, so the page starts again
+  try { hostCode = import('./' + PE + 'ports/uew/pe_uew_host.js'); await hostCode; } catch (e) { peAgain(); throw e; }
+  boot.browser = true;
+  readTier(info.gpu);
+  paintStart();
+}
+// ---------- game data: game.json = the game's code parts, the table of its files' sizes (for the counters) and where its 16 MiB parts are (this host, then the
+// mirror). The game's own file layer reads them as it plays (blocks by HTTP range); the parts of the launch list (bootplan.txt) are fetched ahead, in parallel,
+// in the boot window and kept on the device (Cache Storage `pe-uew-schedule1:`).
+let gameCfg = null;
+async function loadData() {
+  try {
+    const r = await fetch(versioned('game.json'));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    gameCfg = await r.json();
+  } catch (e) { console.warn('[sched] data:', e); return fail('noData', 'noDataHelp'); }
+  data.bytes = gameCfg.startup.total;
+  data.pieces = Object.keys(gameCfg.startup.parts).length;
+  info.gb = (gameCfg.startup.all || data.bytes) / 1e9;
+  boot.data = true;
+  applyData();
+  paintStart();
+}
+
+// =====================================================================================================================
+// Play
+// =====================================================================================================================
+const GAME_TITLE = 'Schedule I';
+const game = { stage: '', code: { got: 0, total: 0 } };
+let warmNow = null;   // the pipelines' progress, pushed by the host as each one is built (onWarm)
+async function startGame() {
+  if (running || !ready()) return;
+  running = true;
+  Module.running = true;
+  // a phone or tablet plays full screen (Play is the user's gesture); landscape, the game is made for it
+  if (PEPage.HANDHELD && !document.fullscreenElement && document.documentElement.requestFullscreen)
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation.lock('landscape')).catch(() => {});
+  openBoot();
+  // the title screen fades out (PlayEngine) under the boot window; the page has no open layer from now on
+  layer = null;
+  if (focused) focused.classList.remove('is-f');
+  focused = null;
+  paintHints();
+  PEBoot.leaveTitle().then(() => { layers.start.hidden = true; });
+  menuButton.hidden = false;
+  menuButton.classList.remove('idle');
+  statsEl.hidden = !showStats;
+  game.stage = 'code';
+  try {
+    await restorePackage();
+    const mod = await hostCode;
+    host = new mod.UewHost({ game: gameCfg.game, canvas: document.getElementById('pe-canvas'), gameCanvas: gmCanvas, engineUrl: new URL(versioned('uew_game.js'), location.href).href,
+      codeParts: gameCfg.parts, codeBase: new URL(gameCfg.codeBase || '.', location.href).href.replace(/[^/]*$/, ''), dataBase: gameCfg.bases[0], mirror: gameCfg.bases[1], startup: gameCfg.startup,
+      pipelines: versioned('pipelines.json'), quality, whole: dataMode === 'all', workers: gameCfg.workers || 4, license: undefined,
+      onWarm: (p) => { warmNow = { done: p.done, total: p.total, ready: p.ready }; }, log: (text) => console.log('[sched] ' + text), onFail: (e) => halt('game: ' + (e && e.message || e)) });
+    host.gated = () => gated() || enginePaused;
+    host.touchPad = () => touchState;
+    host.setVolume(soundLevel());
+    await host.openEngine((got, total) => { game.code.got = got; game.code.total = total; });
+  } catch (e) { return halt('graphics: ' + (e && e.message || e)); }
+  engine = host.engine;
+  engine.on('device-lost', () => halt('graphics device lost'));
+  engine.on('stats', (s) => { peStats = s; });
+  PEBoot.setApi(engine.info.backend);
+  game.stage = 'game';
+  if (enginePaused) host.pause(true);
+  watchSaves();
+  console.log('[sched] start, quality ' + quality);
+  watchStats();
+}
+
+// ---------- boot window (PlayEngine's start sequence, RULES 2 and 4): opens at Play, a real counter in every step, closes once the
+// game runs at speed (5 s in a row at 90 % of its speed with no frame over 3 frame times), an error or 60 s without movement in red in
+// place of the bars.
+let bootUi = null;
+function openBoot() {
+  bootOpen = true;
+  bootUi = PEBoot.boot({ game: GAME_TITLE, title: 'bootTitle', note: 'bootReassure', translate: t,
+    steps: [{ tx: 'bootData', bar: true }, { tx: 'bootStart', bar: true }, { tx: 'bootGfx', bar: true }, { tx: 'bootWorld', bar: true }] });
+  const ui = bootUi;
+  const fill = (i, f) => { const bar = ui.bar(i); if (!bar) return; bar.hidden = false; bar.classList.remove('busy'); bar.firstChild.style.width = (100 * Math.max(0, Math.min(1, f))).toFixed(1) + '%'; };
+  const detail = (i, text) => { const d = ui.detail(i); if (d && d.textContent !== text) d.textContent = text; };
+  const started = performance.now(), mb = (v) => num(v / 1048576, 0), hist = [];
+  let rateT = started, rateB = 0, rate = 0, secT = 0, secN = 0, firstAt = 0, moveSig = '', movedAt = started;
+  const timer = setInterval(() => {
+    if (bootUi !== ui) { clearInterval(timer); return; }
+    const now = performance.now(), gs = host && host.M ? host.stats() : null, net = gs ? gs.dataBytes : 0, total = gs ? gs.dataTotal : 0;
+    if (gs && gs.diskOff && !dataNoRoom) { console.warn('[sched] whole game not kept: the browser refused a write'); dataFull(); note(t('dataNoRoom')); }
+    // 1. the launch list: the files the game reads before its menu (the rest streams as it plays)
+    if (now - rateT >= 1000) { const r = (net - rateB) * 1000 / (now - rateT); rate = rate ? 0.6 * rate + 0.4 * r : r; rateT = now; rateB = net; }
+    const f0 = (total ? Math.min(1, net / total) : 0) || (gs && gs.frames > 0 ? 1 : 0);   // the launch list; a visit that already has it on the device is done at the first picture
+    if (total) detail(0, t('bootDataD', { p: Math.floor(100 * f0), a: mb(net), b: mb(total), s: num(rate / 1048576, 1) }));
+    fill(0, f0);
+    ui.set(0, f0 >= 1 ? 'done' : 'active');
+    // 2. the game's code (42 parts, counted as they arrive)
+    const f1 = game.code.total ? Math.min(1, game.code.got / game.code.total) : game.stage ? 0.02 : 0;
+    if (game.code.total) detail(1, t('bootStartD', { a: mb(game.code.got), b: mb(game.code.total) }));
+    fill(1, f1);
+    ui.set(1, f1 >= 1 ? 'done' : 'active');
+    // 3. every pipeline of the shipped list, built on PlayEngine's device before the game's first picture
+    const up = pageFrames.count > 5, pw = warmNow || (gs ? gs.pipes : { done: 0, total: 0, ready: false });
+    const f2 = pw.ready ? 1 : pw.total ? pw.done / pw.total : 0;
+    if (pw.total) detail(2, t('bootGfxD', { done: pw.ready ? pw.total : pw.done, total: pw.total }));
+    fill(2, f2);
+    ui.set(2, pw.ready ? 'done' : 'active');
+    // 4. the game's pictures and their speed
+    let f3 = 0, atSpeed = false;
+    if (up) {
+      if (!firstAt) { firstAt = secT = now; secN = pageFrames.count; }
+      if (now - secT >= 1000) {
+        const n = pageFrames.count - secN, last = pageFrames.samples.slice(-n);
+        hist.push([n * 1000 / (now - secT), n ? Math.max(...last) : 9999]);
+        secT = now; secN = pageFrames.count;
+      }
+      const last5 = hist.slice(-5), film = last5.every((h) => Math.abs(h[0] - 30) <= 2 && h[1] <= 100);
+      const steady = last5.length === 5 && (film || last5.every((h) => h[0] >= GAME_FPS * 0.9 && h[1] <= 3000 / GAME_FPS));
+      atSpeed = steady || now - firstAt > 15000;   // a slow phone plays anyway
+      f3 = atSpeed ? 1 : Math.min(0.9, (now - firstAt) / 7000);
+      fill(3, f3);
+      detail(3, t('bootWorldD', { n: pageFrames.count, fps: num(hist.length ? hist[hist.length - 1][0] : 0, 0) }));
+      ui.set(3, 'active');
+    }
+    ui.progress(0.45 * f0 + 0.15 * f1 + 0.2 * f2 + 0.2 * f3);
+    const sig = [net, pw.done, pw.ready, game.stage, pageFrames.count, game.code.got, gs && gs.partsDone].join();
+    if (sig !== moveSig) { moveSig = sig; movedAt = now; }
+    PEPage.bootError(ui, now - movedAt > 60000 ? t('bootStuck', { s: Math.round((now - movedAt) / 1000) }) : '');
+    if (atSpeed) {
+      clearInterval(timer);
+      [0, 1, 2, 3].forEach((i) => ui.set(i, 'done'));
+      ui.progress(1);
+      bootUi = null;
+      console.log('[sched] boot window closed ' + Math.round(now - started) + ' ms after Play, ' + pageFrames.count + ' frames, last seconds ' + JSON.stringify(hist.slice(-5).map((h) => h.map(Math.round))));
+      ui.leave().then(() => {
+        bootOpen = false;
+        try { gmCanvas.focus({ preventScroll: true }); } catch (e) {}
+        setTimeout(() => note(t('menuHint')), 1500);
+        watchBusy();
+        watchLoads();
+      });
+    }
+  }, 250);
+}
+const GAME_FPS = 60;   // the game's speed (its frame pacer, targetfps 60)
+// PlayEngine RULE 3: the pill in play: the pieces on their way, pipelines that were not in the shipped list, the picture data going up.
+function watchLoads() {
+  PEPage.pill({ off: () => !!layer || bootOpen || enginePaused || document.hidden, data: batch, compiling: () => (host && host.M && host.M.uewg ? host.M.uewg.pendingPipes || 0 : 0), waitMs: () => (host && host.M && host.M.uewFiles ? host.M.uewFiles.fetchMs || 0 : 0) });
+}
+function watchBusy() {
+  const busy = document.getElementById('busy-note');
+  let slow = 0;
+  setInterval(() => {
+    if (layer || enginePaused || document.hidden) { slow = 0; busy.classList.add('quiet'); return; }
+    slow = pageFrames.last && performance.now() - pageFrames.last > 2000 ? slow + 0.5 : 0;
+    if (slow >= 2) { live(busy, 'busy'); busy.classList.remove('quiet'); }
+    else busy.classList.add('quiet');
+  }, 500);
+}
+// ---------- the performance line (bottom left), once a second; ?statslog logs it as "[stats] ..."
+const statsLog = urlParams.has('statslog');
+const fpsNow = () => { const r = pageFrames.samples.slice(-60); return r.length ? 1000 * r.length / r.reduce((a, b) => a + b, 0) : 0; };
+function watchStats() {
+  setInterval(() => {
+    const s = peStats, g = host && host.M ? host.stats() : null;
+    const text = fpsNow().toFixed(1) + ' fps' + (g ? '   draws ' + g.draws : '') + (s ? '   gpu ' + s.gpuMs + ' ms' : '');
+    if (showStats && !enginePaused) statsEl.textContent = text;
+    if (statsLog) console.log('[stats] ' + text + (g ? '   gpu errors ' + g.gpuErrors : ''));
+  }, 1000);
+}
+
+// ---------- public hooks (tests and measuring tools)
+window.schedPage = {
+  get layer() { return layer; },
+  get running() { return running; },
+  get ready() { return !!ready(); },
+  get bootOpen() { return bootOpen; },
+  get paused() { return enginePaused; },
+  get error() { return boot.error ? t(boot.error.helpKey, boot.error.vars) : ''; },
+  get data() { return host && host.M ? host.stats() : null; },
+  fps: () => fpsNow(),
+  get frames() { return pageFrames.count; },
+  get worst() { return Math.max(0, ...pageFrames.samples); },
+  settings: () => ({ quality, lang, stats: showStats, contrast, data: dataMode }),
+  start: () => actions.start(),
+  openMenu: () => openMenu(),
+  closeMenu: () => closeMenu(),
+  halt: (reason) => halt(reason),
+  setLang: (l) => { l = pickLang(l); if (l) settings.lang.set(l); },
+  setQuality: (q) => { if (QUALITIES.includes(q)) { settings.quality.set(q); refreshOptions(); } },
+  saveFiles: () => [...saves].map(([k, v]) => [k, v.length]),
+  package: () => saveDb('readonly', (s) => s.get(SAVE_KEY)),
+  pipelines: () => host.warm.list(),
+  stats: () => host.stats(),
+  get engine() { return engine; },
+  get host() { return host; },
+  get tier() { return tier; },
+  get touch() { return touch; },
+  build: ENGINE_BUILD,
+};
+
+addEventListener('DOMContentLoaded', async () => {
+  uiReady = true;
+  PEPage.logs({ id: 'schedule1', game: GAME_TITLE, header: () => ['build ' + ENGINE_BUILD, 'device ' + JSON.stringify(tier), 'pipelines ' + (host && host.warm ? host.warm.progress.total : 0), 'gpu ' + info.gpu + (engine ? ' (' + engine.info.backend + ')' : ''), 'quality ' + quality, 'storage cache'],
+    state: () => ({ layer: layer || (bootOpen ? 'boot' : 'game'), frames: pageFrames.count, fps: Math.round(fpsNow()) }) });
+  PEBoot.title({ root: layers.start, panel: document.getElementById('title-panel'), chip: 'PC', lang, bench: false, art: 'img/pic1.jpg', icon: 'img/icon0.png', iconShape: 'square' });
+  peMenu = PEBoot.menu({ root: layers.menu, stage, chip: 'PC', game: GAME_TITLE, info: document.getElementById('info'),
+    focus: () => focusMain(), request: (on) => (on ? openMenu() : closeMenu()) });
+  storageUi = PEPage.storage({ name: GAME_TITLE, stores: ['cache:pe-uew-data:'], focus: () => focusMain() });
+  applyLanguage();
+  setLayer('start');
+  paintStart();
+  if (!(await allowedHere())) return fail('unavailable', 'unavailableHelp');
+  for (const f of Module.preRun.splice(0)) { try { f(Module); } catch (e) { console.warn('[sched] preRun:', e); } }
+  await checkBrowser();
+  if (!boot.error) await loadData();
+  paintStart();
+});
+</script>
+<script src="/pt-cloud/cloud-xbox.js?v=1"></script>
+</body>
+</html>

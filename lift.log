@@ -1,0 +1,21 @@
+game:     Schedule I (TVGS)
+platform: windows x64
+unity:    2022.3.62f2
+scripts:  IL2CPP
+exe:      Schedule I.exe
+metadata: E:\PLAYTAB RECOMPS\Schedule 1\src\Schedule I\Schedule I_Data\il2cpp_data\Metadata\global-metadata.dat
+status:   can be rebuilt for the web
+[unitykit] Schedule I.exe + 4 DLLs: baselib.dll, GameAssembly.dll, UnityPlayer.dll, lib_burst_generated.dll
+[unitykit] note: real threads are experimental for Unity (the IL2CPP GC stops threads only when they next enter the runtime)
+  schedule i.exe: 415 functions at 0x400000
+  unityplayer.dll: 59824 functions at 0x4b0000
+  baselib.dll: 1833 functions at 0x2320000
+  gameassembly.dll: 188529 functions at 0x2390000
+  lib_burst_generated.dll: 227 functions at 0x67e0000
+5 modules, 250828 functions (33.5s; Rust lifter: discovery 4.0s, lifting 25.6s)
+lifted into 2338 C files (33.6s), 552 instructions unsupported
+[unitykit] 250828 functions in 5 modules, 552 unsupported instructions, 0 system functions not implemented
+[unitykit] 105555 C# methods named (IL2CPP metadata v31) -> E:\PLAYTAB RECOMPS\Schedule 1\build\symbols.txt
+
+done: E:\PLAYTAB RECOMPS\Schedule 1\build
+EXIT 0

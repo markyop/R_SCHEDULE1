@@ -1,0 +1,18 @@
+game:     Schedule I (TVGS)
+platform: windows x64
+unity:    2022.3.62f2
+scripts:  IL2CPP
+exe:      Schedule I.exe
+metadata: E:\PLAYTAB RECOMPS\Schedule 1\src\Schedule I\Schedule I_Data\il2cpp_data\Metadata\global-metadata.dat
+status:   can be rebuilt for the web
+[unitykit] Schedule I.exe + 4 DLLs: baselib.dll, GameAssembly.dll, UnityPlayer.dll, lib_burst_generated.dll
+[unitykit] game binaries and lifter unchanged since the last lift: reusing gen/ (--relift lifts again)
+[unitykit] 105555 C# methods named (IL2CPP metadata v31) -> E:\PLAYTAB RECOMPS\Schedule 1\build\symbols.txt
+0 of 2339 game files to recompile (everything is up to date)
+note: no C prototype for JS functions uewg_readback (left without a signature)
+game files: 117 listed, 7520 MB of game data served as 2371 MB (1 files updated, 0 MB written, the rest linked or unchanged)
+memory limit 17.0 GB: 14336 MB game memory, 320 MB download cache, 1536 MB video memory
+wasm build: E:\PLAYTAB RECOMPS\Schedule 1\build\web (webgpu, 44 files compiled, 39.0s, 785.1 MB wasm)
+
+done: E:\PLAYTAB RECOMPS\Schedule 1\build\web
+try it with:  python unitykit.py serve "E:\PLAYTAB RECOMPS\Schedule 1\build\web"  (or the Serve / Test page)

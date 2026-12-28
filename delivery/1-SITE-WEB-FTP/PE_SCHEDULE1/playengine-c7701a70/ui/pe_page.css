@@ -1,0 +1,74 @@
+/* pe_page.js: the loading pill in play, the boot window's error, the logs on screen. Page tokens when it has them. */
+#pe-pill { position: fixed; z-index: 4; top: calc(.6rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: max(17rem, 190px); box-sizing: border-box;
+  padding: .45rem .75rem .55rem; border-radius: .7rem; background: rgba(9, 11, 10, .75); pointer-events: none; transition: opacity .3s; font-family: var(--body, system-ui, sans-serif); }
+#pe-pill.quiet { opacity: 0; }
+#pe-pill div { display: flex; align-items: baseline; gap: .5rem; font-size: max(.95rem, 11px); line-height: 1.2; color: #eef3ef; white-space: nowrap; }
+#pe-pill b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+#pe-pill span { margin-left: auto; color: #b9c4bd; font-variant-numeric: tabular-nums; }
+#pe-pill p { margin: .35rem 0 0; height: max(.2rem, 2px); border-radius: .1rem; background: rgba(255, 255, 255, .15); overflow: hidden; }
+#pe-pill i { display: block; height: 100%; width: 0; background: var(--accent, #34e27f); transition: width .2s; }
+#pe-pill.gfx i { background: #f0b23a; }
+
+.pe-boot.pe-boot-err .pe-meter, .pe-boot.pe-boot-err .pe-boot-pct, .pe-boot.pe-boot-err .pe-note { visibility: hidden; }
+.pe-boot.pe-boot-err .bar { display: none; }
+.pe-boot-error { margin: 1.6rem auto 0; max-width: 48rem; color: var(--danger, #ff8270); font-size: max(1.35rem, 15px); font-weight: 600; line-height: 1.45; text-align: center; }
+.pe-boot-error p { margin: 0 0 .9rem; overflow-wrap: anywhere; }
+.pe-boot-error .btn { margin: 0 .3rem; }
+
+.pe-logs { position: fixed; inset: 0; z-index: 2147483000; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, .8); }
+.pe-logs > div { box-sizing: border-box; width: min(60rem, 100%); max-height: 100%; display: flex; flex-direction: column; gap: .8rem; padding: 1.2rem; border-radius: 1rem; background: #0e1411; border: 1px solid #2a3530; }
+.pe-logs h2 { margin: 0; font-size: max(1.4rem, 16px); }
+.pe-logs textarea { flex: 1; min-height: 50vh; width: 100%; box-sizing: border-box; font: max(.85rem, 12px)/1.4 ui-monospace, monospace; color: #dfe7e2; background: #060908;
+  border: 1px solid #2a3530; border-radius: .6rem; padding: .6rem; resize: none; }
+.pe-logs p { margin: 0; text-align: right; }
+
+/* The Storage row and its window (PEPage.storage), shown in the menu's place. */
+.pe-st-label { display: grid; min-width: 0; }
+.pe-st-label small { font-size: max(1.02rem, 11px); line-height: 1.35; color: var(--muted, #98a39d); }
+.pe-st-label small.ok { color: var(--accent, #34e27f); }
+.pe-st-label small.warn, .pe-store p.warn { color: #ffc46b; }
+.pe-st-on > :not(.pe-store) { display: none !important; }
+.pe-measure .pe-menu-main.pe-st-on > .pe-menu-body { display: block !important; }   /* PEBoot looks which tabs have rows (host rows may come while the window is open) */
+.pe-store { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 1rem; }
+.pe-st-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem .6rem 0; }
+.pe-st-head h2 { margin: 0; font: 850 2.1rem/1.15 var(--display, sans-serif); }
+.pe-store p { margin: 0; font-size: max(1.2rem, 12px); line-height: 1.45; }
+.pe-store small { font-size: max(1.02rem, 11px); line-height: 1.4; color: var(--muted, #98a39d); }
+.pe-menu .pe-store .btn { height: auto; min-height: max(3rem, 36px); padding: .4rem 1.2rem; font-size: max(1.15rem, 12px); }
+.pe-st-top { display: grid; gap: .6rem; padding: 0 .6rem; }
+.pe-st-bar { height: .6rem; border-radius: 1rem; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.pe-st-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent, #34e27f); }
+.pe-st-list { min-height: 5rem; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; display: grid; align-content: start; gap: .5rem; padding: .6rem; }
+.pe-st-game { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(9rem, auto); align-items: center; gap: 1rem; min-height: max(3.8rem, 44px); padding: .3rem .4rem .3rem 1.2rem;
+  border-radius: .8rem; background: var(--card, #141a17); border: .07rem solid var(--line, #222b26); font-size: max(1.2rem, 12px); }
+.pe-st-console { width: 100%; text-align: left; color: inherit; cursor: pointer; font-family: inherit; }
+.pe-st-console b::before { content: '▸'; display: inline-block; width: 1.4em; transition: transform .15s; transform-origin: 35% 50%; }
+.pe-st-console[aria-expanded="true"] b::before { transform: rotate(90deg); }
+.pe-st-kids { display: grid; gap: .5rem; padding-left: 1.8rem; }
+.pe-st-kids[hidden] { display: none; }
+.pe-st-game b { font-weight: 600; overflow-wrap: anywhere; }
+.pe-st-game span { font-family: var(--mono, monospace); font-variant-numeric: tabular-nums; }
+.pe-st-game em { font-style: normal; text-align: center; color: var(--accent, #34e27f); }
+.pe-menu .btn.pe-st-sure { background: #b3261e; color: #fff; border-color: #ff8270; }
+.pe-st-note { padding: 0 .6rem 1rem; }
+/* Phone on its side: too short for a list that scrolls alone, the whole window scrolls under its title. */
+@media (min-aspect-ratio: 5/4) and (max-height: 500px) {
+  .pe-store { overflow: hidden auto; touch-action: pan-y; gap: .6rem; scrollbar-width: none; }
+  .pe-store > * { flex: none; }
+  .pe-st-list { overflow: visible; }
+  .pe-st-head { position: sticky; top: 0; z-index: 1; padding-bottom: .4rem; background: rgba(9, 11, 10, .92); border-radius: .8rem; }
+}
+
+/* The menu on the launch page: only what serves before Play (docs/10). A new row is hidden there until it is listed here. */
+.pe-launch-menu { position: absolute; z-index: 2; top: calc(1.2rem + env(safe-area-inset-top)); right: calc(1.2rem + env(safe-area-inset-right)); width: max(4rem, 44px); height: max(4rem, 44px);
+  min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; }
+@media (orientation: landscape) and (max-height: 500px) {   /* a phone on its side: in the margin, clear of the device check */
+  .pe-launch-menu { top: calc(2px + env(safe-area-inset-top)); right: calc(1px + env(safe-area-inset-right)); width: 38px; height: 38px; }
+}
+html:not(.pe-at-launch) .pe-launch-only { display: none !important; }
+html.pe-at-launch #menu :is([data-act], .opt, .help):not(.pe-launch-only, .pe-menu-x, .ptc-row, .ptc-view *, [data-act="storage"], [data-act="controls"], [data-act="export-logs"],
+  [data-act="export-saves"], [data-act="import-saves"], [data-act="fullscreen"], [data-option="fullscreen"], [data-tab="game"] .pe-host-row, [data-pe-host="fs"],
+  [data-option="data"], .help:has(#data-help)),
+html.pe-at-launch #menu :is(.pe-sec, .list) p:not(.credit, .pe-store *, .ptc-row *, .ptc-view *, .pe-host-note *),
+html.pe-at-launch #menu h3:not(.pe-store *, .ptc-view *, .pe-host-note *) { display: none !important; }
+html.pe-at-launch .pe-title[hidden] { display: block !important; }   /* it stays behind the menu: no black screen, no second entrance */
